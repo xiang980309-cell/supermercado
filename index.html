@@ -1658,13 +1658,9 @@ let searchQuery = '';
 var homeLabel = 'novo';
 var orderSection = ''; // '' = all sections; unpaid|toShip|shipped|done|cancelled
 
+// 与相册端一致：标签只做筛选，不清除分类/搜索（各筛选条件叠加取交集）
 function setHomeLabel(lab) {
   homeLabel = lab || '';
-  window._filterCatId = 'all';
-  catPath = [];
-  searchQuery = '';
-  const si = document.getElementById('searchInput');
-  if (si) si.value = '';
   navigate('home');
 }
 
@@ -1779,9 +1775,9 @@ function pickL2(id) {
   gotoCat(Number(id));
   closeSB();
 }
+// 与相册端一致：分类只做筛选，不清除标签（各筛选条件叠加取交集）
 function gotoCat(id) {
   currentPage = 'home';
-  homeLabel = 'cats';
   markShopNav('home');
   navigateCat(id);
 }
