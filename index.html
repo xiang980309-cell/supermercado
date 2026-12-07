@@ -85,7 +85,7 @@ a{text-decoration:none;color:inherit}
 .bnav-item.on{color:var(--ac)}
 
 /* SIDEBAR — 视觉对齐仓库端 */
-.shop-sb{background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border-right:2px solid rgba(255,255,255,.92);padding:1.1rem 0;display:flex;flex-direction:column;position:fixed;top:0;left:0;width:250px;height:100vh;z-index:120;transition:transform .3s ease;box-shadow:6px 0 28px rgba(31,41,55,.10)}
+.shop-sb{background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border-right:2px solid rgba(255,255,255,.92);padding:1.1rem 0;display:flex;flex-direction:column;position:fixed;top:0;left:0;width:340px;height:100vh;z-index:120;transition:transform .3s ease;box-shadow:6px 0 28px rgba(31,41,55,.10)}
 .sov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:110}
 .sov.show{display:block}
 .shop-sb-toggle{display:none;background:none;border:none;color:var(--txt2);cursor:pointer;padding:.15rem;align-items:center;justify-content:center;flex-shrink:0;border-radius:8px;transition:all .2s}
@@ -95,11 +95,23 @@ a{text-decoration:none;color:inherit}
 .shop-sb .sbh i{width:30px;height:30px;background:var(--ac);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:.95rem;font-style:normal}
 .shop-sb .sbh b{font-family:'Inter',sans-serif;font-weight:700;font-size:1rem;font-style:normal;letter-spacing:-.01em}
 .shop-sb .sbh b span{color:var(--ac)}
-.shop-nav{flex:1;display:flex;flex-wrap:wrap;align-content:flex-start;gap:.35rem;padding:.25rem .55rem .85rem;overflow-y:auto}
-.shop-nl{flex:1 0 100%;font-size:.62rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--txt3);padding:.85rem .65rem .35rem}
+.shop-nav{padding:.25rem .55rem}
+.shop-nl{font-size:.62rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--txt3);padding:.85rem .65rem .35rem}
+.shop-chips{display:flex;flex-wrap:wrap;gap:.35rem;padding:.15rem .65rem .85rem}
 .shop-ni{padding:.32rem .75rem;border-radius:999px;font-size:.74rem;font-weight:500;cursor:pointer;color:var(--txt2);background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.85);transition:all .15s;white-space:nowrap;user-select:none}
 .shop-ni:hover{background:rgba(255,255,255,.85)}
 .shop-ni.on{background:var(--ac);color:#fff;border-color:var(--ac);font-weight:600}
+/* 分类双面板（与相册端 gal-panels 一致） */
+.shop-panels{flex:1;min-height:0;display:flex;padding:.25rem .55rem .85rem}
+.shop-p1,.shop-p2{display:flex;flex-direction:column;min-width:0;overflow-y:auto;background:rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.85);border-radius:12px;padding-bottom:.45rem}
+.shop-p1{flex:0 0 45%;margin-right:.45rem}
+.shop-p2{flex:1}
+.shop-ph{font-size:.62rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--txt3);padding:.55rem .65rem .35rem}
+.shop-pi{margin:0 .35rem .25rem;padding:.45rem .6rem;border-radius:9px;cursor:pointer;color:var(--txt2);font-size:.78rem;font-weight:500;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;transition:background .15s}
+.shop-pi:hover{background:rgba(255,255,255,.65)}
+.shop-pi.on{background:var(--ac);color:#fff}
+.shop-pi.muted{color:var(--txt3);cursor:default}
+.shop-pi.muted:hover{background:none}
 .shop-sbf{padding:.75rem 1rem;border-top:1px solid rgba(255,255,255,.85);margin-top:auto}
 .shop-sbf .sb-user{display:flex;align-items:center;gap:.55rem;cursor:pointer;padding:.55rem .65rem;border-radius:12px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.85);transition:all .2s}
 .shop-sbf .sb-user:hover{background:rgba(255,255,255,.85);border-color:rgba(255,255,255,.95)}
@@ -107,13 +119,14 @@ a{text-decoration:none;color:inherit}
 .shop-sbf .sb-name{font-size:.82rem;font-weight:600}
 .shop-sbf .sb-role{font-size:.62rem;color:var(--txt3);font-weight:500}
 .shop-wrap{display:flex;min-height:100vh}
-.shop-main{flex:1;margin-left:250px;display:flex;flex-direction:column;min-width:0}
+.shop-main{flex:1;margin-left:340px;display:flex;flex-direction:column;min-width:0}
 .shop-main .main{max-width:1180px}
 @media(max-width:900px){
-  .shop-sb{transform:translateX(-100%);box-shadow:none}
+  .shop-sb{transform:translateX(-100%);width:100vw;box-shadow:none}
   .shop-sb.open{transform:translateX(0);box-shadow:8px 0 32px rgba(0,0,0,.12)}
   .shop-main{margin-left:0}
   .shop-sb-toggle{display:inline-flex}
+  .shop-p1,.shop-p2{flex:1 1 50%}
 }
 
 
@@ -713,6 +726,15 @@ input.pre-val:focus, textarea.pre-val:focus { color: var(--txt, #121826); }
 .cat-row-kids .cat-row-name{font-weight:500}
 .cat-row-kids .cat-row-main{padding-left:1.35rem}
 
+/* 页面切换加载中弹窗（玻璃拟态） */
+.load-mo{display:none;position:fixed;inset:0;z-index:500;align-items:center;justify-content:center;background:rgba(31,41,55,.18);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.load-mo.show{display:flex}
+.load-card{display:flex;flex-direction:column;align-items:center;gap:.85rem;padding:1.6rem 2.1rem;border-radius:20px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border:2px solid rgba(255,255,255,.92);box-shadow:0 12px 40px rgba(31,41,55,.16)}
+.load-spin{width:34px;height:34px;border-radius:50%;border:3px solid rgba(5,150,105,.18);border-top-color:var(--ac);animation:loadSpin .8s linear infinite}
+@keyframes loadSpin{to{transform:rotate(360deg)}}
+.load-text{font-size:.85rem;font-weight:600;color:var(--txt2);letter-spacing:.02em}
+@media (prefers-reduced-motion:reduce){.load-spin{animation:loadSpin 1.6s linear infinite!important}}
+
 /* UI polish: focus + motion */
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[role=button]:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .btn,.btn-add-cart,.home-tab,.order-tab,.cat-row-main,.uc-menu-item{cursor:pointer;transition:all .2s ease}
@@ -726,6 +748,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   <aside class="shop-sb" id="shopSidebar">
     <div class="sbh"><i>C</i><b>Cloud<span>Stock</span></b></div>
     <nav class="shop-nav" id="shopNav"></nav>
+    <div class="shop-panels">
+      <div class="shop-p1" id="shopP1"></div>
+      <div class="shop-p2" id="shopP2"></div>
+    </div>
     <div class="sbf"><div class="sb-user" onclick="navigate('user')"><div class="sba" id="sbAvatar">?</div><div style="flex:1;min-width:0"><div id="sbName" class="sb-name">Guest</div><div id="sbRole" class="sb-role">Member</div></div></div></div>
   </aside>
   <div class="shop-main">
@@ -799,6 +825,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <!-- ORDER DETAIL MODAL -->
 <div class="modal-full" id="orderDetailModal" style="display:none"></div>
 
+<!-- 页面切换加载中弹窗（玻璃拟态） -->
+<div class="load-mo" id="loadMo" aria-hidden="true">
+  <div class="load-card">
+    <div class="load-spin"></div>
+    <div class="load-text" id="loadText">加载中...</div>
+  </div>
+</div>
+
 <script>
 // ==================== 全局错误捕获 ====================
 window._errLog = window._errLog || [];
@@ -853,6 +887,7 @@ const i18n = {
     myOrders:'我的订单',noOrders:'暂无订单',noOrdersHint:'快去挑选心仪的商品吧',
     tabAll:'全部', tabAfterSale:'售后', tabUnpaid:'待确认',tabToShip:'待发货',tabShipped:'正在运输',tabDone:'已完成',tabCancelled:'已取消',
     navHome:'首页',navCart:'购物车',navOrders:'我的订单',navUser:'我的',navAll:'全部',
+    sbTags:'商品标签',sbTagAll:'全部商品',sbL1:'一级分类',sbL2:'二级分类',sbAll:'全部',sbPickL1:'请先选择左侧一级分类',sbNoL2:'该分类无二级分类',
     navHomeAll:'全部商品',navTransit:'正在运输',
     stPending:'待确认',stConfirmed:'已确认',stPicking:'备货中',stShipped:'已发货',
     stDelivered:'已送达',stCompleted:'已完成',stCancelled:'已取消',stDraft:'草稿',cancelOrder:'取消订单', applyRefund:'申请退款', applyReturn:'申请退货', returnRequested:'退货申请已提交', returnConfirm:'是否确认申请退货？', refundRequested:'退款申请已提交', refundConfirm:'是否确认申请退款？',cancelOrderConfirm:'是否确认取消该订单？取消后库存将回补。', phone11:'手机号需为11位数字',orderCancelled:'订单已取消',cannotCancel:'当前状态不可取消',buyAgain:'再次购买',orderCancelledDesc:'订单已取消，无需再上传付款账单',
@@ -974,6 +1009,7 @@ const i18n = {
     myOrders:'Meus Pedidos',noOrders:'Nenhum pedido',noOrdersHint:'Vá escolher seus produtos favoritos',
     tabUnpaid:'Aguardando',tabToShip:'Enviar',tabShipped:'Em trânsito',tabDone:'Concluído',tabCancelled:'Cancelado',
     navHome:'Início',navCart:'Carrinho',navOrders:'Meus Pedidos',navUser:'Minha conta',navAll:'Todos',
+    sbTags:'Etiquetas',sbTagAll:'Todos',sbL1:'Categorias',sbL2:'Subcategorias',sbAll:'Todas',sbPickL1:'Selecione uma categoria à esquerda',sbNoL2:'Sem subcategorias',
     navHomeAll:'Todos produtos',navTransit:'Em trânsito',
     stPending:'Aguardando',stConfirmed:'Confirmado',stPicking:'Preparando',stShipped:'Enviado',
     stDelivered:'Entregue',stCompleted:'Concluído',stCancelled:'Cancelado',stDraft:'Rascunho',cancelOrder:'Cancelar pedido',cancelOrderConfirm:'Confirmar cancelamento do pedido? O estoque será devolvido.',orderCancelled:'Pedido cancelado',cannotCancel:'Não é possível cancelar agora',buyAgain:'Comprar novamente',orderCancelledDesc:'Pedido cancelado. Não é preciso enviar comprovante.',
@@ -1676,9 +1712,10 @@ function buildShopNav() {
   };
 
   let h = '';
-  // 首页筛选（侧栏只留 Início 分区，与相册端 chip 导航一致）
-  h += '<div class="shop-nl">' + t('navHome') + '</div>';
-  h += ni('home', t('navHomeAll'), page === 'home' && !homeLabel, {
+  // 商品标签 chips（与相册端一致）
+  h += '<div class="shop-nl">' + t('sbTags') + '</div>';
+  h += '<div class="shop-chips">';
+  h += ni('home', t('sbTagAll'), page === 'home' && !homeLabel, {
     onclick: "setHomeLabel('')"
   });
   [['novo','Novo'],['normal','Normal'],['oferta','Oferta'],['promocao','Promoção']].forEach(function(pair) {
@@ -1687,8 +1724,11 @@ function buildShopNav() {
       onclick: "setHomeLabel('" + pair[0] + "')"
     });
   });
+  h += '</div>';
 
   el.innerHTML = h;
+  // 一级/二级分类双面板（与相册端一致）
+  renderShopPanels();
   // avatar
   const m = Store.member;
   const av = document.getElementById('sbAvatar');
@@ -1697,6 +1737,75 @@ function buildShopNav() {
   if (av) av.textContent = (m && (m.name || m.username) || '?').charAt(0).toUpperCase();
   if (nm) nm.textContent = (m && (m.name || m.username)) || 'Guest';
   if (rl) rl.textContent = (m && m.email) || 'Member';
+}
+
+// ==================== 侧栏分类双面板（与相册端一致：选上层命中全部下级商品） ====================
+function catChainOf(id) {
+  const chain = [];
+  let cur = (Store.categories || []).find(function(c) { return Number(c.id) === Number(id); });
+  let guard = 0;
+  while (cur && guard++ < 20) {
+    chain.unshift(cur);
+    cur = cur.parent_id ? (Store.categories || []).find(function(c) { return Number(c.id) === Number(cur.parent_id); }) : null;
+  }
+  return chain;
+}
+
+function renderShopPanels() {
+  const p1 = document.getElementById('shopP1');
+  const p2 = document.getElementById('shopP2');
+  if (!p1 || !p2) return;
+  const fId = window._filterCatId || 'all';
+  const chain = fId !== 'all' ? catChainOf(fId) : [];
+  const selRoot = chain.length ? chain[0].id : null;
+  const selL2 = chain.length >= 2 ? chain[1].id : null;
+  const curL1 = chain.length ? chain[0].id : 'all';
+
+  // 左面板：一级分类
+  let h1 = '<div class="shop-ph">' + t('sbL1') + '</div>';
+  h1 += '<div class="shop-pi' + (fId === 'all' ? ' on' : '') + '" onclick="pickL1(\'all\')">' + t('sbAll') + '</div>';
+  getRootCats().forEach(function(c) {
+    h1 += '<div class="shop-pi' + (selRoot === c.id ? ' on' : '') + '" onclick="pickL1(' + c.id + ')" title="' + esc(c.name).replace(/"/g, '&quot;') + '">' + (c.icon ? c.icon + ' ' : '') + esc(c.name) + '</div>';
+  });
+  p1.innerHTML = h1;
+
+  // 右面板：二级分类（当前一级分类的子级）
+  let h2 = '<div class="shop-ph">' + t('sbL2') + '</div>';
+  if (curL1 === 'all') {
+    h2 += '<div class="shop-pi muted">' + t('sbPickL1') + '</div>';
+  } else {
+    const kids = getChildren(Number(curL1));
+    h2 += '<div class="shop-pi' + (selL2 ? '' : ' on') + '" onclick="pickL2(' + Number(curL1) + ')">' + t('sbAll') + '</div>';
+    kids.forEach(function(c) {
+      h2 += '<div class="shop-pi' + (selL2 === c.id ? ' on' : '') + '" onclick="pickL2(' + c.id + ')" title="' + esc(c.name).replace(/"/g, '&quot;') + '">' + esc(c.name) + '</div>';
+    });
+    if (!kids.length) h2 += '<div class="shop-pi muted">' + t('sbNoL2') + '</div>';
+  }
+  p2.innerHTML = h2;
+}
+
+// 选一级分类：右面板切换子级，过滤落到该子树（保持侧栏展开以便继续选二级）
+function pickL1(id) {
+  gotoCat(id === 'all' ? 'all' : Number(id));
+}
+// 选二级分类（或一级的"全部"）：最终筛选，移动端自动收起侧栏（与相册端一致）
+function pickL2(id) {
+  gotoCat(Number(id));
+  closeSB();
+}
+function gotoCat(id) {
+  currentPage = 'home';
+  homeLabel = 'cats';
+  markShopNav('home');
+  navigateCat(id);
+}
+
+// 与仓库端/相册端一致：侧栏收起
+function closeSB() {
+  const sb = document.getElementById('shopSidebar');
+  const ov = document.getElementById('sov');
+  if (sb) sb.classList.remove('open');
+  if (ov) ov.classList.remove('show');
 }
 
 // 与仓库端一致：侧栏唤出/收起
@@ -1744,6 +1853,34 @@ function markShopNav(p) {
   if (e) e.classList.add('on');
 }
 
+// ==================== 页面切换加载中弹窗（玻璃拟态；引用计数 + 最短显示 300ms 防闪断） ====================
+let _dlDepth = 0, _dlShownAt = 0, _dlHideTimer = null;
+
+function dataLoadingStart() {
+  _dlDepth++;
+  if (_dlHideTimer) { clearTimeout(_dlHideTimer); _dlHideTimer = null; }
+  const el = document.getElementById('loadMo');
+  const tx = document.getElementById('loadText');
+  if (tx) tx.textContent = t('loading');
+  if (el && !el.classList.contains('show')) {
+    el.classList.add('show');
+    el.setAttribute('aria-hidden', 'false');
+    _dlShownAt = Date.now();
+  }
+}
+
+function dataLoadingEnd() {
+  _dlDepth = Math.max(0, _dlDepth - 1);
+  if (_dlDepth > 0 || _dlHideTimer) return;
+  const wait = Math.max(0, 300 - (Date.now() - _dlShownAt));
+  _dlHideTimer = setTimeout(function() {
+    _dlHideTimer = null;
+    if (_dlDepth > 0) return;
+    const el = document.getElementById('loadMo');
+    if (el) { el.classList.remove('show'); el.setAttribute('aria-hidden', 'true'); }
+  }, wait);
+}
+
 function navigate(page) {
   currentPage = page;
   markShopNav(page);
@@ -1763,11 +1900,13 @@ function navigate(page) {
   if (om) om.style.display = 'none';
 
   const loader = MALL_PAGE_LOADERS[page];
+  dataLoadingStart();
   const done = function() {
     renderPage();
     try { buildShopNav(); } catch (_) {}
     window.scrollTo(0, 0);
     if (typeof markPreVal === 'function') markPreVal();
+    dataLoadingEnd();
   };
   if (loader) {
     Promise.resolve().then(loader).then(done).catch(done);
