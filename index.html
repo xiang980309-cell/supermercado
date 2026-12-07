@@ -261,6 +261,11 @@ a{text-decoration:none;color:inherit}
 .detail-img{width:100%;aspect-ratio:1;background:var(--bg3);display:flex;align-items:center;justify-content:center;position:relative}
 .detail-img img{width:100%;height:100%;object-fit:cover}
 .detail-img .prod-emoji{font-size:5rem;opacity:.5}
+/* 详情图集：左半/右半点击切换 + 底部序号/总数 */
+.detail-img-half{position:absolute;top:0;bottom:0;width:50%;z-index:2;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.detail-img-prev{left:0}
+.detail-img-next{right:0}
+.detail-img-count{position:absolute;left:50%;bottom:.65rem;transform:translateX(-50%);z-index:2;padding:.22rem .7rem;border-radius:999px;background:rgba(17,24,39,.55);color:#fff;font-size:.72rem;font-weight:600;letter-spacing:.04em;font-variant-numeric:tabular-nums;pointer-events:none}
 .detail-info{padding:1.2rem}
 .detail-name{font-size:1.2rem;font-weight:700;margin-bottom:.5rem;line-height:1.3}
 .detail-cats{display:flex;gap:.3rem;flex-wrap:wrap;margin-bottom:.6rem}
@@ -2131,9 +2136,27 @@ function openDetail(productId) {
 
   let html = '';
   html += '<div class="modal-close" onclick="closeDetail()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>';
+  // 详情图集：点击图片左半=上一张、右半=下一张（循环），底部显示 序号/总数
+  const imgList = [];
+  const pushImg = function(u) {
+    const url = typeof u === 'string' ? u : (u && (u.url || u.image || u.src) || '');
+    if (url && imgList.indexOf(url) < 0) imgList.push(url);
+  };
+  pushImg(p.img);
+  (p.images || []).forEach(pushImg);
+  window._detailImgs = imgList;
+  window._detailImgIdx = 0;
   html += '<div class="detail-img">';
-  if (p.img) html += '<img src="' + imgSrc(p.img) + '" alt="' + esc(p.name) + '">';
-  else html += '<span class="prod-emoji">📦</span>';
+  if (imgList.length) {
+    html += '<img id="detailImgEl" src="' + imgSrc(imgList[0]) + '" alt="' + esc(p.name) + '">';
+    if (imgList.length > 1) {
+      html += '<div class="detail-img-half detail-img-prev" onclick="detailImgNav(-1)"></div>';
+      html += '<div class="detail-img-half detail-img-next" onclick="detailImgNav(1)"></div>';
+    }
+    html += '<div class="detail-img-count" id="detailImgCount">1/' + imgList.length + '</div>';
+  } else {
+    html += '<span class="prod-emoji">📦</span>';
+  }
   html += '</div>';
   html += '<div class="detail-info">';
   html += '<div class="detail-name">' + esc(p.name) + '</div>';
@@ -2220,6 +2243,17 @@ function openDetail(productId) {
 function closeDetail() {
   $('detailModal').classList.remove('show');
   document.body.style.overflow = '';
+}
+
+// 详情图集切换：点击图片左半=上一张、右半=下一张（循环）
+function detailImgNav(dir) {
+  const list = window._detailImgs || [];
+  if (list.length < 2) return;
+  window._detailImgIdx = ((window._detailImgIdx || 0) + dir + list.length) % list.length;
+  const img = document.getElementById('detailImgEl');
+  if (img) img.src = imgSrc(list[window._detailImgIdx]);
+  const cnt = document.getElementById('detailImgCount');
+  if (cnt) cnt.textContent = (window._detailImgIdx + 1) + '/' + list.length;
 }
 
 function detailQtyChange(delta) {
