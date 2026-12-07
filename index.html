@@ -78,35 +78,32 @@ a{text-decoration:none;color:inherit}
 .main{flex:1;max-width:1200px;margin:0 auto;width:100%;padding:1.2rem}
 
 /* BOTTOM NAV (mobile) */
-.bnav{display:none;position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--border);z-index:100;padding:.3rem 0 env(safe-area-inset-bottom,.3rem)}
+.bnav{display:none;position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border-top:2px solid rgba(255,255,255,.92);box-shadow:0 -6px 28px rgba(31,41,55,.10);z-index:100;padding:.3rem 0 env(safe-area-inset-bottom,.3rem)}
 .bnav-inner{display:flex;justify-content:space-around}
 .bnav-item{display:flex;flex-direction:column;align-items:center;gap:.15rem;padding:.3rem .8rem;min-height:48px;cursor:pointer;transition:all var(--tr);color:var(--txt3);font-size:.6rem;font-weight:500;border-radius:8px;position:relative}
 .bnav-item svg{width:22px;height:22px}
 .bnav-item.on{color:var(--ac)}
 
 /* SIDEBAR — 视觉对齐仓库端 */
-.shop-sb{background:linear-gradient(180deg,var(--bg2),var(--bg));border-right:1px solid var(--border);padding:1.1rem 0;display:flex;flex-direction:column;position:fixed;top:0;left:0;width:250px;height:100vh;z-index:120;transition:transform .3s ease;box-shadow:2px 0 16px rgba(0,0,0,.04)}
+.shop-sb{background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border-right:2px solid rgba(255,255,255,.92);padding:1.1rem 0;display:flex;flex-direction:column;position:fixed;top:0;left:0;width:250px;height:100vh;z-index:120;transition:transform .3s ease;box-shadow:6px 0 28px rgba(31,41,55,.10)}
 .sov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:110}
 .sov.show{display:block}
 .shop-sb-toggle{display:none;background:none;border:none;color:var(--txt2);cursor:pointer;padding:.15rem;align-items:center;justify-content:center;flex-shrink:0;border-radius:8px;transition:all .2s}
 .shop-sb-toggle:hover{color:var(--txt);background:var(--bg3)}
 .shop-sb-toggle svg{width:24px;height:24px}
-.shop-sb .sbh{display:flex;align-items:center;gap:.55rem;padding:0 1.1rem 1.15rem;border-bottom:1px solid var(--border);margin-bottom:.55rem}
-.shop-sb .sbh i{width:32px;height:32px;background:var(--ac);border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:.95rem;font-style:normal;box-shadow:0 4px 12px var(--ac3)}
-.shop-sb .sbh b{font-family:'Inter',sans-serif;font-weight:700;font-size:1.08rem;font-style:normal;letter-spacing:-.01em}
+.shop-sb .sbh{display:flex;align-items:center;gap:.5rem;padding:0 1rem 1rem;border-bottom:1px solid rgba(255,255,255,.85);margin-bottom:.5rem}
+.shop-sb .sbh i{width:30px;height:30px;background:var(--ac);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:.95rem;font-style:normal}
+.shop-sb .sbh b{font-family:'Inter',sans-serif;font-weight:700;font-size:1rem;font-style:normal;letter-spacing:-.01em}
 .shop-sb .sbh b span{color:var(--ac)}
-.shop-nav{flex:1;padding:.25rem .65rem;overflow-y:auto}
-.shop-nl{font-size:.62rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--txt3);padding:.85rem .7rem .4rem}
-.shop-ni{display:flex;align-items:center;gap:.55rem;padding:.52rem .7rem;border-radius:10px;cursor:pointer;color:var(--txt2);font-size:.82rem;font-weight:500;transition:all .18s;user-select:none;margin-bottom:1px;border:1px solid transparent}
-.shop-ni:hover{background:var(--bg3);color:var(--txt);transform:translateX(1px)}
-.shop-ni.on{background:var(--ac4);color:var(--ac);font-weight:600;border-color:var(--ac3)}
-.shop-ni.on svg{stroke:var(--ac);opacity:1}
-.shop-ni svg{flex-shrink:0;width:16px;height:16px;opacity:.55}
-.shop-ni .sn-c{margin-left:auto;font-size:.68rem;opacity:.55;font-family:Inter,sans-serif;font-variant-numeric:tabular-nums}
-.shop-sbf{padding:.75rem 1rem;border-top:1px solid var(--border);margin-top:auto}
-.shop-sbf .sb-user{display:flex;align-items:center;gap:.55rem;cursor:pointer;padding:.55rem .65rem;border-radius:12px;background:var(--bg2);border:1px solid var(--border);transition:all .2s}
-.shop-sbf .sb-user:hover{border-color:var(--ac);background:var(--ac3);transform:translateY(-1px)}
-.shop-sbf .sba{width:36px;height:36px;border-radius:50%;background:var(--bg3);border:2px solid var(--border2,#d7dce6);color:var(--ac);display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;font-size:.85rem}
+.shop-nav{flex:1;display:flex;flex-wrap:wrap;align-content:flex-start;gap:.35rem;padding:.25rem .55rem .85rem;overflow-y:auto}
+.shop-nl{flex:1 0 100%;font-size:.62rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--txt3);padding:.85rem .65rem .35rem}
+.shop-ni{padding:.32rem .75rem;border-radius:999px;font-size:.74rem;font-weight:500;cursor:pointer;color:var(--txt2);background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.85);transition:all .15s;white-space:nowrap;user-select:none}
+.shop-ni:hover{background:rgba(255,255,255,.85)}
+.shop-ni.on{background:var(--ac);color:#fff;border-color:var(--ac);font-weight:600}
+.shop-sbf{padding:.75rem 1rem;border-top:1px solid rgba(255,255,255,.85);margin-top:auto}
+.shop-sbf .sb-user{display:flex;align-items:center;gap:.55rem;cursor:pointer;padding:.55rem .65rem;border-radius:12px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.85);transition:all .2s}
+.shop-sbf .sb-user:hover{background:rgba(255,255,255,.85);border-color:rgba(255,255,255,.95)}
+.shop-sbf .sba{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.6);border:2px solid rgba(255,255,255,.9);color:var(--ac);display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;font-size:.85rem}
 .shop-sbf .sb-name{font-size:.82rem;font-weight:600}
 .shop-sbf .sb-role{font-size:.62rem;color:var(--txt3);font-weight:500}
 .shop-wrap{display:flex;min-height:100vh}
@@ -1669,63 +1666,27 @@ function buildShopNav() {
   const el = document.getElementById('shopNav');
   if (!el) return;
   const page = currentPage;
-  const V = '<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">', R = '</svg>';
-  const icons = {
-    home: V+'<path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0a1 1 0 01-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 01-1 1"/></svg>',
-    cart: V+'<circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>',
-    ord: V+'<path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>',
-    user: V+'<path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>'
-  };
+  // 相册端一致：胶囊 chip 导航（购物车/订单/我的 入口移至底部导航与顶栏）
   const ni = (p, label, on, opts) => {
     opts = opts || {};
     return '<div class="shop-ni' + (on ? ' on' : '') + '" data-p="' + p + '"'
       + (opts.k != null ? ' data-k="' + opts.k + '"' : '')
-      + (opts.indent ? ' style="padding-left:1.35rem"' : '')
       + ' onclick="' + (opts.onclick || ('navigate(\'' + p + '\')')) + '">'
-      + (opts.icon || '') + (opts.icon ? ' ' : '') + esc(label) + '</div>';
+      + esc(label) + '</div>';
   };
 
   let h = '';
-  // 首页（与仓库端分区结构一致）
+  // 首页筛选（侧栏只留 Início 分区，与相册端 chip 导航一致）
   h += '<div class="shop-nl">' + t('navHome') + '</div>';
   h += ni('home', t('navHomeAll'), page === 'home' && !homeLabel, {
-    icon: icons.home,
     onclick: "setHomeLabel('')"
   });
   [['novo','Novo'],['normal','Normal'],['oferta','Oferta'],['promocao','Promoção']].forEach(function(pair) {
     h += ni('home', pair[1], page === 'home' && homeLabel === pair[0], {
-      indent: true,
       k: pair[0],
       onclick: "setHomeLabel('" + pair[0] + "')"
     });
   });
-
-  // 购物车
-  h += '<div class="shop-nl">' + t('navCart') + '</div>';
-  h += ni('cart', t('navCart'), page === 'cart' || page === 'checkout', { icon: icons.cart });
-
-  // 订单（与仓库端状态分栏一致）
-  h += '<div class="shop-nl">' + t('navOrders') + '</div>';
-  const orderItems = [
-    ['', t('navOrders'), icons.ord],
-    ['unpaid', t('tabUnpaid'), ''],
-    ['toShip', t('tabToShip'), ''],
-    ['shipped', t('tabShipped'), ''],
-    ['done', t('tabDone'), '']
-  ];
-  orderItems.forEach(function(it) {
-    const on = page === 'orders' && (orderSection || '') === (it[0] || '');
-    h += ni('orders', it[1], on, {
-      k: it[0],
-      icon: it[2] || '',
-      indent: !it[2],
-      onclick: "setOrderSection(this.getAttribute('data-k'))"
-    });
-  });
-
-  // 我的
-  h += '<div class="shop-nl">' + t('navUser') + '</div>';
-  h += ni('user', t('navUser'), page === 'user', { icon: icons.user });
 
   el.innerHTML = h;
   // avatar
