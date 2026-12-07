@@ -112,12 +112,7 @@ a{text-decoration:none;color:inherit}
 .shop-pi.on{background:var(--ac);color:#fff}
 .shop-pi.muted{color:var(--txt3);cursor:default}
 .shop-pi.muted:hover{background:none}
-.shop-sbf{padding:.75rem 1rem;border-top:1px solid rgba(255,255,255,.85);margin-top:auto}
-.shop-sbf .sb-user{display:flex;align-items:center;gap:.55rem;cursor:pointer;padding:.55rem .65rem;border-radius:12px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.85);transition:all .2s}
-.shop-sbf .sb-user:hover{background:rgba(255,255,255,.85);border-color:rgba(255,255,255,.95)}
-.shop-sbf .sba{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.6);border:2px solid rgba(255,255,255,.9);color:var(--ac);display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;font-size:.85rem}
-.shop-sbf .sb-name{font-size:.82rem;font-weight:600}
-.shop-sbf .sb-role{font-size:.62rem;color:var(--txt3);font-weight:500}
+
 .shop-wrap{display:flex;min-height:100vh}
 .shop-main{flex:1;margin-left:340px;display:flex;flex-direction:column;min-width:0}
 .shop-main .main{max-width:1180px}
@@ -752,7 +747,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       <div class="shop-p1" id="shopP1"></div>
       <div class="shop-p2" id="shopP2"></div>
     </div>
-    <div class="sbf"><div class="sb-user" onclick="navigate('user')"><div class="sba" id="sbAvatar">?</div><div style="flex:1;min-width:0"><div id="sbName" class="sb-name">Guest</div><div id="sbRole" class="sb-role">Member</div></div></div></div>
   </aside>
   <div class="shop-main">
   <div class="app" id="app">
@@ -1729,14 +1723,6 @@ function buildShopNav() {
   el.innerHTML = h;
   // 一级/二级分类双面板（与相册端一致）
   renderShopPanels();
-  // avatar
-  const m = Store.member;
-  const av = document.getElementById('sbAvatar');
-  const nm = document.getElementById('sbName');
-  const rl = document.getElementById('sbRole');
-  if (av) av.textContent = (m && (m.name || m.username) || '?').charAt(0).toUpperCase();
-  if (nm) nm.textContent = (m && (m.name || m.username)) || 'Guest';
-  if (rl) rl.textContent = (m && m.email) || 'Member';
 }
 
 // ==================== 侧栏分类双面板（与相册端一致：选上层命中全部下级商品） ====================
