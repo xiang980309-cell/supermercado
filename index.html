@@ -38,7 +38,6 @@ html[lang^="pt"] button,html[lang^="pt"] .btn,html[lang^="pt"] .btn-add-cart,htm
 h2,h3,.sec-title,.detail-name,.uc-name{font-family:'Inter','Noto Sans SC',system-ui,sans-serif;font-size:20px;font-weight:600;line-height:1.25}
 /* 大标题：中文 32–48，葡文 36–56 */
 h1,.hero h1,.auth-title{font-family:'Inter','Noto Sans SC',system-ui,sans-serif;font-size:36px;font-weight:700;line-height:1.15}
-html[lang^="pt"] h1,html[lang^="pt"] .hero h1,html[lang^="pt"] .auth-title{font-size:40px;font-weight:700}
 /* 数字统一 Inter */
 .mono,input[type=number],.order-no,.prod-price,.detail-price{font-family:'Inter',sans-serif;font-variant-numeric:tabular-nums}
 ::selection{background:var(--ac);color:#fff}
@@ -56,9 +55,10 @@ a{text-decoration:none;color:inherit}
 .logo{display:flex;align-items:center;gap:.5rem;flex-shrink:0}
 .logo-icon{width:34px;height:34px;background:var(--ac);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:1rem;font-style:normal;box-shadow:0 2px 8px rgba(5,150,105,.3)}
 .logo-text{font-weight:700;font-size:1.15rem;color:var(--txt)}.logo-text span{color:var(--ac)}
-.hdr-search{flex:1;max-width:420px;display:flex;align-items:center;gap:.45rem;background:var(--bg3);border:2px solid transparent;border-radius:var(--r);padding:.35rem .75rem;transition:all var(--tr)}
+.hdr-search{flex:1;max-width:420px;display:flex;align-items:center;gap:.45rem;background:var(--bg3);border:2px solid var(--border2,#c5cad6);border-radius:var(--r);padding:.35rem .75rem;transition:all var(--tr)}
 .hdr-search:focus-within{background:var(--bg2);border-color:var(--ac);box-shadow:0 0 0 4px var(--ac3)}
-.hdr-search input{flex:1;min-width:0;width:100%;padding:.25rem 0;background:transparent;border:none;outline:none;color:var(--txt);font-size:.85rem}
+.hdr-search input,.hdr-search input[type="text"]{flex:1;min-width:0;width:100%;height:38px;padding:0 .75rem;background:transparent;border:none;outline:none;color:var(--txt);font-size:.85rem}
+.hdr-search input:focus,.hdr-search input[type="text"]:focus{background:transparent;box-shadow:none;border:none}
 .hdr-search input::placeholder{color:var(--txt3)}
 .hdr-search svg{flex-shrink:0;width:16px;height:16px;color:var(--txt3);pointer-events:none}
 .hdr-actions{display:flex;align-items:center;gap:.6rem;margin-left:auto}
@@ -95,6 +95,9 @@ a{text-decoration:none;color:inherit}
 .shop-sb .sbh i{width:30px;height:30px;background:var(--ac);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:.95rem;font-style:normal}
 .shop-sb .sbh b{font-family:'Inter',sans-serif;font-weight:700;font-size:1rem;font-style:normal;letter-spacing:-.01em}
 .shop-sb .sbh b span{color:var(--ac)}
+.sb-collapse{margin-left:auto;background:none;border:none;color:var(--txt2);cursor:pointer;width:44px;height:44px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:10px;flex-shrink:0;transition:all .2s}
+.sb-collapse:hover{color:var(--txt);background:rgba(255,255,255,.85)}
+.sb-collapse svg{width:20px;height:20px}
 .shop-nav{padding:.25rem .55rem}
 .shop-nl{font-size:.62rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--txt3);padding:.85rem .65rem .35rem}
 .shop-chips{display:flex;flex-wrap:wrap;gap:.35rem;padding:.15rem .65rem .85rem}
@@ -114,7 +117,7 @@ a{text-decoration:none;color:inherit}
 .shop-pi.muted:hover{background:none}
 
 .shop-wrap{display:flex;min-height:100vh}
-.shop-main{flex:1;margin-left:340px;display:flex;flex-direction:column;min-width:0}
+.shop-main{flex:1;margin-left:340px;display:flex;flex-direction:column;min-width:0;transition:margin-left .3s ease}
 .shop-main .main{max-width:1180px}
 @media(max-width:900px){
   .shop-sb{transform:translateX(-100%);width:100vw;box-shadow:none}
@@ -122,6 +125,12 @@ a{text-decoration:none;color:inherit}
   .shop-main{margin-left:0}
   .shop-sb-toggle{display:inline-flex}
   .shop-p1,.shop-p2{flex:1 1 50%}
+}
+/* 侧栏收起（仅桌面生效；手机端由抽屉开合控制） */
+@media(min-width:901px){
+  .shop-wrap.sb-collapsed .shop-sb{transform:translateX(-100%)}
+  .shop-wrap.sb-collapsed .shop-main{margin-left:0}
+  .shop-wrap.sb-collapsed .shop-sb-toggle{display:inline-flex}
 }
 
 
@@ -274,11 +283,6 @@ a{text-decoration:none;color:inherit}
 .detail-price{font-size:1.5rem;font-weight:800;color:var(--red)}
 .detail-price .price-unit{font-size:.8rem;font-weight:500}
 .detail-original{font-size:.8rem;color:var(--txt3);text-decoration:line-through;margin-left:.5rem}
-.detail-level-prices{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem;margin-top:.6rem}
-.level-price-item{display:flex;align-items:center;gap:.4rem;padding:.4rem .6rem;background:var(--bg2);border-radius:8px;font-size:.72rem}
-.level-price-item .lp-icon{font-size:1rem}
-.level-price-item .lp-name{color:var(--txt2);flex:1}
-.level-price-item .lp-price{font-weight:600;color:var(--ac)}
 .detail-desc{margin-bottom:1rem}
 .detail-desc h3{font-size:.85rem;font-weight:600;margin-bottom:.4rem;color:var(--txt2)}
 .detail-desc p{font-size:.82rem;color:var(--txt2);line-height:1.7}
@@ -294,7 +298,7 @@ a{text-decoration:none;color:inherit}
 .qty-btn{width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all var(--tr);color:var(--txt2);font-size:1.1rem}
 .qty-btn:hover{background:var(--bg3);color:var(--txt)}
 .qty-btn.disabled{opacity:.3;cursor:not-allowed}
-.qty-val{width:44px;text-align:center;font-weight:600;font-size:.9rem;border:none;border-left:1px solid var(--border);border-right:1px solid var(--border);padding:.4rem 0}
+.qty-box .qty-val{width:44px;height:38px;text-align:center;font-weight:600;font-size:.9rem;border:none;border-left:1px solid var(--border2,#c5cad6);border-right:1px solid var(--border2,#c5cad6);border-radius:0;background:#fff;padding:0}
 .stock-hint{font-size:.7rem;color:var(--txt3);margin-left:.5rem}
 
 /* ACTION BAR */
@@ -370,7 +374,6 @@ a{text-decoration:none;color:inherit}
 .uc-avatar{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:1.4rem;font-weight:700;border:2px solid rgba(255,255,255,.3)}
 .uc-info{flex:1}
 .uc-name{font-size:1.1rem;font-weight:700;margin-bottom:.15rem}
-.uc-level{display:inline-flex;align-items:center;gap:.3rem;padding:.2rem .6rem;background:rgba(255,255,255,.15);border-radius:20px;font-size:.72rem;font-weight:500}
 .uc-stats{display:flex;gap:1rem;margin-top:1rem;position:relative;z-index:1}
 .uc-stat{text-align:center;flex:1}
 .uc-stat-val{font-size:1.3rem;font-weight:700}
@@ -473,7 +476,6 @@ a{text-decoration:none;color:inherit}
   .prod-name{font-size:.8rem}
   .prod-price{font-size:.92rem}
   .subcats-grid{grid-template-columns:repeat(3,1fr);gap:.5rem}
-  .detail-level-prices{grid-template-columns:1fr}
   .cart-item{padding:.6rem}
   .cart-item-img{width:64px;height:64px}
   .uc-header{padding:1.2rem}
@@ -594,7 +596,7 @@ body{
 .btn:active,.hdr-btn:active{transform:scale(.98)}
 input,select,textarea{
   border-radius:12px;
-  border:1px solid var(--border);
+  border:1px solid var(--border2,#c5cad6);
   transition:border-color .18s,box-shadow .18s
 }
 input:focus,select:focus,textarea:focus{
@@ -618,12 +620,12 @@ textarea{
   height:38px;
   box-sizing:border-box;
   border-radius:10px;
-  border:1px solid var(--bd);
-  background:rgba(255,255,255,.035);
-  color:var(--t1);
+  border:1px solid var(--border2,#c5cad6);
+  background:#fff;
+  color:var(--txt);
   padding:0 .75rem;
   font-size:.82rem;
-  transition:border-color var(--tr-s),box-shadow var(--tr-s),background var(--tr-s)
+  transition:border-color .18s,box-shadow .18s,background .18s
 }
 input[type="number"]{
   -moz-appearance:textfield;
@@ -640,30 +642,30 @@ input[type="number"]::-webkit-inner-spin-button{
 }
 input[type="text"]:hover,
 input[type="number"]:hover,
-textarea:hover{border-color:var(--bl);background:rgba(255,255,255,.05)}
+textarea:hover{border-color:var(--ac);background:#fff}
 input:focus,textarea:focus,select:focus{
   outline:none;
   border-color:rgba(5,150,105,.55);
   box-shadow:0 0 0 3px rgba(5,150,105,.16);
-  background:rgba(255,255,255,.05)
+  background:#fff
 }
-input::placeholder,textarea::placeholder{color:var(--t3)}
+input::placeholder,textarea::placeholder{color:var(--txt3)}
 input[type="checkbox"]{
   appearance:none;
   -webkit-appearance:none;
   width:18px;
   height:18px;
   border-radius:5px;
-  border:1.5px solid var(--bl);
-  background:rgba(255,255,255,.03);
+  border:1.5px solid var(--border2,#c5cad6);
+  background:#fff;
   cursor:pointer;
   flex-shrink:0;
   position:relative;
-  transition:all var(--tr-s)
+  transition:all .18s
 }
 input[type="checkbox"]:hover{
   border-color:var(--ac);
-  background:var(--ag)
+  background:var(--ac3)
 }
 input[type="checkbox"]:checked{
   background:var(--ac);
@@ -690,9 +692,9 @@ input[type="checkbox"]:checked::after{
 #bulk_sel,#lp_\d,
 input[id^="lp_"]{
   height:34px !important;
-  background:rgba(255,255,255,.035) !important;
-  border:1px solid var(--bd) !important;
-  color:var(--t1) !important;
+  background:#fff !important;
+  border:1px solid var(--border2,#c5cad6) !important;
+  color:var(--txt) !important;
   border-radius:9px !important
 }
 /* end form controls unified */
@@ -746,7 +748,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <div class="shop-wrap">
   <div class="sov" id="sov" onclick="togSB()"></div>
   <aside class="shop-sb" id="shopSidebar">
-    <div class="sbh"><i>C</i><b>Cloud<span>Stock</span></b></div>
+    <div class="sbh"><i>C</i><b>Cloud<span>Stock</span></b><button type="button" class="sb-collapse" onclick="toggleSbCollapse()" title="收起侧栏"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 17l-5-5 5-5"/><path d="M18 17l-5-5 5-5"/></svg></button></div>
     <nav class="shop-nav" id="shopNav"></nav>
     <div class="shop-panels">
       <div class="shop-p1" id="shopP1"></div>
@@ -924,13 +926,13 @@ const i18n = {
     password:'密码',pwdPH:'设置密码（至少6位）',
     confirmPwd:'确认密码',confirmPwdPH:'再次输入密码',
     sendCodeAndRegister:'发送验证码并注册',alreadyHaveAccount:'已有账号？',goLogin:'去登录',
-    verifyCodeSent:'验证码已发送至',verifyCode:'8 位验证码',verifyCodePH:'00000000',
+    verifyCodeSent:'验证码已发送至',verifyCode:'验证码（6-8 位）',verifyCodePH:'000000',
     verifyAndComplete:'验证并完成注册',resendAfter:'{0} 秒后可重新发送',resendCode:'重新发送验证码',
     backToEdit:'← 返回修改信息',
     emailOrPhone:'邮箱 / 手机号',enterEmailOrPhone:'输入邮箱或手机号',
     enterPwd:'输入密码',forgotPwd:'忘记密码？',
     noAccount:'还没有账号？',goRegister:'去注册',
-    registerEmail:'注册邮箱',resetCodeHint:'邮件含 8 位验证码；也可直接点邮件里的链接完成验证',sendCode:'发送验证码',
+    registerEmail:'注册邮箱',resetCodeHint:'邮件含数字验证码；也可直接点邮件里的链接完成验证',sendCode:'发送验证码',
     backToLogin:'← 返回登录',newPwd:'新密码',newPwdPH:'设置新密码（至少6位）',
     confirmNewPwd:'确认新密码',confirmNewPwdPH:'再次输入新密码',
     resetPwd:'重置密码',reEnterEmail:'← 重新输入邮箱',
@@ -939,7 +941,7 @@ const i18n = {
     enterEmail:'请填写邮箱，用于接收验证码',setUsername:'请设置用户名',
     pwdMin6:'密码至少6位',pwdMismatch:'两次密码不一致',
     emailRegistered:'该邮箱已注册，请直接登录',usernameTaken:'该用户名已被使用',
-    verifyCodeSentSuccess:'验证码已发送到您的邮箱（含链接或数字码）',enter6Code:'请输入邮件中的 8 位验证码，或点击邮件链接后再继续',
+    verifyCodeSentSuccess:'验证码已发送到您的邮箱（含链接或数字码）',enter6Code:'请输入邮件中的 6-8 位验证码，或点击邮件链接后再继续',
     regInfoLost:'注册信息丢失，请重新注册',verifyCodeError:'验证码错误或已过期',
     verifying:'验证中...',registerSuccess:'注册成功！欢迎加入',
     enterResetEmail:'请输入邮箱',emailNotRegistered:'该邮箱未注册',
@@ -1046,13 +1048,13 @@ const i18n = {
     password:'Senha',pwdPH:'Mínimo 6 caracteres',
     confirmPwd:'Confirmar Senha',confirmPwdPH:'Digite a senha novamente',
     sendCodeAndRegister:'Enviar Código e Cadastrar',alreadyHaveAccount:'Já tem conta？',goLogin:'Fazer login',
-    verifyCodeSent:'Código enviado para',verifyCode:'Código de 8 dígitos',verifyCodePH:'00000000',
+    verifyCodeSent:'Código enviado para',verifyCode:'Código (6-8 dígitos)',verifyCodePH:'000000',
     verifyAndComplete:'Verificar e Concluir',resendAfter:'Reenviar em {0}s',resendCode:'Reenviar código',
     backToEdit:'← Voltar e editar',
     emailOrPhone:'E-mail / Telefone',enterEmailOrPhone:'Digite e-mail ou telefone',
     enterPwd:'Digite a senha',forgotPwd:'Esqueceu a senha？',
     noAccount:'Não tem conta？',goRegister:'Cadastrar',
-    registerEmail:'E-mail cadastrado',resetCodeHint:'O e-mail contém código de 8 dígitos; ou clique no link do e-mail',sendCode:'Enviar Código',
+    registerEmail:'E-mail cadastrado',resetCodeHint:'O e-mail contém um código numérico; ou clique no link do e-mail',sendCode:'Enviar Código',
     backToLogin:'← Voltar ao login',newPwd:'Nova Senha',newPwdPH:'Mínimo 6 caracteres',
     confirmNewPwd:'Confirmar Nova Senha',confirmNewPwdPH:'Digite a senha novamente',
     resetPwd:'Redefinir Senha',reEnterEmail:'← Digitar e-mail novamente',
@@ -1061,7 +1063,7 @@ const i18n = {
     enterEmail:'Preencha o e-mail',setUsername:'Escolha um nome de usuário',
     pwdMin6:'Senha mínima de 6 caracteres',pwdMismatch:'Senhas não conferem',
     emailRegistered:'E-mail já registrado, faça login',usernameTaken:'Usuário já existe',
-    verifyCodeSentSuccess:'Código enviado para seu e-mail',enter6Code:'Digite o código de 8 dígitos',
+    verifyCodeSentSuccess:'Código enviado para seu e-mail',enter6Code:'Digite o código de 6-8 dígitos do e-mail, ou use o link do e-mail',
     regInfoLost:'Dados perdidos, registre-se novamente',verifyCodeError:'Código incorreto ou expirado',
     verifying:'Verificando...',registerSuccess:'Cadastro concluído! Bem-vindo!',
     enterResetEmail:'Digite o e-mail',emailNotRegistered:'E-mail não registrado',
@@ -1136,8 +1138,6 @@ const Store = {
   categories: [],
   products: [],
   productCats: [],
-  levels: [],
-  levelPrices: [],
   member: null,
   cart: [],
   orders: [],
@@ -1397,11 +1397,6 @@ async function loadAllData() {
       sizeStock: (function(ss){ try { return typeof ss === 'string' ? JSON.parse(ss) : (ss || {}); } catch(_) { return {}; } })(p.size_stock), sizes: p.sizes || []
       };
     });
-    // Optional tables - only query if they exist
-    try {
-      const { data: levelData, error: levelErr } = await sb.from('member_levels').select('*').order('order_num');
-      if (!levelErr) Store.levels = levelData || [];
-    } catch(e) {}
   } catch(e) {
     console.error('Load data error:', e);
   }
@@ -1452,13 +1447,9 @@ async function loadMemberOrders() {
 }
 
 // ==================== 价格逻辑 ====================
+// 会员等级制度已清除：所有用户统一 product.price
 function getProductPrice(product) {
-  if (!Store.member || !Store.member.member_level) return product.price;
-  const lp = Store.levelPrices.find(x => x.product_id === product.id && x.level_id === Store.member.member_level);
-  if (lp) return Number(lp.price);
-  const level = Store.levels.find(l => l.id === Store.member.member_level);
-  if (level && level.discount < 1) return product.price * level.discount;
-  return product.price;
+  return Number(product.price) || 0;
 }
 
 function getCartPrice(product, qty, cartTotalQty) {
@@ -1469,14 +1460,6 @@ function getCartPrice(product, qty, cartTotalQty) {
     price = Math.max(0, price - 5);
   }
   return price;
-}
-
-function getLevelPrices(product) {
-  return Store.levels.map(level => {
-    const lp = Store.levelPrices.find(x => x.product_id === product.id && x.level_id === level.id);
-    const price = lp ? Number(lp.price) : (level.discount < 1 ? product.price * level.discount : product.price);
-    return { level, price };
-  });
 }
 
 // ==================== 分类工具 ====================
@@ -1795,8 +1778,29 @@ function closeSB() {
   if (ov) ov.classList.remove('show');
 }
 
-// 与仓库端一致：侧栏唤出/收起
+// 侧栏收起/展开（桌面折叠 + 状态记忆；手机端收起按钮=关闭抽屉）
+function toggleSbCollapse() {
+  if (window.matchMedia('(max-width:900px)').matches) { closeSB(); return; }
+  const w = document.querySelector('.shop-wrap');
+  if (!w) return;
+  const col = w.classList.toggle('sb-collapsed');
+  try { localStorage.setItem('cs-sb-collapsed', col ? '1' : '0'); } catch (_) {}
+}
+try {
+  if (localStorage.getItem('cs-sb-collapsed') === '1') {
+    const w = document.querySelector('.shop-wrap');
+    if (w) w.classList.add('sb-collapsed');
+  }
+} catch (_) {}
+
+// 与仓库端一致：侧栏唤出/收起（桌面折叠态下汉堡=重新展开）
 function togSB() {
+  const w = document.querySelector('.shop-wrap');
+  if (w && w.classList.contains('sb-collapsed') && !window.matchMedia('(max-width:900px)').matches) {
+    w.classList.remove('sb-collapsed');
+    try { localStorage.setItem('cs-sb-collapsed', '0'); } catch (_) {}
+    return;
+  }
   const sb = document.getElementById('shopSidebar');
   const ov = document.getElementById('sov');
   if (sb) sb.classList.toggle('open');
@@ -1968,25 +1972,25 @@ function renderHome() {
     if (l === 'promo' || l === 'promocao' || l === 'promotion') return 'promocao';
     return l;
   };
-  const LAB_TITLE = { novo: 'Novo', oferta: 'Oferta', promocao: 'Promoção' };
+  const LAB_TITLE = { novo: 'Novo', normal: 'Normal', oferta: 'Oferta', promocao: 'Promoção' };
 
   // Hero
   if (!searchQuery) {
     html += '<div class="hero"><h1>' + t('welcomeTitle') + '</h1><p>' + t('welcomeDesc') + '</p></div>';
   }
 
-  // Hero 下筛选分页：Novo / Oferta / Promoção / Categories
+  // Hero 下筛选分页：Novo / Oferta / Promoção / Normal
   if (!searchQuery) {
     const tabs = [
       { k: 'novo', name: 'Novo', color: '#22c55e', icon: '🆕' },
+      { k: 'normal', name: 'Normal', color: '#06b6d4', icon: '👕' },
       { k: 'oferta', name: 'Oferta', color: '#f59e0b', icon: '🏷️' },
-      { k: 'promocao', name: 'Promoção', color: '#7c5bf0', icon: '🎉' },
-      { k: 'cats', name: t('categories') || 'Categories', color: '#4f6ef7', icon: '🗂️' }
+      { k: 'promocao', name: 'Promoção', color: '#7c5bf0', icon: '🎉' }
     ];
     const active = homeLabel === 'promo' ? 'promocao' : homeLabel;
     html += '<div class="home-tabs">';
     tabs.forEach(tab => {
-      const on = (tab.k === 'cats') ? (active === 'cats') : (active === tab.k || (tab.k === 'promocao' && active === 'promo'));
+      const on = (active === tab.k || (tab.k === 'promocao' && active === 'promo'));
       html += '<div class="home-tab' + (on ? ' on' : '') + '" onclick="setHomeTab(\'' + tab.k + '\')">'
         + '<div class="ht-ic" style="background:' + tab.color + '22;color:' + tab.color + '">' + tab.icon + '</div>'
         + '<div class="ht-name">' + tab.name + '</div></div>';
@@ -2011,15 +2015,7 @@ function renderHome() {
     html += '</div>';
   }
 
-  // Category block cards FIRST（标签筛选时隐藏，直接看商品）
-  if (!searchQuery && (!homeLabel || homeLabel === 'cats')) {
-    const currentCatId = window._filterCatId || 'all';
-    const catsToShow = currentCatId === 'all' ? getRootCats() : getChildren(currentCatId);
-    if (catsToShow.length > 0) {
-      html += '<div class="sec-title"><div class="sec-dot"></div>' + (isRoot ? t('categories') : t('subCats')) + '</div>';
-      html += '<div class="cat-row-list">' + renderCatRowList(catsToShow, 0) + '</div>';
-    }
-  }
+  // Category block 已移除：主界面不再显示 Categorias（分类浏览走侧栏双面板）
 
   // Labeled products sections AFTER categories
   if (isRoot) {
@@ -2131,7 +2127,6 @@ function openDetail(productId) {
   if (!p) return;
 
   const price = getProductPrice(p);
-  const levelPrices = getLevelPrices(p);
   const cats = getProductCats(p);
 
   let html = '';
@@ -2188,25 +2183,24 @@ function openDetail(productId) {
     html += '<div style="display:flex;flex-wrap:wrap;gap:.4rem">';
     (p.sizes || []).forEach(s => {
       const stock = getSizeStock(p, s);
-      const disabled = stock <= 0 && hasSizeStock(p);
-      html += '<div class="size-option" data-size="' + s + '" onclick="selectSize(\'' + s + '\',' + (stock || 1) + ')" style="padding:.35rem .7rem;border:1.5px solid ' + (disabled ? 'var(--border)' : 'var(--ac)') + ';border-radius:8px;font-size:.8rem;cursor:' + (disabled ? 'not-allowed' : 'pointer') + ';opacity:' + (disabled ? '0.4' : '1') + ';background:var(--ac3);user-select:none">' + s + '</div>';
+      if (hasSizeStock(p) && stock <= 0) return; // 无库存尺码不显示
+      html += '<div class="size-option" data-size="' + s + '" onclick="selectSize(\'' + s + '\',' + (stock || 1) + ')" style="padding:.35rem .7rem;border:1.5px solid var(--ac);border-radius:8px;font-size:.8rem;cursor:pointer;background:var(--ac3);user-select:none">' + s + '</div>';
     });
     html += '</div>';
     html += '<div id="sizeQtyPanel" style="margin-top:.75rem;display:flex;flex-direction:column;gap:.45rem"></div>';
     html += '</div>';
   }
 
-  // Spec selector (bag/case)
+  // Spec selector (bag/case) — 会员等级制度已清除，不再按等级限制
   selectedSpec = 'piece';
   if (p.has_bag || p.has_case) {
-    const mLevel = Store.member ? (Store.levels.find(l => l.id === Store.member.member_level) || {}).code || '' : '';
     html += '<div style="margin-bottom:1rem"><div style="font-size:.82rem;font-weight:500;color:var(--txt2);margin-bottom:.4rem">' + t('selectSpec') + '</div>';
     html += '<div style="display:flex;flex-wrap:wrap;gap:.4rem">';
     html += '<div class="spec-option" data-spec="piece" onclick="selectSpec(\'piece\')" style="padding:.35rem .7rem;border:1.5px solid var(--ac);border-radius:8px;font-size:.8rem;cursor:pointer;background:var(--ac)">' + t('piece') + '</div>';
-    if (p.has_bag && (mLevel === 'wholesale_s' || mLevel === 'wholesale_l')) {
+    if (p.has_bag) {
       html += '<div class="spec-option" data-spec="bag" onclick="selectSpec(\'bag\')" style="padding:.35rem .7rem;border:1.5px solid var(--ac);border-radius:8px;font-size:.8rem;cursor:pointer;background:var(--ac3)">' + t('bag') + (p.bag_price ? ' ¥' + fmtPrice(p.bag_price) : '') + '</div>';
     }
-    if (p.has_case && mLevel === 'wholesale_l') {
+    if (p.has_case) {
       html += '<div class="spec-option" data-spec="case" onclick="selectSpec(\'case\')" style="padding:.35rem .7rem;border:1.5px solid var(--ac);border-radius:8px;font-size:.8rem;cursor:pointer;background:var(--ac3)">' + t('caseUnit') + (p.case_price ? ' ¥' + fmtPrice(p.case_price) : '') + '</div>';
     }
     html += '</div></div>';
@@ -2586,10 +2580,6 @@ function renderCart() {
   html += '<div class="cart-summary">';
   html += '<div class="cart-summary-row"><span>' + t('itemQty') + '</span><span>' + Store.cart.reduce((s, i) => s + i.qty, 0) + ' ' + t('pieces') + '</span></div>';
   html += '<div class="cart-summary-row"><span>' + t('itemTotal') + '</span><span>¥' + fmtPrice(total) + '</span></div>';
-  if (Store.member) {
-    const level = Store.levels.find(l => l.id === Store.member.member_level);
-    if (level) html += '<div class="cart-summary-row"><span>' + t('memberLevel') + '</span><span>' + level.icon + ' ' + esc(level.name) + '</span></div>';
-  }
   html += '<div class="cart-summary-row total"><span>' + t('total') + '</span><span class="cs-val">¥' + fmtPrice(total) + '</span></div>';
   if (cartTotalQty >= 36 || Store.cart.some(i => i.qty >= 12)) {
     html += '<div style="color:var(--green);font-size:.78rem;text-align:right;padding-top:.3rem">' + t('bulkDiscount') + '</div>';
@@ -3130,10 +3120,6 @@ function renderCheckout() {
   html += '<div class="cart-summary-row"><span>' + t('itemQty') + '</span><span>' + cartTotalQty + ' ' + t('pieces') + '</span></div>';
   html += '<div class="cart-summary-row"><span>' + t('itemTotal') + '</span><span>￥' + fmtPrice(goodsTotal) + '</span></div>';
   html += '<div class="cart-summary-row"><span>' + t('shippingCost') + '</span><span>￥' + fmtPrice(shipFee) + '</span></div>';
-  if (Store.member) {
-    const level = Store.levels.find(l => l.id === Store.member.member_level);
-    if (level) html += '<div class="cart-summary-row"><span>' + t('memberLevel') + '</span><span>' + level.icon + ' ' + esc(level.name) + '</span></div>';
-  }
   html += '<div class="cart-summary-row total"><span>' + t('total') + '</span><span class="cs-val">￥' + fmtPrice(total) + '</span></div>';
   html += '</div>';
   // 付款账号（可点复制）
@@ -3812,6 +3798,26 @@ async function sendVerifyCode(email) {
   if (error) throw new Error(t('verifyCodeError') + (error.error_description || error.message || error.error_code || 'otp_failed'));
 }
 
+// 邮箱 OTP 校验：GoTrue 按用户状态把码存进不同字段（未确认新用户→confirmation，已确认用户→recovery），
+// 固定 type 会对老用户必然 403；这里按 email → magiclink → recovery 顺序兜底，任一通过即视为邮箱验证成功
+async function verifyEmailOtp(email, code) {
+  const types = ['email', 'magiclink', 'recovery'];
+  let last = null;
+  for (let i = 0; i < types.length; i++) {
+    const r = await sb.auth.verifyOtp({ email: email, token: code, type: types[i] });
+    if (!r.error) return r.data;
+    last = r.error;
+  }
+  throw new Error(t('verifyCodeError') + ((last && (last.error_description || last.message || last.error_code)) || ''));
+}
+
+// 重置密码发码：走 recovery 通道（触发 Supabase「Reset Password」邮件模板，与注册的 Magic Link 模板分开）
+// ⚠️ 只对已存在于 auth.users 的邮箱发信；存量客户需先跑 04-supabase/ensure_auth_users.ps1 补建
+async function sendResetCode(email) {
+  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: (window.location && window.location.origin) ? window.location.origin + '/' : 'https://client.shawntostore.com/' });
+  if (error) throw new Error(t('verifyCodeError') + (error.error_description || error.message || error.error_code || 'otp_failed'));
+}
+
 async function resendCode() {
   if (!pendingRegData?.email) return;
   try {
@@ -3877,7 +3883,7 @@ async function doVerify() {
   const errEl = $('authError');
   const code = ($('authCode') || {}).value.trim();
 
-  if (!code || code.length !== 8) { errEl.textContent = t('enter6Code'); errEl.classList.add('show'); return; }
+  if (!code || code.length < 6 || code.length > 8) { errEl.textContent = t('enter6Code'); errEl.classList.add('show'); return; }
   if (!pendingRegData) { errEl.textContent = t('regInfoLost'); errEl.classList.add('show'); return; }
 
   try {
@@ -3886,12 +3892,7 @@ async function doVerify() {
     if (btn) { btn.textContent = t('verifying'); btn.disabled = true; }
 
     // 验证 OTP
-    const { data, error } = await sb.auth.verifyOtp({
-      email: pendingRegData.email,
-      token: code,
-      type: 'email'
-    });
-    if (error) throw new Error(t('verifyCodeError'));
+    await verifyEmailOtp(pendingRegData.email, code);
 
     // OTP 验证通过，创建账号
     await registerMember(pendingRegData.email, pendingRegData.phone, pendingRegData.password, pendingRegData.name, pendingRegData.username);
@@ -3916,7 +3917,8 @@ async function doResetRequest() {
   try {
     errEl.classList.remove('show');
     pendingResetEmail = email;
-    await sendVerifyCode(email);
+    try { sessionStorage.setItem('cs_reset_email', email); } catch (_) {}
+    await sendResetCode(email);
     startVerifyCountdown();
     authMode = 'resetVerify';
     renderPage();
@@ -3928,11 +3930,12 @@ async function doResetRequest() {
 
 async function doResetConfirm() {
   const errEl = $('authError');
+  const btn = $('resetBtn');
   const code = ($('resetCode') || {}).value.trim();
   const newPwd = ($('resetNewPwd') || {}).value;
   const newPwd2 = ($('resetNewPwd2') || {}).value;
-  if (code && code.length !== 8) {
-    if (btn) { btn.disabled = false; if (btn.textContent === t('resetting')) btn.textContent = t('resetSuccess') ? t('resetSuccess') : 'OK'; }
+  if (code && (code.length < 6 || code.length > 8)) {
+    if (btn) { btn.disabled = false; btn.textContent = t('resetPwd'); }
     errEl.textContent = t('enter6Code');
     errEl.classList.add('show');
     return;
@@ -3941,12 +3944,12 @@ async function doResetConfirm() {
   if (newPwd !== newPwd2) { errEl.textContent = t('pwdMismatch'); errEl.classList.add('show'); return; }
   try {
     errEl.classList.remove('show');
-    const btn = $('resetBtn');
     if (btn) { btn.textContent = t('resetting'); btn.disabled = true; }
-    // 1) 有 6 位码则校验；2) 或用户已点邮件链接（magic link）已有会话
-    if (code && code.length === 8) {
-      const { error } = await sb.auth.verifyOtp({ email: pendingResetEmail, token: code, type: 'email' });
-      if (error) throw new Error(t('verifyCodeError'));
+    if (!pendingResetEmail) { try { pendingResetEmail = sessionStorage.getItem('cs_reset_email') || null; } catch (_) {} }
+    // 1) 有 6-8 位码则校验；2) 或用户已点邮件链接（magic link）已有会话
+    if (code) {
+      if (!pendingResetEmail) throw new Error(t('regInfoLost') || 'reset email lost');
+      await verifyEmailOtp(pendingResetEmail, code);
     } else {
       const { data: sessData } = await sb.auth.getSession();
       const hasSess = !!(sessData && sessData.session);
@@ -3962,6 +3965,7 @@ async function doResetConfirm() {
     try { await sb.auth.signOut({ scope: 'local' }); } catch (_) {}
     if (rp.error || (rp.data && rp.data.ok === false)) throw new Error(t('updateFailed') || 'reset_failed');
     pendingResetEmail = null;
+    try { sessionStorage.removeItem('cs_reset_email'); } catch (_) {}
     if (verifyTimer) { clearInterval(verifyTimer); verifyTimer = null; }
     toast(t('resetSuccess'), 'success');
     authMode = 'login';
@@ -3976,7 +3980,7 @@ async function doResetConfirm() {
 async function resendResetCode() {
   if (!pendingResetEmail) return;
   try {
-    await sendVerifyCode(pendingResetEmail);
+    await sendResetCode(pendingResetEmail);
     startVerifyCountdown();
     toast(t('verifyCodeResent'), 'success');
     renderPage();
@@ -4000,7 +4004,7 @@ function openEditProfile(mode) {
     html += '<div class="form-group"><label>' + t('newEmail') + '</label><input type="email" id="editNewEmail" placeholder="new@email.com"></div>';
     html += '<button class="auth-submit" onclick="sendEditEmailCode()">' + t('sendCode') + '</button>';
     html += '<div id="editEmailCodeArea" style="display:none;margin-top:1rem">';
-    html += '<div class="form-group"><label>' + t('emailCode') + '</label><input type="text" id="editEmailCode" placeholder="00000000" maxlength="8" style="text-align:center;font-size:1.2rem;letter-spacing:.4rem"></div>';
+    html += '<div class="form-group"><label>' + t('emailCode') + '</label><input type="text" id="editEmailCode" placeholder="000000" maxlength="8" style="text-align:center;font-size:1.2rem;letter-spacing:.4rem"></div>';
     html += '<button class="auth-submit" onclick="confirmEditEmail()">' + t('confirmEdit') + '</button></div>';
   } else {
     html += '<div class="form-group"><label>' + t('currentPhone') + '</label><input type="text" readonly value="' + esc(m.phone || t('notBound')) + '" style="background:var(--bg3);color:var(--txt3)"></div>';
@@ -4074,11 +4078,10 @@ async function confirmEditEmail() {
   const errEl = $('editProfileError');
   const newEmail = ($('editNewEmail') || {}).value.trim();
   const code = ($('editEmailCode') || {}).value.trim();
-  if (!code || code.length !== 8) { errEl.textContent = t('enter6Code'); errEl.classList.add('show'); return; }
+  if (!code || code.length < 6 || code.length > 8) { errEl.textContent = t('enter6Code'); errEl.classList.add('show'); return; }
   try {
     errEl.classList.remove('show');
-    const { error } = await sb.auth.verifyOtp({ email: newEmail, token: code, type: 'email' });
-    if (error) throw new Error(t('verifyCodeError'));
+    await verifyEmailOtp(newEmail, code);
     const em = await sb.rpc('member_change_email', { p_id: Store.member.id, p_new_email: newEmail });
     if (em.error || (em.data && em.data.ok === false)) throw new Error(t('verifyCodeError') || 'email_change_failed');
     try { await sb.auth.signOut({ scope: 'local' }); } catch (_) {}
@@ -4346,7 +4349,6 @@ async function saveNewAddress() {
 
 function renderUserCenter() {
   const m = Store.member;
-  const level = Store.levels.find(l => l.id === m.member_level) || Store.levels[0];
   const initial = (m.name || m.nickname || 'U')[0].toUpperCase();
 
 
@@ -4355,8 +4357,8 @@ function renderUserCenter() {
 
   // Header
   html += '<div class="uc-header">';
-  html += '<div class="uc-user-row"><div class="uc-avatar">' + initial + '</div><div class="uc-info"><div class="uc-name">' + esc(m.name || m.nickname || t('my')) + '</div><div class="uc-level">' + (level ? level.icon + ' ' + esc(level.name) : '🥉 ' + t('notSet')) + '</div></div></div>';
-  html += '<div class="uc-stats"><div class="uc-stat"><div class="uc-stat-val">' + (m.order_count || 0) + '</div><div class="uc-stat-label">' + t('myOrdersMenu') + '</div></div><div class="uc-stat"><div class="uc-stat-val">¥' + fmtPrice(m.total_spent || 0) + '</div><div class="uc-stat-label">' + t('itemTotal') + '</div></div><div class="uc-stat"><div class="uc-stat-val">' + (level ? level.discount < 1 ? (level.discount * 10).toFixed(1) + '折' : t('noDiscount') : '-') + '</div><div class="uc-stat-label">' + t('noDiscount') + '</div></div></div>';
+  html += '<div class="uc-user-row"><div class="uc-avatar">' + initial + '</div><div class="uc-info"><div class="uc-name">' + esc(m.name || m.nickname || t('my')) + '</div></div></div>';
+  html += '<div class="uc-stats"><div class="uc-stat"><div class="uc-stat-val">' + (m.order_count || 0) + '</div><div class="uc-stat-label">' + t('myOrdersMenu') + '</div></div><div class="uc-stat"><div class="uc-stat-val">¥' + fmtPrice(m.total_spent || 0) + '</div><div class="uc-stat-label">' + t('itemTotal') + '</div></div></div>';
   html += '</div>';
 
   // Account info
