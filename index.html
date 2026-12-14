@@ -926,13 +926,13 @@ const i18n = {
     password:'密码',pwdPH:'设置密码（至少6位）',
     confirmPwd:'确认密码',confirmPwdPH:'再次输入密码',
     sendCodeAndRegister:'发送验证码并注册',alreadyHaveAccount:'已有账号？',goLogin:'去登录',
-    verifyCodeSent:'验证码已发送至',verifyCode:'验证码（6-8 位）',verifyCodePH:'000000',verifyOnly:'验证',
+    verifyCodeSent:'验证码已发送至',verifyCode:'8 位验证码',verifyCodePH:'00000000',verifyOnly:'验证',
     verifyAndComplete:'验证并完成注册',resendAfter:'{0} 秒后可重新发送',resendCode:'重新发送验证码',
     backToEdit:'← 返回修改信息',
     emailOrPhone:'邮箱 / 手机号',enterEmailOrPhone:'输入邮箱或手机号',
     enterPwd:'输入密码',forgotPwd:'忘记密码？',
     noAccount:'还没有账号？',goRegister:'去注册',
-    registerEmail:'注册邮箱',resetCodeHint:'邮件含数字验证码；也可直接点邮件里的链接完成验证',sendCode:'发送验证码',
+    registerEmail:'注册邮箱',resetCodeHint:'邮件含 8 位验证码，请在有效期内使用',sendCode:'发送验证码',
     backToLogin:'← 返回登录',newPwd:'新密码',newPwdPH:'设置新密码（至少6位）',
     confirmNewPwd:'确认新密码',confirmNewPwdPH:'再次输入新密码',
     resetPwd:'重置密码',reEnterEmail:'← 重新输入邮箱',
@@ -941,7 +941,7 @@ const i18n = {
     enterEmail:'请填写邮箱，用于接收验证码',setUsername:'请设置用户名',
     pwdMin6:'密码至少6位',pwdMismatch:'两次密码不一致',
     emailRegistered:'该邮箱已注册，请直接登录',usernameTaken:'该用户名已被使用',
-    verifyCodeSentSuccess:'验证码已发送到您的邮箱（含链接或数字码）',enter6Code:'请输入邮件中的 6-8 位验证码，或点击邮件链接后再继续',
+    verifyCodeSentSuccess:'验证码已发送到您的邮箱',enter6Code:'请输入邮件中的 8 位验证码',
     regInfoLost:'注册信息丢失，请重新注册',verifyCodeError:'验证码错误或已过期',
     verifying:'验证中...',registerSuccess:'注册成功！欢迎加入',
     enterResetEmail:'请输入邮箱',emailNotRegistered:'该邮箱未注册',
@@ -1048,13 +1048,13 @@ const i18n = {
     password:'Senha',pwdPH:'Mínimo 6 caracteres',
     confirmPwd:'Confirmar Senha',confirmPwdPH:'Digite a senha novamente',
     sendCodeAndRegister:'Enviar Código e Cadastrar',alreadyHaveAccount:'Já tem conta？',goLogin:'Fazer login',
-    verifyCodeSent:'Código enviado para',verifyCode:'Código (6-8 dígitos)',verifyCodePH:'000000',verifyOnly:'Verificar',
+    verifyCodeSent:'Código enviado para',verifyCode:'Código de 8 dígitos',verifyCodePH:'00000000',verifyOnly:'Verificar',
     verifyAndComplete:'Verificar e Concluir',resendAfter:'Reenviar em {0}s',resendCode:'Reenviar código',
     backToEdit:'← Voltar e editar',
     emailOrPhone:'E-mail / Telefone',enterEmailOrPhone:'Digite e-mail ou telefone',
     enterPwd:'Digite a senha',forgotPwd:'Esqueceu a senha？',
     noAccount:'Não tem conta？',goRegister:'Cadastrar',
-    registerEmail:'E-mail cadastrado',resetCodeHint:'O e-mail contém um código numérico; ou clique no link do e-mail',sendCode:'Enviar Código',
+    registerEmail:'E-mail cadastrado',resetCodeHint:'O e-mail contém um código de 8 dígitos; use-o dentro do prazo',sendCode:'Enviar Código',
     backToLogin:'← Voltar ao login',newPwd:'Nova Senha',newPwdPH:'Mínimo 6 caracteres',
     confirmNewPwd:'Confirmar Nova Senha',confirmNewPwdPH:'Digite a senha novamente',
     resetPwd:'Redefinir Senha',reEnterEmail:'← Digitar e-mail novamente',
@@ -1063,7 +1063,7 @@ const i18n = {
     enterEmail:'Preencha o e-mail',setUsername:'Escolha um nome de usuário',
     pwdMin6:'Senha mínima de 6 caracteres',pwdMismatch:'Senhas não conferem',
     emailRegistered:'E-mail já registrado, faça login',usernameTaken:'Usuário já existe',
-    verifyCodeSentSuccess:'Código enviado para seu e-mail',enter6Code:'Digite o código de 6-8 dígitos do e-mail, ou use o link do e-mail',
+    verifyCodeSentSuccess:'Código enviado para seu e-mail',enter6Code:'Digite o código de 8 dígitos do e-mail',
     regInfoLost:'Dados perdidos, registre-se novamente',verifyCodeError:'Código incorreto ou expirado',
     verifying:'Verificando...',registerSuccess:'Cadastro concluído! Bem-vindo!',
     enterResetEmail:'Digite o e-mail',emailNotRegistered:'E-mail não registrado',
@@ -3893,7 +3893,7 @@ async function doVerify() {
   const errEl = $('authError');
   const code = ($('authCode') || {}).value.trim();
 
-  if (!code || code.length < 6 || code.length > 8) { errEl.textContent = t('enter6Code'); errEl.classList.add('show'); return; }
+  if (!code || code.length !== 8) { errEl.textContent = t('enter6Code'); errEl.classList.add('show'); return; }
   if (!pendingRegData) { errEl.textContent = t('regInfoLost'); errEl.classList.add('show'); return; }
 
   try {
@@ -3944,7 +3944,7 @@ async function doResetVerify() {
   const errEl = $('authError');
   const btn = $('verifyResetBtn');
   const code = ($('resetCode') || {}).value.trim();
-  if (!code || code.length < 6 || code.length > 8) { errEl.textContent = t('enter6Code'); errEl.classList.add('show'); return; }
+  if (!code || code.length !== 8) { errEl.textContent = t('enter6Code'); errEl.classList.add('show'); return; }
   if (!pendingResetEmail) { try { pendingResetEmail = sessionStorage.getItem('cs_reset_email') || null; } catch (_) {} }
   if (!pendingResetEmail) { errEl.textContent = t('enterResetEmail'); errEl.classList.add('show'); return; }
   try {
@@ -4019,7 +4019,7 @@ function openEditProfile(mode) {
     html += '<div class="form-group"><label>' + t('newEmail') + '</label><input type="email" id="editNewEmail" placeholder="new@email.com"></div>';
     html += '<button class="auth-submit" onclick="sendEditEmailCode()">' + t('sendCode') + '</button>';
     html += '<div id="editEmailCodeArea" style="display:none;margin-top:1rem">';
-    html += '<div class="form-group"><label>' + t('emailCode') + '</label><input type="text" id="editEmailCode" placeholder="000000" maxlength="8" style="text-align:center;font-size:1.2rem;letter-spacing:.4rem"></div>';
+    html += '<div class="form-group"><label>' + t('emailCode') + '</label><input type="text" id="editEmailCode" placeholder="00000000" maxlength="8" style="text-align:center;font-size:1.2rem;letter-spacing:.4rem"></div>';
     html += '<button class="auth-submit" onclick="confirmEditEmail()">' + t('confirmEdit') + '</button></div>';
   } else {
     html += '<div class="form-group"><label>' + t('currentPhone') + '</label><input type="text" readonly value="' + esc(m.phone || t('notBound')) + '" style="background:var(--bg3);color:var(--txt3)"></div>';
@@ -4093,7 +4093,7 @@ async function confirmEditEmail() {
   const errEl = $('editProfileError');
   const newEmail = ($('editNewEmail') || {}).value.trim();
   const code = ($('editEmailCode') || {}).value.trim();
-  if (!code || code.length < 6 || code.length > 8) { errEl.textContent = t('enter6Code'); errEl.classList.add('show'); return; }
+  if (!code || code.length !== 8) { errEl.textContent = t('enter6Code'); errEl.classList.add('show'); return; }
   try {
     errEl.classList.remove('show');
     await verifyEmailOtp(newEmail, code);
