@@ -1872,8 +1872,66 @@ function dataLoadingEnd() {
   }, wait);
 }
 
+// ==================== 应用内返回：滑动/浏览器返回 = 上一界面，不退出站点 ====================
+function appSnapshot() { return { cs: 1, page: currentPage || 'home', auth: authMode || 'login' }; }
+function pushAppState(replace) {
+  try {
+    const st = appSnapshot();
+    if (replace) history.replaceState(st, '');
+    else { history.pushState(st, ''); window._appHistDepth = (window._appHistDepth || 0) + 1; }
+  } catch (_) {}
+}
+// 界面切换后提交历史（同页重复渲染不入栈，避免滑动逐步回放筛选动作）
+function commitAppState() {
+  const key = (currentPage || 'home') + '|' + (authMode || 'login');
+  if (window._lastAppState === key) return;
+  window._lastAppState = key;
+  pushAppState(false);
+}
+function applyAppState(st) {
+  window._appHistDepth = Math.max(0, (window._appHistDepth || 1) - 1);
+  currentPage = st.page || 'home';
+  authMode = st.auth || 'login';
+  window._lastAppState = currentPage + '|' + authMode;
+  const dm = document.getElementById('detailModal');
+  if (dm) dm.classList.remove('show');
+  const om = document.getElementById('orderDetailModal');
+  if (om) om.style.display = 'none';
+  const lm = document.getElementById('loadMo');
+  if (lm) lm.classList.remove('show');
+  try { document.body.style.overflow = ''; } catch (_) {}
+  renderPage();
+  try { window.scrollTo(0, 0); } catch (_) {}
+}
+window.addEventListener('popstate', function(e) {
+  const st = e.state;
+  if (st && st.cs) { applyAppState(st); return; }
+  // 非应用内状态（真正离开站点）：交给浏览器默认行为
+});
+// 右滑手势返回上一界面（与浏览器侧滑等效；历史到底则忽略，绝不触发站点退出）
+(function() {
+  let sx = 0, sy = 0, t0 = 0, tracking = false, fromField = false;
+  document.addEventListener('touchstart', function(e) {
+    if (!e.touches || e.touches.length !== 1) { tracking = false; return; }
+    const el = e.target;
+    fromField = !!(el && el.closest && el.closest('input,textarea,select,[contenteditable="true"]'));
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY; t0 = Date.now(); tracking = true;
+  }, { passive: true });
+  document.addEventListener('touchend', function(e) {
+    if (!tracking) return;
+    tracking = false;
+    if (fromField || !e.changedTouches || !e.changedTouches.length) return;
+    const dx = e.changedTouches[0].clientX - sx;
+    const dy = e.changedTouches[0].clientY - sy;
+    if (dx > 70 && Math.abs(dy) < dx / 2 && (Date.now() - t0) < 700 && (window._appHistDepth || 0) > 0) {
+      try { history.back(); } catch (_) {}
+    }
+  }, { passive: true });
+})();
+
 function navigate(page) {
   currentPage = page;
+  commitAppState();
   markShopNav(page);
   // 关侧栏（与仓库端一致）
   const sbEl = document.getElementById('shopSidebar');
@@ -3781,6 +3839,7 @@ function renderAuth() {
 
 function switchAuth(mode) {
   authMode = mode;
+  commitAppState();
   renderPage();
 }
 
@@ -3882,6 +3941,7 @@ async function doRegister() {
     await sendVerifyCode(email);
     startVerifyCountdown();
     authMode = 'verify';
+    commitAppState();
     renderPage();
     toast(t('verifyCodeSentSuccess'), 'success');
   } catch(e) {
@@ -3932,6 +3992,7 @@ async function doResetRequest() {
     try { await sendResetCode(email); } finally { dataLoadingEnd(); }
     startVerifyCountdown();
     authMode = 'resetVerify';
+    commitAppState();
     renderPage();
     toast(t('verifyCodeSentSuccess'), 'success');
   } catch(e) {
@@ -3954,6 +4015,7 @@ async function doResetVerify() {
     try { await verifyEmailOtp(pendingResetEmail, code); } finally { dataLoadingEnd(); }
     if (verifyTimer) { clearInterval(verifyTimer); verifyTimer = null; }
     authMode = 'resetPwd';
+    commitAppState();
     renderPage();
   } catch(e) {
     errEl.textContent = e.message; errEl.classList.add('show');
@@ -3984,6 +4046,7 @@ async function doResetConfirm() {
     if (verifyTimer) { clearInterval(verifyTimer); verifyTimer = null; }
     toast(t('resetSuccess'), 'success');
     authMode = 'login';
+    commitAppState();
     renderPage();
   } catch(e) {
     errEl.textContent = e.message; errEl.classList.add('show');
@@ -4406,6 +4469,7 @@ async function init() {
   applyLang();
 }
 
+pushAppState(true);
 init();
 </script>
 </body>
