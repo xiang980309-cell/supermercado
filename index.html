@@ -926,7 +926,7 @@ const i18n = {
     password:'密码',pwdPH:'设置密码（至少6位）',
     confirmPwd:'确认密码',confirmPwdPH:'再次输入密码',
     sendCodeAndRegister:'发送验证码并注册',alreadyHaveAccount:'已有账号？',goLogin:'去登录',
-    verifyCodeSent:'验证码已发送至',verifyCode:'验证码（6-8 位）',verifyCodePH:'000000',
+    verifyCodeSent:'验证码已发送至',verifyCode:'验证码（6-8 位）',verifyCodePH:'000000',verifyOnly:'验证',
     verifyAndComplete:'验证并完成注册',resendAfter:'{0} 秒后可重新发送',resendCode:'重新发送验证码',
     backToEdit:'← 返回修改信息',
     emailOrPhone:'邮箱 / 手机号',enterEmailOrPhone:'输入邮箱或手机号',
@@ -1048,7 +1048,7 @@ const i18n = {
     password:'Senha',pwdPH:'Mínimo 6 caracteres',
     confirmPwd:'Confirmar Senha',confirmPwdPH:'Digite a senha novamente',
     sendCodeAndRegister:'Enviar Código e Cadastrar',alreadyHaveAccount:'Já tem conta？',goLogin:'Fazer login',
-    verifyCodeSent:'Código enviado para',verifyCode:'Código (6-8 dígitos)',verifyCodePH:'000000',
+    verifyCodeSent:'Código enviado para',verifyCode:'Código (6-8 dígitos)',verifyCodePH:'000000',verifyOnly:'Verificar',
     verifyAndComplete:'Verificar e Concluir',resendAfter:'Reenviar em {0}s',resendCode:'Reenviar código',
     backToEdit:'← Voltar e editar',
     emailOrPhone:'E-mail / Telefone',enterEmailOrPhone:'Digite e-mail ou telefone',
@@ -3714,8 +3714,8 @@ let verifyTimer = null;
 
 function renderAuth() {
   let html = '<div class="auth-page"><div class="auth-card">';
-  html += '<div class="auth-title">' + (authMode === 'login' ? t('welcomeBack') : authMode === 'verify' ? t('emailVerify') : t('createAccount')) + '</div>';
-  html += '<div class="auth-sub">' + (authMode === 'login' ? t('loginDesc') : authMode === 'verify' ? t('verifyDesc') : t('registerDesc')) + '</div>';
+  html += '<div class="auth-title">' + (authMode === 'login' ? t('welcomeBack') : authMode === 'verify' ? t('emailVerify') : authMode === 'reset' ? t('resetPwd') : authMode === 'resetVerify' ? t('verifyCode') : authMode === 'resetPwd' ? t('newPwd') : t('createAccount')) + '</div>';
+  html += '<div class="auth-sub">' + (authMode === 'login' ? t('loginDesc') : authMode === 'verify' ? t('verifyDesc') : (authMode === 'reset' || authMode === 'resetVerify' || authMode === 'resetPwd') ? t('resetCodeHint') : t('registerDesc')) + '</div>';
 
   if (authMode !== 'verify') {
     html += '<div class="auth-tabs"><div class="auth-tab ' + (authMode === 'login' ? 'on' : '') + '" onclick="switchAuth(\'login\')">' + t('loginTab') + '</div><div class="auth-tab ' + (authMode === 'register' ? 'on' : '') + '" onclick="switchAuth(\'register\')">' + t('registerTab') + '</div></div>';
@@ -3758,9 +3758,7 @@ function renderAuth() {
   } else if (authMode === 'resetVerify') {
     html += '<div style="text-align:center;margin-bottom:1rem"><div style="font-size:2.5rem;margin-bottom:.5rem">📧</div><div style="font-size:.82rem;color:var(--txt2)">' + t('verifyCodeSent') + '</div><div style="font-weight:600;margin-top:.2rem">' + esc(pendingResetEmail || '') + '</div></div>';
     html += '<div class="form-group"><label>' + t('verifyCode') + '</label><input type="text" id="resetCode" placeholder="' + t('verifyCodePH') + '" maxlength="8" style="text-align:center;font-size:1.3rem;letter-spacing:.5rem;font-weight:600"></div>';
-    html += '<div class="form-group"><label>' + t('newPwd') + '</label><input type="password" id="resetNewPwd" placeholder="' + t('newPwdPH') + '"></div>';
-    html += '<div class="form-group"><label>' + t('confirmNewPwd') + '</label><input type="password" id="resetNewPwd2" placeholder="' + t('confirmNewPwdPH') + '"></div>';
-    html += '<button class="auth-submit" id="resetBtn" onclick="doResetConfirm()">' + t('resetPwd') + '</button>';
+    html += '<button class="auth-submit" id="verifyResetBtn" onclick="doResetVerify()">' + t('verifyOnly') + '</button>';
     html += '<div style="text-align:center;margin-top:.8rem">';
     if (verifyCountdown > 0) {
       html += '<span style="font-size:.8rem;color:var(--txt3)">' + t('resendAfter', verifyCountdown) + '</span>';
@@ -3768,6 +3766,12 @@ function renderAuth() {
       html += '<a onclick="resendResetCode()" style="font-size:.8rem;color:var(--ac);cursor:pointer;font-weight:500">' + t('resendCode') + '</a>';
     }
     html += '</div>';
+    html += '<div class="auth-switch"><a onclick="switchAuth(\'reset\')">' + t('reEnterEmail') + '</a></div>';
+  } else if (authMode === 'resetPwd') {
+    html += '<div style="text-align:center;margin-bottom:1rem"><div style="font-size:2.5rem;margin-bottom:.5rem">🔒</div><div style="font-size:.82rem;color:var(--txt2)">' + esc(pendingResetEmail || '') + '</div></div>';
+    html += '<div class="form-group"><label>' + t('newPwd') + '</label><input type="password" id="resetNewPwd" placeholder="' + t('newPwdPH') + '"></div>';
+    html += '<div class="form-group"><label>' + t('confirmNewPwd') + '</label><input type="password" id="resetNewPwd2" placeholder="' + t('confirmNewPwdPH') + '"></div>';
+    html += '<button class="auth-submit" id="resetBtn" onclick="doResetConfirm()">' + t('resetPwd') + '</button>';
     html += '<div class="auth-switch"><a onclick="switchAuth(\'reset\')">' + t('reEnterEmail') + '</a></div>';
   }
 
@@ -3792,9 +3796,15 @@ function startVerifyCountdown() {
   }, 1000);
 }
 
+// 邮件回跳地址：带 lang 参数，邮件模板按此 URL 精确匹配渲染单语版本
+function emailRedirect() {
+  const origin = (window.location && window.location.origin) ? window.location.origin : 'https://client.shawntostore.com';
+  return origin + '/?lang=' + encodeURIComponent(curLang || 'pt');
+}
+
 async function sendVerifyCode(email) {
   // 注册/重置需对新邮箱发码，允许创建 Auth 用户；唯一性由 member_register / member_reset_password 校验
-  const { error } = await sb.auth.signInWithOtp({ email: email, options: { shouldCreateUser: true, emailRedirectTo: (window.location && window.location.origin) ? window.location.origin + '/' : 'https://client.shawntostore.com/' } });
+  const { error } = await sb.auth.signInWithOtp({ email: email, options: { shouldCreateUser: true, emailRedirectTo: emailRedirect() } });
   if (error) throw new Error(t('verifyCodeError') + (error.error_description || error.message || error.error_code || 'otp_failed'));
 }
 
@@ -3814,7 +3824,7 @@ async function verifyEmailOtp(email, code) {
 // 重置密码发码：走 recovery 通道（触发 Supabase「Reset Password」邮件模板，与注册的 Magic Link 模板分开）
 // ⚠️ 只对已存在于 auth.users 的邮箱发信；存量客户需先跑 04-supabase/ensure_auth_users.ps1 补建
 async function sendResetCode(email) {
-  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: (window.location && window.location.origin) ? window.location.origin + '/' : 'https://client.shawntostore.com/' });
+  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: emailRedirect() });
   if (error) throw new Error(t('verifyCodeError') + (error.error_description || error.message || error.error_code || 'otp_failed'));
 }
 
@@ -3918,7 +3928,8 @@ async function doResetRequest() {
     errEl.classList.remove('show');
     pendingResetEmail = email;
     try { sessionStorage.setItem('cs_reset_email', email); } catch (_) {}
-    await sendResetCode(email);
+    dataLoadingStart();
+    try { await sendResetCode(email); } finally { dataLoadingEnd(); }
     startVerifyCountdown();
     authMode = 'resetVerify';
     renderPage();
@@ -3928,42 +3939,46 @@ async function doResetRequest() {
   }
 }
 
+// 重置流程第二步：只验证邮箱验证码，通过后跳修改密码界面
+async function doResetVerify() {
+  const errEl = $('authError');
+  const btn = $('verifyResetBtn');
+  const code = ($('resetCode') || {}).value.trim();
+  if (!code || code.length < 6 || code.length > 8) { errEl.textContent = t('enter6Code'); errEl.classList.add('show'); return; }
+  if (!pendingResetEmail) { try { pendingResetEmail = sessionStorage.getItem('cs_reset_email') || null; } catch (_) {} }
+  if (!pendingResetEmail) { errEl.textContent = t('enterResetEmail'); errEl.classList.add('show'); return; }
+  try {
+    errEl.classList.remove('show');
+    if (btn) { btn.textContent = t('verifying'); btn.disabled = true; }
+    dataLoadingStart();
+    try { await verifyEmailOtp(pendingResetEmail, code); } finally { dataLoadingEnd(); }
+    if (verifyTimer) { clearInterval(verifyTimer); verifyTimer = null; }
+    authMode = 'resetPwd';
+    renderPage();
+  } catch(e) {
+    errEl.textContent = e.message; errEl.classList.add('show');
+    if (btn) { btn.textContent = t('verifyOnly'); btn.disabled = false; }
+  }
+}
+
+// 重置流程第三步：设置新密码（验证码已在第二步 doResetVerify 校验）
 async function doResetConfirm() {
   const errEl = $('authError');
   const btn = $('resetBtn');
-  const code = ($('resetCode') || {}).value.trim();
   const newPwd = ($('resetNewPwd') || {}).value;
   const newPwd2 = ($('resetNewPwd2') || {}).value;
-  if (code && (code.length < 6 || code.length > 8)) {
-    if (btn) { btn.disabled = false; btn.textContent = t('resetPwd'); }
-    errEl.textContent = t('enter6Code');
-    errEl.classList.add('show');
-    return;
-  }
   if (!newPwd || newPwd.length < 6) { errEl.textContent = t('pwdMin6'); errEl.classList.add('show'); return; }
   if (newPwd !== newPwd2) { errEl.textContent = t('pwdMismatch'); errEl.classList.add('show'); return; }
   try {
     errEl.classList.remove('show');
-    if (btn) { btn.textContent = t('resetting'); btn.disabled = true; }
     if (!pendingResetEmail) { try { pendingResetEmail = sessionStorage.getItem('cs_reset_email') || null; } catch (_) {} }
-    // 1) 有 6-8 位码则校验；2) 或用户已点邮件链接（magic link）已有会话
-    if (code) {
-      if (!pendingResetEmail) throw new Error(t('regInfoLost') || 'reset email lost');
-      await verifyEmailOtp(pendingResetEmail, code);
-    } else {
-      const { data: sessData } = await sb.auth.getSession();
-      const hasSess = !!(sessData && sessData.session);
-      if (!hasSess) {
-        if (btn) { btn.textContent = t('resetSuccess') ? t('resetSuccess') : 'OK'; btn.disabled = false; }
-        errEl.textContent = t('enter6Code');
-        errEl.classList.add('show');
-        return;
-      }
-    }
-    // 更新密码
-    const rp = await sb.rpc('member_reset_password', { p_email: pendingResetEmail, p_new_password: newPwd });
+    if (!pendingResetEmail) throw new Error(t('enterResetEmail'));
+    if (btn) { btn.textContent = t('resetting'); btn.disabled = true; }
+    dataLoadingStart();
+    let rp;
+    try { rp = await sb.rpc('member_reset_password', { p_email: pendingResetEmail, p_new_password: newPwd }); } finally { dataLoadingEnd(); }
     try { await sb.auth.signOut({ scope: 'local' }); } catch (_) {}
-    if (rp.error || (rp.data && rp.data.ok === false)) throw new Error(t('updateFailed') || 'reset_failed');
+    if (rp.error || (rp.data && rp.data.ok === false)) throw new Error((rp.data && rp.data.error) || t('updateFailed') || 'reset_failed');
     pendingResetEmail = null;
     try { sessionStorage.removeItem('cs_reset_email'); } catch (_) {}
     if (verifyTimer) { clearInterval(verifyTimer); verifyTimer = null; }
@@ -3972,8 +3987,8 @@ async function doResetConfirm() {
     renderPage();
   } catch(e) {
     errEl.textContent = e.message; errEl.classList.add('show');
-    const btn = $('resetBtn');
-    if (btn) { btn.textContent = t('resetPwd'); btn.disabled = false; }
+    const b = $('resetBtn');
+    if (b) { b.textContent = t('resetPwd'); b.disabled = false; }
   }
 }
 
