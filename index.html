@@ -1365,13 +1365,27 @@ async function fetchPaged(build) {
   }
   return { data: out, error: null };
 }
+// 目录读取统一走 catalog-api 网关（列白名单 + 限流 + 强制 mall_listed），翻页拉全
+async function catalogPaged(action) {
+  const LIMIT = 250; const out = [];
+  for (let offset = 0; ; offset += LIMIT) {
+    const r = await sb.functions.invoke('catalog-api', { body: { action: action, offset: offset, limit: LIMIT } });
+    if (r.error) return { data: out, error: r.error };
+    const d = r.data || {};
+    if (d.ok === false) return { data: out, error: new Error(d.error || 'catalog_failed') };
+    const rows = d.data || [];
+    for (let i = 0; i < rows.length; i++) out.push(rows[i]);
+    if (rows.length < LIMIT || out.length > 5000) break;
+  }
+  return { data: out, error: null };
+}
 async function loadAllData() {
   if (!sb) return;
   try {
     const [catR, prodR, pcR] = await Promise.all([
-      sb.from('categories').select('*').order('order_num'),
-      fetchPaged(function() { return sb.from('products').select('*').eq('status', 'active').eq('mall_listed', true).order('id', { ascending: true }); }),
-      fetchPaged(function() { return sb.from('product_categories').select('*').order('product_id', { ascending: true }).order('category_id', { ascending: true }); })
+      catalogPaged('categories'),
+      catalogPaged('products'),
+      catalogPaged('product_categories')
     ]);
     Store.categories = (catR.data || []).map(c => ({ id: c.id, name: c.name, code: c.code, icon: c.icon, order: c.order_num, parent_id: c.parent_id || null, depth: c.depth || 0, visible: c.visible !== false, image: c.image || '', description: c.description || '' }));
     Store.productCats = pcR.data || [];
@@ -2773,7 +2787,7 @@ let paymentAccounts = {};
 
 async function loadPaymentAccounts() {
   try {
-    const { data, error } = await sb.from('site_settings').select('key,value,label');
+    const { data, error } = await catalogPaged('site_settings');
     if (error) throw error;
     paymentAccounts = {};
     (data || []).forEach(r => {
