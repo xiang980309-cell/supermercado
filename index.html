@@ -3,6 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="noai" content="noai">
+<meta name="noimageai" content="noimageai">
 <meta name="theme-color" content="#059669">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700&family=Rubik:wght@500;600;700&display=swap" rel="stylesheet">
@@ -4468,6 +4472,38 @@ async function init() {
   navigate('home');
   applyLang();
 }
+
+// ==================== 反爬虫（前端层） ====================
+// 边界说明：静态站前端只能防"顺手盗用 / 无头脚本批量抓页面 / 守 robots 的 AI 爬虫"；
+// 直接调用 Supabase API 的数据采集要靠 RLS / 网关 / CDN 层（见 04-supabase/ANTI-BOT.md）
+(function() {
+  // 1) 商品图片：禁右键另存、禁拖拽下载
+  document.addEventListener('contextmenu', function(e) {
+    const el = e.target;
+    if (el && el.closest && el.closest('img, .prod-img, .detail-img')) { e.preventDefault(); }
+  });
+  document.addEventListener('dragstart', function(e) {
+    const el = e.target;
+    if (el && el.tagName === 'IMG') { e.preventDefault(); }
+  });
+  // 2) 常见开发者工具快捷键（不影响正常输入/复制/粘贴/打印）
+  document.addEventListener('keydown', function(e) {
+    const k = (e.key || '').toUpperCase();
+    if (k === 'F12') { e.preventDefault(); return; }
+    if (e.ctrlKey && e.shiftKey && (k === 'I' || k === 'J' || k === 'C' || k === 'K')) { e.preventDefault(); return; }
+    if (e.ctrlKey && !e.shiftKey && !e.altKey && k === 'U') { e.preventDefault(); }
+  });
+  // 3) 无头浏览器/自动化识别：命中则白屏遮罩（拦批量脚本；有心人可绕，不依赖它兜底）
+  try {
+    if (navigator.webdriver || /HeadlessChrome|PhantomJS|Playwright|Puppeteer/i.test(navigator.userAgent)) {
+      window._botBlocked = true;
+      const mask = document.createElement('div');
+      mask.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:#ffffff;display:flex;align-items:center;justify-content:center;font:600 1rem Inter,sans-serif;color:#121826';
+      mask.textContent = '请使用正常浏览器访问 / Use a normal browser';
+      document.body.appendChild(mask);
+    }
+  } catch (_) {}
+})();
 
 pushAppState(true);
 init();
