@@ -756,6 +756,41 @@ input.pre-val:focus, textarea.pre-val:focus { color: var(--txt, #121826); }
 #imgViewer.show{display:flex}
 #imgViewer img{max-width:100%;max-height:88vh;border-radius:12px}
 #imgViewer .iv-close{position:absolute;top:1rem;right:1.2rem;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:1.3rem;display:flex;align-items:center;justify-content:center;cursor:pointer}
+/* 配送方式修改弹窗（玻璃拟态） */
+.ship-mo{display:none;position:fixed;inset:0;z-index:520;align-items:center;justify-content:center;background:rgba(31,41,55,.22);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:1rem}
+.ship-mo.show{display:flex}
+.ship-card{width:340px;max-width:100%;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border:2px solid rgba(255,255,255,.92);border-radius:20px;padding:1.2rem;box-shadow:0 16px 48px rgba(31,41,55,.18)}
+.ship-title{font-size:1.02rem;font-weight:700;color:var(--txt);text-align:center;margin-bottom:.9rem}
+.ship-opts{display:flex;flex-direction:column;gap:.55rem}
+.ship-opt{display:flex;align-items:center;gap:.7rem;min-height:52px;padding:.6rem .95rem;border-radius:14px;background:rgba(255,255,255,.75);border:1.5px solid rgba(255,255,255,.95);cursor:pointer;transition:all .15s}
+.ship-opt:hover{background:#fff;border-color:var(--ac)}
+.ship-opt:active{transform:scale(.98)}
+.ship-opt svg{width:22px;height:22px;color:var(--ac);flex-shrink:0}
+.ship-opt-name{font-size:.95rem;font-weight:600;color:var(--txt)}
+.ship-cancel{width:100%;min-height:46px;margin-top:.9rem;border-radius:12px;border:1.5px solid var(--border2,#c5cad6);background:rgba(255,255,255,.6);font-size:.9rem;font-weight:600;color:var(--txt2);cursor:pointer}
+.ship-cancel:hover{background:#fff}
+/* 商品详情 v2：卡片风 + 手机友好字号 */
+.detail-info{padding:1.1rem 1.15rem 1.4rem}
+.detail-name{font-size:1.34rem;line-height:1.35}
+.detail-price-label{font-size:.76rem}
+.detail-price{font-size:1.7rem}
+.detail-original{font-size:.95rem}
+.detail-meta-item .dm-label{font-size:.74rem}
+.detail-meta-item .dm-value{font-size:.94rem}
+.detail-desc h3{font-size:.98rem}
+.detail-desc p{font-size:.95rem;line-height:1.8}
+.size-option{font-size:.92rem!important;padding:.55rem .95rem!important;min-height:44px!important;display:flex!important;align-items:center;justify-content:center}
+.spec-option{font-size:.92rem!important;padding:.55rem .95rem!important;min-height:44px!important;display:flex!important;align-items:center;justify-content:center}
+.qty-selector label{font-size:.95rem}
+.qty-box .qty-val{font-size:1.02rem;height:44px}
+.qty-btn{width:44px;height:44px;font-size:1.3rem}
+.detail-img-count{font-size:.82rem;padding:.3rem .85rem}
+.modal-fhdr .fhdr-title{font-size:1.08rem}
+.od-item .odv{font-size:.95rem}
+.od-item .odk{font-size:.72rem}
+.sd-doc-title{font-size:.8rem}
+.od-label{font-size:.72rem}
+
 /* 仅首页显示搜索栏 */
 body.page-no-search .hdr-search{display:none}
 
@@ -860,6 +895,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <!-- 发货凭证图片查看器 -->
 <div id="imgViewer" onclick="this.classList.remove('show')"><div class="iv-close" onclick="event.stopPropagation();document.getElementById('imgViewer').classList.remove('show')">×</div><img id="imgViewerImg" alt=""></div>
 
+<!-- 配送方式修改弹窗 -->
+<div class="ship-mo" id="shipMo" aria-hidden="true">
+  <div class="ship-card">
+    <div class="ship-title" id="shipMoTitle"></div>
+    <div class="ship-opts" id="shipMoOpts"></div>
+    <button type="button" class="ship-cancel" onclick="closeShipMo()" data-t="cancel">取消</button>
+  </div>
+</div>
+
 <!-- 页面切换加载中弹窗（玻璃拟态） -->
 <div class="load-mo" id="loadMo" aria-hidden="true">
   <div class="load-card">
@@ -961,7 +1005,7 @@ const i18n = {
     confirmPwd:'确认密码',confirmPwdPH:'再次输入密码',
     sendCodeAndRegister:'发送验证码并注册',alreadyHaveAccount:'已有账号？',goLogin:'去登录',
     verifyCodeSent:'验证码已发送至',verifyCode:'8 位验证码',verifyCodePH:'00000000',verifyOnly:'验证',
-    shipDocsTitle:'发货凭证',shipDocWaybill:'Nota de Envio / Etiqueta / AWB',shipDocLabel:'Etiqueta da Sacola / 袋子标签',shipDocSupp:'Foto Complementar / 补充信息照片',shipDocsProducts:'Fotos dos produtos enviados',
+    shipDocsTitle:'发货凭证',shipDocWaybill:'Nota de Envio / Etiqueta / AWB',shipDocLabel:'Etiqueta da Sacola / 袋子标签',shipDocSupp:'Foto Complementar / 补充信息照片',shipDocsProducts:'Fotos dos produtos enviados',afterSaleClosed:'售后窗口已关闭（发货后超过 7 天）',
     verifyAndComplete:'验证并完成注册',resendAfter:'{0} 秒后可重新发送',resendCode:'重新发送验证码',
     backToEdit:'← 返回修改信息',
     emailOrPhone:'邮箱 / 手机号',enterEmailOrPhone:'输入邮箱或手机号',
@@ -1084,7 +1128,7 @@ const i18n = {
     confirmPwd:'Confirmar Senha',confirmPwdPH:'Digite a senha novamente',
     sendCodeAndRegister:'Enviar Código e Cadastrar',alreadyHaveAccount:'Já tem conta？',goLogin:'Fazer login',
     verifyCodeSent:'Código enviado para',verifyCode:'Código de 8 dígitos',verifyCodePH:'00000000',verifyOnly:'Verificar',
-    shipDocsTitle:'Comprovantes de envio',shipDocWaybill:'Nota de Envio / Etiqueta / AWB',shipDocLabel:'Etiqueta da Sacola',shipDocSupp:'Foto Complementar',shipDocsProducts:'Fotos dos produtos enviados',
+    shipDocsTitle:'Comprovantes de envio',shipDocWaybill:'Nota de Envio / Etiqueta / AWB',shipDocLabel:'Etiqueta da Sacola',shipDocSupp:'Foto Complementar',shipDocsProducts:'Fotos dos produtos enviados',afterSaleClosed:'Prazo de pós-venda encerrado (7 dias após o envio)',
     verifyAndComplete:'Verificar e Concluir',resendAfter:'Reenviar em {0}s',resendCode:'Reenviar código',
     backToEdit:'← Voltar e editar',
     emailOrPhone:'E-mail / Telefone',enterEmailOrPhone:'Digite e-mail ou telefone',
@@ -3298,6 +3342,28 @@ function orderCardStatus(order) {
   return { label: t('stWaiting'), color: '#f59e0b', bg: '#f59e0b15' };
 }
 
+// 订单保留与售后窗口：发货完成的订单仅展示 10 天；发货后超 7 天关闭售后入口
+function orderShipTime(o) { return new Date(o.shipped_at || o.created_at || 0).getTime(); }
+function orderHasActiveAfterSale(o) {
+  const p = o.payment_status;
+  return p === 'refund_requested' || p === 'refunded' || p === 'return_requested';
+}
+function canAfterSales(o) {
+  const st = o.status;
+  if (!(st === 'done' || st === 'completed' || st === 'delivered' || st === 'shipped' || st === 'enviado')) return false;
+  if (orderHasActiveAfterSale(o)) return true;
+  const ts = orderShipTime(o);
+  return ts > 0 && (Date.now() - ts) <= 7 * 24 * 3600 * 1000;
+}
+function orderKeepVisible(o) {
+  const st = o.status;
+  const finished = st === 'done' || st === 'completed' || st === 'delivered';
+  if (!finished) return true;
+  if (orderHasActiveAfterSale(o)) return true; // 售后进行中的订单始终可见
+  const ts = orderShipTime(o);
+  return ts > 0 && (Date.now() - ts) <= 10 * 24 * 3600 * 1000;
+}
+
 function renderOrders() {
   let html = '<div class="sec-title"><div class="sec-dot"></div>' + t('myOrders') + '</div>';
 
@@ -3309,7 +3375,7 @@ function renderOrders() {
     { k: 'aftersale', label: t('tabAfterSale')  }
   ];
 
-  const allOrders = Store.orders || [];
+  const allOrders = (Store.orders || []).filter(orderKeepVisible);
   const byPk = orderPkFilter ? allOrders.filter(function(o) { return (o.pickup_method || '') === orderPkFilter; }) : allOrders;
 
   // 配送方式筛选（线性图标 + 文字）
@@ -3429,7 +3495,7 @@ function renderOrderCard(order) {
   }
   html += '</div>';
   const canCancel = order.status === 'pending' || order.status === 'confirmed';
-  const canRefund = (order.status === 'done' || order.status === 'completed' || order.status === 'delivered') && order.payment_status !== 'refunded' && order.payment_status !== 'refund_requested' && order.payment_status !== 'return_requested';
+  const canRefund = (order.status === 'done' || order.status === 'completed' || order.status === 'delivered') && order.payment_status !== 'refunded' && order.payment_status !== 'refund_requested' && order.payment_status !== 'return_requested' && canAfterSales(order);
   if (canCancel || canRefund) {
     html += '<div style="display:flex;gap:.45rem;margin-top:.65rem;padding:0 1rem 1rem">';
     if (canCancel) html += '<button class="btn" style="flex:1;padding:.55rem;border-radius:10px;border:1px solid #ef444460;background:#ef444420;color:#ef4444;font-size:.78rem;font-weight:600;line-height:1.25;letter-spacing:.01em;text-align:center;cursor:pointer" onclick="event.stopPropagation();cancelShopOrder(' + order.id + ')">' + t('cancelOrder') + '</button>';
@@ -3602,10 +3668,13 @@ function openOrderDetail(orderId) {
   if (isCancelled) {
     html += '<div style="padding:0 1.2rem 1.2rem"><button class="btn-add-cart" style="width:100%" onclick="buyAgainOrder(' + order.id + ')">' + t('buyAgain') + '</button></div>';
   }
-  if ((order.status === 'done' || order.status === 'completed' || order.status === 'delivered') && order.payment_status !== 'refunded' && order.payment_status !== 'refund_requested' && order.payment_status !== 'return_requested') {
+  if ((order.status === 'done' || order.status === 'completed' || order.status === 'delivered') && !canAfterSales(order) && !orderHasActiveAfterSale(order)) {
+    html += '<div style="padding:0 1.2rem 1.2rem"><div style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:.75rem 1rem;font-size:.85rem;color:var(--txt3)">' + t('afterSaleClosed') + '</div></div>';
+  }
+  if ((order.status === 'done' || order.status === 'completed' || order.status === 'delivered') && order.payment_status !== 'refunded' && order.payment_status !== 'refund_requested' && order.payment_status !== 'return_requested' && canAfterSales(order)) {
     html += '<div style="padding:0 1.2rem 1.2rem"><button class="btn-add-cart" style="width:100%;background:#f59e0b20;border:1.5px solid #f59e0b60;color:#f59e0b" onclick="requestRefund(' + order.id + ')">' + t('applyRefund') + '</button></div>';
   }
-  if ((order.status === 'shipped' || order.status === 'delivered' || order.status === 'enviado') && order.payment_status !== 'return_requested' && order.payment_status !== 'refunded' && order.payment_status !== 'refund_requested') {
+  if ((order.status === 'shipped' || order.status === 'delivered' || order.status === 'enviado') && order.payment_status !== 'return_requested' && order.payment_status !== 'refunded' && order.payment_status !== 'refund_requested' && canAfterSales(order)) {
     html += '<div style="padding:0 1.2rem 1.2rem"><button class="btn-add-cart" style="width:100%;background:#7c5bf020;border:1.5px solid #7c5bf060;color:#7c5bf0" onclick="requestReturn(' + order.id + ')">' + t('applyReturn') + '</button></div>';
   }
   if (order.payment_status === 'refund_requested' || order.payment_status === 'refunded') {
@@ -3745,18 +3814,29 @@ async function cancelShopOrder(orderId) {
 
 // Edit order address
 var onibusUpImgData = '';
-async function editShipMethod(orderId) {
-  const order = (Store.orders || []).find(o => Number(o.id) === Number(orderId));
-  if (!order) return;
+// 配送方式修改：玻璃弹窗选项（替代原生 prompt）
+var shipMoOid = null;
+function openShipMo(orderId) {
+  shipMoOid = orderId;
+  const title = document.getElementById('shipMoTitle');
+  if (title) title.textContent = t('deliveryMethod');
   const opts = ['pickup', 'motoboy', 'correios', 'onibus', 'tbd'];
-  const lines = opts.map(function(k, i) {
-    return (i + 1) + ') ' + shipMethodIcon(k) + ' ' + shipMethodLabel(k);
-  }).join('\n');
-  const pick = prompt(t('editShipMethodPrompt') + '\n' + lines.replace(/<[^>]+>/g, ''), '1');
-  if (!pick) return;
-  const idx = parseInt(pick, 10) - 1;
-  if (isNaN(idx) || idx < 0 || idx >= opts.length) { toast(t('selectMethodErr') || 'select method', 'error'); return; }
-  const method = opts[idx];
+  const box = document.getElementById('shipMoOpts');
+  if (box) box.innerHTML = opts.map(function(k) {
+    return '<div class="ship-opt" onclick="chooseShipMethod(\'' + k + '\')">' + shipMethodIcon(k) + '<span class="ship-opt-name">' + shipMethodLabel(k) + '</span></div>';
+  }).join('');
+  const m = document.getElementById('shipMo');
+  if (m) { m.classList.add('show'); m.setAttribute('aria-hidden', 'false'); }
+}
+function closeShipMo() {
+  const m = document.getElementById('shipMo');
+  if (m) { m.classList.remove('show'); m.setAttribute('aria-hidden', 'true'); }
+}
+async function chooseShipMethod(method) {
+  const orderId = shipMoOid;
+  closeShipMo();
+  const order = (Store.orders || []).find(o => Number(o.id) === Number(orderId));
+  if (!order || !method) return;
   try {
     await sb.from('shop_orders').update({ pickup_method: method }).eq('id', orderId);
     order.pickup_method = method;
@@ -3764,7 +3844,10 @@ async function editShipMethod(orderId) {
     await loadMemberOrders();
     openOrderDetail(orderId);
     renderPage();
-  } catch(e) { toast(t('updateFailed') + e.message, 'error'); }
+  } catch (e) { toast(t('updateFailed') + e.message, 'error'); }
+}
+async function editShipMethod(orderId) {
+  openShipMo(orderId);
 }
 
 async function editOrderAddr(orderId) {
