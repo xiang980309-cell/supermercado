@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#059669">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700&family=Rubik:wght@500;600;700&display=swap" rel="stylesheet">
-<title>CloudStock 商城</title>
+<title>shopping de nexora 商城</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js" integrity="sha384-TcHRA3zBbn+Lexh5n+Oil4guNPOS3rjNDpGRAN46u/s/mB2IZ50ceC6TYDU2yvgK" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
@@ -83,8 +83,8 @@ a{text-decoration:none;color:inherit}
 
 /* BOTTOM NAV (mobile) */
 .bnav{display:none;position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border-top:2px solid rgba(255,255,255,.92);box-shadow:0 -6px 28px rgba(31,41,55,.10);z-index:100;padding:.3rem 0 env(safe-area-inset-bottom,.3rem)}
-.bnav-inner{display:flex;justify-content:space-around}
-.bnav-item{display:flex;flex-direction:column;align-items:center;gap:.15rem;padding:.3rem .8rem;min-height:48px;cursor:pointer;transition:all var(--tr);color:var(--txt3);font-size:.6rem;font-weight:500;border-radius:8px;position:relative}
+.bnav-inner{display:flex}
+.bnav-item{display:flex;flex-direction:column;align-items:center;gap:.15rem;padding:.3rem .8rem;min-height:48px;flex:1;justify-content:center;cursor:pointer;transition:all var(--tr);color:var(--txt3);font-size:.6rem;font-weight:500;border-radius:8px;position:relative}
 .bnav-item svg{width:22px;height:22px}
 .bnav-item.on{color:var(--ac)}
 
@@ -375,7 +375,12 @@ a{text-decoration:none;color:inherit}
 .uc-header{background:linear-gradient(135deg,#2ee08c,#17b268);border-radius:var(--r3);padding:1.8rem;color:#fff;margin-bottom:1.2rem;position:relative;overflow:hidden}
 .uc-header::after{content:'';position:absolute;right:-30px;top:-30px;width:150px;height:150px;background:rgba(255,255,255,.1);border-radius:50%}
 .uc-user-row{display:flex;align-items:center;gap:1rem;position:relative;z-index:1}
-.uc-avatar{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:1.4rem;font-weight:700;border:2px solid rgba(255,255,255,.3)}
+.uc-avatar{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:1.4rem;font-weight:700;border:2px solid rgba(255,255,255,.3);overflow:hidden}
+.uc-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.uc-click{cursor:pointer}
+.uc-click:active{transform:scale(.97)}
+.uc-namehint{font-size:.66rem;opacity:.75;margin-top:.15rem}
+.uc-leveltag{margin-left:auto;flex-shrink:0;padding:.32rem .85rem;border-radius:999px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.4);font-size:.78rem;font-weight:600;white-space:nowrap}
 .uc-info{flex:1}
 .uc-name{font-size:1.1rem;font-weight:700;margin-bottom:.15rem}
 .uc-stats{display:flex;gap:1rem;margin-top:1rem;position:relative;z-index:1}
@@ -806,6 +811,18 @@ input.pre-val:focus, textarea.pre-val:focus { color: var(--txt, #121826); }
 .od-ra{width:86px;flex-shrink:0;display:flex;justify-content:flex-end}
 .od-ra span{display:inline-flex;align-items:center;min-height:34px;padding:.25rem .8rem;border-radius:999px;border:1.5px solid var(--ac);color:var(--ac);font-size:.82rem;font-weight:600;cursor:pointer;background:transparent}
 .od-ra span:hover{background:var(--ac3)}
+/* 选择按钮（标题右） */
+.od-pick{display:inline-flex;align-items:center;gap:.4rem;min-height:38px;padding:.35rem 1rem;border-radius:999px;border:1.5px solid var(--ac);color:var(--ac);font-size:.88rem;font-weight:600;cursor:pointer;background:transparent}
+.od-pick:hover{background:var(--ac3)}
+.od-status-pick{border-color:var(--border2,#c5cad6);color:var(--txt2);background:var(--bg3);cursor:default}
+/* Pedidos 多选批量操作 */
+.ord-batch{display:flex;justify-content:space-between;gap:.5rem;margin-bottom:.7rem}
+.ord-btn{min-height:40px;padding:.45rem 1.1rem;border-radius:999px;border:1.5px solid var(--ac);color:var(--ac);background:transparent;font-size:.85rem;font-weight:600;cursor:pointer}
+.ord-btn.on{background:var(--ac);color:#fff}
+.order-card.ord-multi{position:relative;padding-left:3rem!important}
+.ord-check{position:absolute;left:.75rem;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:7px;border:2px solid var(--ac);background:#fff;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.9rem}
+.ord-check.on{background:var(--ac)}
+.order-card.ord-sel{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac3)}
 
 /* 仅首页显示搜索栏 */
 body.page-no-search .hdr-search{display:none}
@@ -830,7 +847,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <div class="shop-wrap">
   <div class="sov" id="sov" onclick="togSB()"></div>
   <aside class="shop-sb" id="shopSidebar">
-    <div class="sbh"><i>C</i><b>Cloud<span>Stock</span></b><button type="button" class="sb-collapse" onclick="toggleSbCollapse()" title="收起侧栏"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 17l-5-5 5-5"/><path d="M18 17l-5-5 5-5"/></svg></button></div>
+    <div class="sbh"><i>C</i><b>shopping de nexora</b><button type="button" class="sb-collapse" onclick="toggleSbCollapse()" title="收起侧栏"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 17l-5-5 5-5"/><path d="M18 17l-5-5 5-5"/></svg></button></div>
     <nav class="shop-nav" id="shopNav"></nav>
     <div class="shop-panels">
       <div class="shop-p1" id="shopP1"></div>
@@ -848,7 +865,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       </button>
       <div class="logo" onclick="navigate('home')">
         <div class="logo-icon">C</div>
-        <div class="logo-text">Cloud<span>Stock</span></div>
+        <div class="logo-text">shopping de nexora</div>
       </div>
       <div class="hdr-search">
         <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -929,6 +946,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   </div>
 </div>
 
+<!-- 批量配送信息填写弹窗 -->
+<div class="ship-mo" id="ordInfoMo" aria-hidden="true">
+  <div class="ship-card pay-card">
+    <div class="ship-title" id="ordInfoTitle"></div>
+    <div id="ordInfoBody"></div>
+    <button type="button" class="ship-cancel" style="background:var(--ac);color:#fff;border-color:var(--ac)" onclick="saveOrdInfoMo()" data-t="confirmEdit">确认修改</button>
+    <button type="button" class="ship-cancel" onclick="closeOrdInfoMo()" data-t="cancel">取消</button>
+  </div>
+</div>
+
 <!-- 页面切换加载中弹窗（玻璃拟态） -->
 <div class="load-mo" id="loadMo" aria-hidden="true">
   <div class="load-card">
@@ -966,7 +993,7 @@ const i18n = {
     confirm:'确认',save:'保存',submit:'提交',cancel:'取消',edit:'编辑',delete:'删除',
     copy:'复制',copied:'已复制',loading:'加载中...',
     // 首页
-    welcomeTitle:'欢迎来到 CloudStock',welcomeDesc:'品质好物，会员专享价格。注册即享会员优惠，消费越多折扣越大。',
+    welcomeTitle:'欢迎来到 shopping de nexora',welcomeDesc:'品质好物，会员专享价格。注册即享会员优惠，消费越多折扣越大。',
     searchResults:'搜索结果',allProducts:'全部商品',categories:'分类',noProducts:'暂无商品',
     tryOtherKeywords:'换个关键词试试',productsComingSoon:'商品即将上架，敬请期待',
     itemsCount:'件商品',subCats:'下级分类 ›',all:'全部',
@@ -1020,17 +1047,17 @@ const i18n = {
     motoboy:'🏍️ Motoboy',correios:'📮 Correios',
     // 认证
     welcomeBack:'欢迎回来',emailVerify:'邮箱验证',createAccount:'注册账号',
-    loginDesc:'登录您的 CloudStock 商城账号',verifyDesc:'我们已向您的邮箱发送了验证码',registerDesc:'创建账号享受会员专属价格',
+    loginDesc:'登录您的 shopping de nexora 商城账号',verifyDesc:'我们已向您的邮箱发送了验证码',registerDesc:'创建账号享受会员专属价格',
     loginTab:'登录',registerTab:'注册',
     name:'姓名',namePH:'您的姓名',
     username:'用户名 *',usernamePH:'设置用户名（唯一，不可重复）',usernameHint:'注册后每月可修改一次',
     email:'邮箱 *',emailPH:'your@email.com',emailVerifyHint:'需要验证邮箱后才能注册',
-    phone:'手机号',phonePH:'13800138000',phoneHint:'可选，用于登录',
+    phone:'WhatsApp',phonePH:'13800138000',phoneHint:'可选，用于登录',
     password:'密码',pwdPH:'设置密码（至少6位）',
     confirmPwd:'确认密码',confirmPwdPH:'再次输入密码',
     sendCodeAndRegister:'发送验证码并注册',alreadyHaveAccount:'已有账号？',goLogin:'去登录',
     verifyCodeSent:'验证码已发送至',verifyCode:'8 位验证码',verifyCodePH:'00000000',verifyOnly:'验证',
-    shipDocsTitle:'发货凭证',shipDocWaybill:'Nota de Envio / Etiqueta / AWB',shipDocLabel:'Etiqueta da Sacola / 袋子标签',shipDocSupp:'Foto Complementar / 补充信息照片',shipDocsProducts:'Fotos dos produtos enviados',afterSaleClosed:'售后窗口已关闭（发货后超过 7 天）',
+    shipDocsTitle:'发货凭证',shipDocWaybill:'Nota de Envio / Etiqueta / AWB',shipDocLabel:'Etiqueta da Sacola / 袋子标签',shipDocSupp:'Foto Complementar / 补充信息照片',shipDocsProducts:'Fotos dos produtos enviados',afterSaleClosed:'售后窗口已关闭（发货后超过 7 天）',uber:'Uber',stClosed:'已关闭',changeAvatar:'更换头像',avatarUpdated:'头像已更新',memberTag:'会员',changeProfile:'点击修改',multiSelect:'多选',batchNeedSelect:'请先选择订单',
     verifyAndComplete:'验证并完成注册',resendAfter:'{0} 秒后可重新发送',resendCode:'重新发送验证码',
     backToEdit:'← 返回修改信息',
     emailOrPhone:'邮箱 / 手机号',enterEmailOrPhone:'输入邮箱或手机号',
@@ -1089,7 +1116,7 @@ const i18n = {
     confirm:'Confirmar',save:'Salvar',submit:'Enviar',cancel:'Cancelar',edit:'Editar',delete:'Excluir',
     copy:'Copiar',copied:'Copiado!',loading:'Carregando...',
     // Página inicial
-    welcomeTitle:'Bem-vindo ao CloudStock',welcomeDesc:'Produtos de qualidade, preços exclusivos para membros. Registre-se e ganhe desconto, quanto mais compra, maior o desconto.',
+    welcomeTitle:'Bem-vindo ao shopping de nexora',welcomeDesc:'Produtos de qualidade, preços exclusivos para membros. Registre-se e ganhe desconto, quanto mais compra, maior o desconto.',
     searchResults:'Resultados da busca',allProducts:'Todos os Produtos',categories:'Categorias',noProducts:'Nenhum produto',
     tryOtherKeywords:'Tente outras palavras-chave',productsComingSoon:'Produtos em breve, aguarde!',
     itemsCount:'produtos',subCats:'Subcategorias ›',all:'Todos',
@@ -1143,17 +1170,17 @@ const i18n = {
     motoboy:'🏍️ Motoboy',correios:'📮 Correios',
     // Autenticação
     welcomeBack:'Bem-vindo de volta',emailVerify:'Verificação de E-mail',createAccount:'Criar Conta',
-    loginDesc:'Acesse sua conta CloudStock',verifyDesc:'Enviamos um código para seu e-mail',registerDesc:'Crie sua conta e ganhe preços exclusivos',
+    loginDesc:'Acesse sua conta shopping de nexora',verifyDesc:'Enviamos um código para seu e-mail',registerDesc:'Crie sua conta e ganhe preços exclusivos',
     loginTab:'Entrar',registerTab:'Cadastrar',
     name:'Nome',namePH:'Seu nome',
     username:'Usuário *',usernamePH:'Escolha um nome de usuário (único)',usernameHint:'Pode alterar uma vez por mês',
     email:'E-mail *',emailPH:'seu@email.com',emailVerifyHint:'Necessário verificar o e-mail',
-    phone:'Telefone',phonePH:'13800138000',phoneHint:'Opcional, para login',
+    phone:'WhatsApp',phonePH:'13800138000',phoneHint:'Opcional, para login',
     password:'Senha',pwdPH:'Mínimo 6 caracteres',
     confirmPwd:'Confirmar Senha',confirmPwdPH:'Digite a senha novamente',
     sendCodeAndRegister:'Enviar Código e Cadastrar',alreadyHaveAccount:'Já tem conta？',goLogin:'Fazer login',
     verifyCodeSent:'Código enviado para',verifyCode:'Código de 8 dígitos',verifyCodePH:'00000000',verifyOnly:'Verificar',
-    shipDocsTitle:'Comprovantes de envio',shipDocWaybill:'Nota de Envio / Etiqueta / AWB',shipDocLabel:'Etiqueta da Sacola',shipDocSupp:'Foto Complementar',shipDocsProducts:'Fotos dos produtos enviados',afterSaleClosed:'Prazo de pós-venda encerrado (7 dias após o envio)',
+    shipDocsTitle:'Comprovantes de envio',shipDocWaybill:'Nota de Envio / Etiqueta / AWB',shipDocLabel:'Etiqueta da Sacola',shipDocSupp:'Foto Complementar',shipDocsProducts:'Fotos dos produtos enviados',afterSaleClosed:'Prazo de pós-venda encerrado (7 dias após o envio)',uber:'Uber',stClosed:'Encerrado',changeAvatar:'Alterar avatar',avatarUpdated:'Avatar atualizado',memberTag:'Membro',changeProfile:'Toque para editar',multiSelect:'Selecionar',batchNeedSelect:'Selecione os pedidos primeiro',
     verifyAndComplete:'Verificar e Concluir',resendAfter:'Reenviar em {0}s',resendCode:'Reenviar código',
     backToEdit:'← Voltar e editar',
     emailOrPhone:'E-mail / Telefone',enterEmailOrPhone:'Digite e-mail ou telefone',
@@ -1534,6 +1561,24 @@ async function loadMemberOrders() {
       orders = byRest || [];
     }
     Store.orders = orders || [];
+    // 超时未付款：自动关闭（取消 RPC 自动回补库存），不再显示可操作按钮
+    const _expired = (Store.orders || []).filter(function(o) {
+      return o.payment_status === 'pending_bill' && o.bill_deadline && new Date(o.bill_deadline) < new Date();
+    });
+    if (_expired.length) {
+      for (const eo of _expired) {
+        try {
+          let ce = null;
+          const r1 = await sb.rpc('member_cancel_order', { p_order_id: Number(eo.id), p_customer_id: Store.member.id });
+          ce = r1.error;
+          if (ce) { const r2 = await sb.rpc('my_cancel_order', { p_order_id: Number(eo.id) }); ce = r2.error; }
+        } catch (_) {}
+      }
+      try {
+        const { data: fresh } = await sb.from('shop_orders').select('*').eq('customer_id', Store.member.id).order('created_at', { ascending: false });
+        if (fresh) Store.orders = fresh;
+      } catch (_) {}
+    }
     if (orders && orders.length) {
       // shop_order_items 对会员 RLS 不可见，须走 my_order_items
       let items = [];
@@ -2820,6 +2865,7 @@ function renderShipMethodPicker() {
     { k: 'motoboy', label: t('motoboy') },
     { k: 'correios', label: t('correios') },
     { k: 'onibus', label: t('onibus') },
+    { k: 'uber', label: t('uber') },
     { k: 'tbd', label: t('methodTbd') }
   ];
   let html = '<div class="cart-summary" style="margin-bottom:.75rem">';
@@ -2872,7 +2918,7 @@ function onShipMethodChange(val) {
 
 function getShipFee() {
   const method = getSelectedShipMethod();
-  if (method === 'motoboy') {
+  if (method === 'motoboy' || method === 'uber') {
     const raw = paymentAccounts && paymentAccounts.motoboy_fee ? paymentAccounts.motoboy_fee.value : '';
     const n = Number(raw);
     return isFinite(n) && n > 0 ? n : 0;
@@ -3362,7 +3408,11 @@ function orderStatusBadge(order) {
 }
 
 // 订单卡简化状态：Aguardando / Enviar / Concluído / Pós-venda
+function isBillExpiredOrder(o) {
+  return !!(o && o.payment_status === 'pending_bill' && o.bill_deadline && new Date(o.bill_deadline) < new Date());
+}
 function orderCardStatus(order) {
+  if (isBillExpiredOrder(order)) return { label: t('stClosed'), color: '#8c919d', bg: '#8c919d15' };
   const tab = orderTabOf(order);
   if (tab === 'aftersale') return { label: t('tabAfterSale'), color: '#8c919d', bg: '#8c919d15' };
   if (tab === 'done') return { label: t('stDone'), color: '#22c55e', bg: '#22c55e15' };
@@ -3414,6 +3464,7 @@ function renderOrders() {
     motoboy: ICO('<circle cx="6" cy="17" r="2"/><circle cx="18" cy="17" r="2"/><path d="M8 17h8l-1-5h-3l-2-4H7"/>'),
     correios: ICO('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 7 9-7"/>'),
     onibus: ICO('<rect x="4" y="4" width="16" height="13" rx="2"/><path d="M4 10h16"/><circle cx="8" cy="20" r="1.5"/><circle cx="16" cy="20" r="1.5"/>'),
+    uber: ICO('<path d="M5 17h14v-5l-2-5H7l-2 5v5z"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="17" r="2"/><line x1="7" y1="10" x2="17" y2="10"/>'),
     tbd: ICO('<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1 .9-1 1.7"/><line x1="12" y1="16" x2="12.01" y2="16"/>')
   };
   const PK_OPTS = [
@@ -3422,6 +3473,7 @@ function renderOrders() {
     { k: 'motoboy', label: t('motoboy').replace(/^[^\w\u4e00-\u9fa5]+/u, ''), ic: ICONS.motoboy },
     { k: 'correios', label: t('correios').replace(/^[^\w\u4e00-\u9fa5]+/u, ''), ic: ICONS.correios },
     { k: 'onibus', label: t('onibus').replace(/^[^\w\u4e00-\u9fa5]+/u, ''), ic: ICONS.onibus },
+    { k: 'uber', label: t('uber'), ic: ICONS.uber },
     { k: 'tbd', label: t('methodTbd'), ic: ICONS.tbd }
   ];
   html += '<div style="margin-bottom:.35rem"><div style="font-size:.68rem;font-weight:600;color:var(--txt3);text-transform:uppercase;letter-spacing:.06em">' + t('deliveryMethod') + '</div></div>';
@@ -3442,6 +3494,12 @@ function renderOrders() {
       + sec.label + (cnt ? '<span class="ot-n">' + cnt + '</span>' : '') + '</div>';
   });
   html += '</div>';
+
+  // 批量操作栏：多选（左）+ 修改（右）
+  html += '<div class="ord-batch">'
+    + '<button type="button" class="ord-btn' + (ordMulti ? ' on' : '') + '" onclick="toggleOrdMulti()">' + t('multiSelect') + (ordMulti && ordSel.length ? ' (' + ordSel.length + ')' : '') + '</button>'
+    + '<button type="button" class="ord-btn" onclick="openBatchShipMo()">' + t('modify') + '</button>'
+    + '</div>';
 
   const list = byPk.filter(function(o) { return !orderSection || orderTabOf(o) === orderSection; });
   if (!list.length) {
@@ -3468,6 +3526,7 @@ function shipMethodIcon(m) {
     motoboy: I('<circle cx="6" cy="17" r="2"/><circle cx="18" cy="17" r="2"/><path d="M8 17h8l-1-5h-3l-2-4H7"/>'),
     correios: I('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 7 9-7"/>'),
     onibus: I('<rect x="4" y="4" width="16" height="13" rx="2"/><path d="M4 10h16"/><circle cx="8" cy="20" r="1.5"/><circle cx="16" cy="20" r="1.5"/>'),
+    uber: I('<path d="M5 17h14v-5l-2-5H7l-2 5v5z"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="17" r="2"/><line x1="7" y1="10" x2="17" y2="10"/>'),
     tbd: I('<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1 .9-1 1.7"/><line x1="12" y1="16" x2="12.01" y2="16"/>'),
     express: I('<rect x="1" y="6" width="14" height="10" rx="1"/><path d="M15 10h4l3 3v3h-7z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>')
   };
@@ -3479,6 +3538,7 @@ function shipMethodLabel(m) {
     motoboy: t('motoboy').replace(/^[^\w\u4e00-\u9fa5]+/u, ''),
     correios: t('correios').replace(/^[^\w\u4e00-\u9fa5]+/u, ''),
     onibus: t('onibus').replace(/^[^\w\u4e00-\u9fa5]+/u, ''),
+    uber: t('uber'),
     tbd: t('methodTbd'),
     express: t('deliveryMethod')
   };
@@ -3489,7 +3549,10 @@ function renderOrderCard(order) {
   const items = (Store.orderItems || []).filter(i => Number(i.order_id) === Number(order.id));
   const qty = items.reduce(function(s, i) { return s + Number(i.qty || 0); }, 0);
   const total = order.total || order.subtotal || 0;
-  let html = '<div class="order-card" data-oid="' + esc(String(order.id)) + '" onclick="event.stopPropagation();openOrderDetail(this.getAttribute(\'data-oid\'))" style="margin-bottom:.75rem;user-select:none;-webkit-user-select:none;cursor:pointer">';
+  const multi = !!ordMulti;
+  const checked = ordSel.indexOf(Number(order.id)) >= 0;
+  let html = '<div class="order-card' + (multi ? ' ord-multi' + (checked ? ' ord-sel' : '') : '') + '" data-oid="' + esc(String(order.id)) + '" onclick="event.stopPropagation();' + (multi ? 'toggleOrdSel(this.getAttribute(\'data-oid\'))' : 'openOrderDetail(this.getAttribute(\'data-oid\'))') + '" style="margin-bottom:.75rem;user-select:none;-webkit-user-select:none;cursor:pointer">';
+  if (multi) html += '<div class="ord-check' + (checked ? ' on' : '') + '">' + (checked ? '✓' : '') + '</div>';
   // 第一行：编号 / 数量 / 总价 / 状态
   html += '<div class="order-card-hdr">';
   html += '<span class="order-no">' + esc(order.order_no) + '</span>';
@@ -3522,8 +3585,8 @@ function renderOrderCard(order) {
     html += '<div class="order-item-more">···</div>';
   }
   html += '</div>';
-  const canCancel = order.status === 'pending' || order.status === 'confirmed';
-  const canRefund = (order.status === 'done' || order.status === 'completed' || order.status === 'delivered') && order.payment_status !== 'refunded' && order.payment_status !== 'refund_requested' && order.payment_status !== 'return_requested' && canAfterSales(order);
+  const canCancel = (order.status === 'pending' || order.status === 'confirmed') && !isBillExpiredOrder(order);
+  const canRefund = (order.status === 'done' || order.status === 'completed' || order.status === 'delivered') && order.payment_status !== 'refunded' && order.payment_status !== 'refund_requested' && order.payment_status !== 'return_requested' && canAfterSales(order) && !isBillExpiredOrder(order);
   if (canCancel || canRefund) {
     html += '<div style="display:flex;gap:.45rem;margin-top:.65rem;padding:0 1rem 1rem">';
     if (canCancel) html += '<button class="btn" style="flex:1;padding:.55rem;border-radius:10px;border:1px solid #ef444460;background:#ef444420;color:#ef4444;font-size:.78rem;font-weight:600;line-height:1.25;letter-spacing:.01em;text-align:center;cursor:pointer" onclick="event.stopPropagation();cancelShopOrder(' + order.id + ')">' + t('cancelOrder') + '</button>';
@@ -3561,7 +3624,7 @@ function openOrderDetail(orderId) {
   html += '<div style="padding:1.2rem">';
 
   // 状态头卡（单号 + 金额 + 状态 + 下单时间）
-  html += '<div class="od-hero"><div class="odh-l"><div class="odh-no">' + esc(order.order_no) + '</div><div class="odh-amt">¥' + fmtPrice(order.total) + '</div></div><div class="odh-r"><div class="odh-status">' + (statusMap[order.status] || order.status) + '</div><div class="odh-date">' + fmtDateTime(order.created_at) + '</div></div></div>';
+  html += '<div class="od-hero"><div class="odh-l"><div class="odh-no">' + esc(order.order_no) + '</div><div class="odh-amt">¥' + fmtPrice(order.total) + '</div></div><div class="odh-r"><div class="odh-status">' + (isBillExpiredOrder(order) ? t('stClosed') : (statusMap[order.status] || order.status)) + '</div><div class="odh-date">' + fmtDateTime(order.created_at) + '</div></div></div>';
 
   // 已取消：明确状态，不再提示传账单
   if (isCancelled) {
@@ -3597,9 +3660,10 @@ function openOrderDetail(orderId) {
   const IC_PAY = odi('<rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>');
   const IC_USER = odi('<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>');
   html += '<div class="od-section"><div class="od-label">' + t('orderInfo') + '</div>';
+  html += '<div class="od-row"><div class="od-rl">' + t('orderStatus') + '</div><div class="od-ra"><span class="od-pick od-status-pick">' + (isBillExpiredOrder(order) ? t('stClosed') : (statusMap[order.status] || order.status)) + '</span></div></div>';
   html += '<div class="od-row"><div class="od-rl">' + t('payStatus') + '</div><div class="od-rv" style="display:flex;align-items:center;gap:.35rem">' + IC_PAY + '<span>' + (payMap[order.payment_status] || order.payment_status) + '</span></div><div class="od-ra"><span onclick="openPayMo(' + order.id + ')">paga</span></div></div>';
   if (order.pickup_method) {
-    html += '<div class="od-row"><div class="od-rl">' + t('deliveryMethod') + '</div><div class="od-rv" style="display:flex;align-items:center;gap:.35rem">' + shipMethodIcon(order.pickup_method) + shipMethodLabel(order.pickup_method) + '</div><div class="od-ra">' + (canEditMethod ? '<span onclick="editShipMethod(' + order.id + ')">' + t('modify') + '</span>' : '') + '</div></div>';
+    html += '<div class="od-row"><div class="od-rl">' + t('deliveryMethod') + '</div><div class="od-ra"><span class="od-pick' + (canEditMethod ? '' : ' od-status-pick') + '"' + (canEditMethod ? ' onclick="editShipMethod(' + order.id + ')"' : '') + '>' + shipMethodIcon(order.pickup_method) + '<span>' + shipMethodLabel(order.pickup_method) + '</span></span></div></div>';
   }
   if (order.pickup_method === 'onibus' && order.onibus_name) {
     html += '<div class="od-row"><div class="od-rl">' + t('onibusClientName') + '</div><div class="od-rv" style="display:flex;align-items:center;gap:.35rem">' + IC_USER + '<span>' + esc(order.onibus_name) + '</span></div><div class="od-ra"></div></div>';
@@ -3686,7 +3750,7 @@ function openOrderDetail(orderId) {
 
   html += '</div>';
 
-  if (order.status === 'pending' || order.status === 'confirmed') {
+  if ((order.status === 'pending' || order.status === 'confirmed') && !isBillExpiredOrder(order)) {
     html += '<div style="padding:0 1.2rem 1.2rem"><button class="btn-add-cart" style="width:100%;background:#ef444420;border:1.5px solid #ef444460;color:#ef4444" onclick="cancelShopOrder(' + order.id + ')">' + t('cancelOrder') + '</button></div>';
   }
   if (isCancelled) {
@@ -3695,10 +3759,10 @@ function openOrderDetail(orderId) {
   if ((order.status === 'done' || order.status === 'completed' || order.status === 'delivered') && !canAfterSales(order) && !orderHasActiveAfterSale(order)) {
     html += '<div style="padding:0 1.2rem 1.2rem"><div style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:.75rem 1rem;font-size:.85rem;color:var(--txt3)">' + t('afterSaleClosed') + '</div></div>';
   }
-  if ((order.status === 'done' || order.status === 'completed' || order.status === 'delivered') && order.payment_status !== 'refunded' && order.payment_status !== 'refund_requested' && order.payment_status !== 'return_requested' && canAfterSales(order)) {
+  if ((order.status === 'done' || order.status === 'completed' || order.status === 'delivered') && order.payment_status !== 'refunded' && order.payment_status !== 'refund_requested' && order.payment_status !== 'return_requested' && canAfterSales(order) && !isBillExpiredOrder(order)) {
     html += '<div style="padding:0 1.2rem 1.2rem"><button class="btn-add-cart" style="width:100%;background:#f59e0b20;border:1.5px solid #f59e0b60;color:#f59e0b" onclick="requestRefund(' + order.id + ')">' + t('applyRefund') + '</button></div>';
   }
-  if ((order.status === 'shipped' || order.status === 'delivered' || order.status === 'enviado') && order.payment_status !== 'return_requested' && order.payment_status !== 'refunded' && order.payment_status !== 'refund_requested' && canAfterSales(order)) {
+  if ((order.status === 'shipped' || order.status === 'delivered' || order.status === 'enviado') && order.payment_status !== 'return_requested' && order.payment_status !== 'refunded' && order.payment_status !== 'refund_requested' && canAfterSales(order) && !isBillExpiredOrder(order)) {
     html += '<div style="padding:0 1.2rem 1.2rem"><button class="btn-add-cart" style="width:100%;background:#7c5bf020;border:1.5px solid #7c5bf060;color:#7c5bf0" onclick="requestReturn(' + order.id + ')">' + t('applyReturn') + '</button></div>';
   }
   if (order.payment_status === 'refund_requested' || order.payment_status === 'refunded') {
@@ -3839,12 +3903,95 @@ async function cancelShopOrder(orderId) {
 // Edit order address
 var onibusUpImgData = '';
 // 配送方式修改：玻璃弹窗选项（替代原生 prompt）
-var shipMoOid = null;
+var shipMoOid = null, shipMoBatch = false;
+// ==================== Pedidos 多选批量修改配送 ====================
+var ordMulti = false, ordSel = [];
+function toggleOrdMulti() {
+  ordMulti = !ordMulti;
+  if (!ordMulti) ordSel = [];
+  renderPage();
+}
+function toggleOrdSel(id) {
+  id = Number(id);
+  const i = ordSel.indexOf(id);
+  if (i >= 0) ordSel.splice(i, 1); else ordSel.push(id);
+  renderPage();
+}
+function openBatchShipMo() {
+  if (!ordSel.length) { toast(t('batchNeedSelect'), 'info'); return; }
+  shipMoBatch = true;
+  shipMoOid = null;
+  const title = document.getElementById('shipMoTitle');
+  if (title) title.textContent = t('deliveryMethod');
+  const opts = ['pickup', 'motoboy', 'correios', 'onibus', 'uber', 'tbd'];
+  const box = document.getElementById('shipMoOpts');
+  if (box) box.innerHTML = opts.map(function(k) {
+    return '<div class="ship-opt" onclick="chooseShipMethod(\'' + k + '\')">' + shipMethodIcon(k) + '<span class="ship-opt-name">' + shipMethodLabel(k) + '</span></div>';
+  }).join('');
+  const m = document.getElementById('shipMo');
+  if (m) { m.classList.add('show'); m.setAttribute('aria-hidden', 'false'); }
+}
+// 批量：选中配送方式后弹对应信息填写框
+var ordInfoCtx = null;
+function openOrdInfoMo(method, ids) {
+  if (method === 'tbd') { applyBatchMethod(method, ids, { pickup_method: 'tbd' }); return; }
+  ordInfoCtx = { method: method, ids: ids };
+  const title = document.getElementById('ordInfoTitle');
+  if (title) title.textContent = shipMethodLabel(method);
+  const body = document.getElementById('ordInfoBody');
+  let h = '';
+  if (method === 'pickup') {
+    h += '<div class="form-group"><label>DATA</label><input type="date" id="oiDate"></div>';
+    h += '<div class="form-group"><label>HORÁRIO</label><input type="text" id="oiSlot" placeholder="09:00 - 12:00"></div>';
+  } else if (method === 'onibus') {
+    h += '<div class="form-group"><label>' + t('onibusClientName') + '</label><input type="text" id="oiName" maxlength="40"></div>';
+  } else {
+    h += '<div class="form-group"><label>' + t('recipientName') + '</label><input type="text" id="oiRec" maxlength="40"></div>';
+    h += '<div class="form-group"><label>' + t('phone') + '</label><input type="tel" id="oiPhone" maxlength="11"></div>';
+    h += '<div class="form-group"><label>' + t('addrEnter') + '</label><input type="text" id="oiAddr" maxlength="120"></div>';
+  }
+  if (body) body.innerHTML = h;
+  const m = document.getElementById('ordInfoMo');
+  if (m) { m.classList.add('show'); m.setAttribute('aria-hidden', 'false'); }
+}
+function closeOrdInfoMo() {
+  const m = document.getElementById('ordInfoMo');
+  if (m) { m.classList.remove('show'); m.setAttribute('aria-hidden', 'true'); }
+}
+async function saveOrdInfoMo() {
+  if (!ordInfoCtx) return;
+  const method = ordInfoCtx.method;
+  const ids = ordInfoCtx.ids;
+  const patch = { pickup_method: method };
+  if (method === 'pickup') {
+    const d = ($('oiDate') || {}).value || '';
+    const s = ($('oiSlot') || {}).value || '';
+    patch.shipping_address = (t('pickup') + ' · ' + d + ' · ' + s).trim();
+  } else if (method === 'onibus') {
+    patch.onibus_name = (($('oiName') || {}).value || '').trim();
+  } else {
+    patch.shipping_name = (($('oiRec') || {}).value || '').trim();
+    patch.shipping_phone = (($('oiPhone') || {}).value || '').trim();
+    patch.shipping_address = (($('oiAddr') || {}).value || '').trim();
+  }
+  await applyBatchMethod(method, ids, patch);
+}
+async function applyBatchMethod(method, ids, patch) {
+  try {
+    await sb.from('shop_orders').update(patch).in('id', ids.map(Number));
+    toast(t('methodUpdated') || t('addrUpdated'), 'success');
+    ordSel = []; ordMulti = false;
+    closeOrdInfoMo();
+    await loadMemberOrders();
+    renderPage();
+  } catch (e) { toast(t('updateFailed') + (e.message || ''), 'error'); }
+}
 function openShipMo(orderId) {
+  shipMoBatch = false;
   shipMoOid = orderId;
   const title = document.getElementById('shipMoTitle');
   if (title) title.textContent = t('deliveryMethod');
-  const opts = ['pickup', 'motoboy', 'correios', 'onibus', 'tbd'];
+  const opts = ['pickup', 'motoboy', 'correios', 'onibus', 'uber', 'tbd'];
   const box = document.getElementById('shipMoOpts');
   if (box) box.innerHTML = opts.map(function(k) {
     return '<div class="ship-opt" onclick="chooseShipMethod(\'' + k + '\')">' + shipMethodIcon(k) + '<span class="ship-opt-name">' + shipMethodLabel(k) + '</span></div>';
@@ -3875,6 +4022,13 @@ function closePayMo() {
   if (m) { m.classList.remove('show'); m.setAttribute('aria-hidden', 'true'); }
 }
 async function chooseShipMethod(method) {
+  if (shipMoBatch) {
+    const ids = ordSel.slice();
+    shipMoBatch = false;
+    closeShipMo();
+    openOrdInfoMo(method, ids);
+    return;
+  }
   const orderId = shipMoOid;
   closeShipMo();
   const order = (Store.orders || []).find(o => Number(o.id) === Number(orderId));
@@ -4273,6 +4427,42 @@ async function resendResetCode() {
 // ==================== 资料编辑 ====================
 let editMode = null; // null | 'email' | 'phone'
 
+// 头像更换：选图 → 128px 方形压缩 → member_update_avatar 存库
+function openAvatarUpload() {
+  const inp = document.createElement('input');
+  inp.type = 'file';
+  inp.accept = 'image/*';
+  inp.onchange = function() {
+    const f = inp.files && inp.files[0];
+    if (!f) return;
+    const r = new FileReader();
+    r.onload = function(e) {
+      const img = new Image();
+      img.onload = function() {
+        const cv = document.createElement('canvas');
+        cv.width = 128; cv.height = 128;
+        const ctx = cv.getContext('2d');
+        const min = Math.min(img.width, img.height);
+        ctx.drawImage(img, (img.width - min) / 2, (img.height - min) / 2, min, min, 0, 0, 128, 128);
+        saveAvatar(cv.toDataURL('image/jpeg', 0.82));
+      };
+      img.src = e.target.result;
+    };
+    r.readAsDataURL(f);
+  };
+  inp.click();
+}
+async function saveAvatar(dataUrl) {
+  try {
+    const { error } = await sb.rpc('member_update_avatar', { p_id: Store.member.id, p_avatar: dataUrl });
+    if (error) throw error;
+    Store.member.avatar = dataUrl;
+    saveMember();
+    renderPage();
+    toast(t('avatarUpdated'), 'success');
+  } catch (e) { toast(t('updateFailed') + (e.message || ''), 'error'); }
+}
+
 function openEditProfile(mode) {
   editMode = mode;
   const m = Store.member;
@@ -4638,20 +4828,23 @@ function renderUserCenter() {
 
   let html = '';
 
-  // Header
+  // Header：头像+用户名（左，可点击修改）+ 会员标签（右）
+  const lv = (Store.levels || []).find(l => Number(l.id) === Number(m.member_level));
   html += '<div class="uc-header">';
-  html += '<div class="uc-user-row"><div class="uc-avatar">' + initial + '</div><div class="uc-info"><div class="uc-name">' + esc(m.name || m.nickname || t('my')) + '</div></div></div>';
-  html += '<div class="uc-stats"><div class="uc-stat"><div class="uc-stat-val">' + (m.order_count || 0) + '</div><div class="uc-stat-label">' + t('myOrdersMenu') + '</div></div><div class="uc-stat"><div class="uc-stat-val">¥' + fmtPrice(m.total_spent || 0) + '</div><div class="uc-stat-label">' + t('itemTotal') + '</div></div></div>';
+  html += '<div class="uc-user-row">';
+  html += '<div class="uc-avatar uc-click" onclick="openAvatarUpload()" title="' + t('changeAvatar') + '">' + (m.avatar ? '<img src="' + m.avatar + '" alt="">' : initial) + '</div>';
+  html += '<div class="uc-info uc-click" onclick="openEditUsername()" title="' + t('usernameLabel') + '"><div class="uc-name">' + esc(m.name || m.nickname || t('my')) + '</div><div class="uc-namehint">' + t('changeProfile') + '</div></div>';
+  html += '<div class="uc-leveltag">' + (lv ? ((lv.icon || '') + ' ' + esc(lv.name)) : t('memberTag')) + '</div>';
+  html += '</div>';
+  html += '<div class="uc-stats"><div class="uc-stat"><div class="uc-stat-val">' + (m.order_count || 0) + '</div><div class="uc-stat-label">' + t('myOrdersMenu') + '</div></div></div>';
   html += '</div>';
 
-  // Account info
+  // Account info（用户名/注册时间已移至顶部卡片，此处只留可编辑资料）
   html += '<div class="uc-section"><div class="uc-section-title">' + t('accountInfo') + '</div>';
-  html += '<div class="uc-menu-item" onclick="openEditUsername()" style="cursor:pointer"><span class="umi">👤</span><span class="umt">' + t('usernameLabel') + '</span><span class="umd">' + esc(m.username || t('notSet')) + '</span><span class="umr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></span></div>';
   html += '<div class="uc-menu-item" onclick="openEditProfile(\'email\')" style="cursor:pointer"><span class="umi">📧</span><span class="umt">' + t('emailLabel') + '</span><span class="umd">' + esc(m.email || t('notBound')) + '</span><span class="umr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></span></div>';
   html += '<div class="uc-menu-item" onclick="openEditProfile(\'phone\')" style="cursor:pointer"><span class="umi">📱</span><span class="umt">' + t('phoneLabel') + '</span><span class="umd">' + esc(m.phone || t('notBound')) + '</span><span class="umr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></span></div>';
   html += '<div class="uc-menu-item" onclick="openAddAddress()" style="cursor:pointer"><span class="umi">📍</span><span class="umt">' + t('addrManage') + '</span><span class="umd">' + ((Store.addresses && Store.addresses.length) ? Store.addresses.length + ' ' + t('items') : '') + '</span><span class="umr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></span></div>';
   if (m.points) html += '<div class="uc-menu-item"><span class="umi">🎯</span><span class="umt">' + t('points') + '</span><span class="umd">' + m.points + '</span></div>';
-  html += '<div class="uc-menu-item"><span class="umi">📅</span><span class="umt">' + t('regTime') + '</span><span class="umd">' + fmtDate(m.created_at) + '</span></div>';
   html += '</div>';
 
   // Logout
@@ -4661,6 +4854,14 @@ function renderUserCenter() {
 }
 
 // ==================== INIT ====================
+// 会员等级（仅展示用，不参与计价）
+async function loadMemberLevels() {
+  try {
+    const { data } = await sb.from('member_levels').select('*').order('order_num');
+    if (data) Store.levels = data;
+  } catch (_) {}
+}
+
 async function init() {
   dataLoadingStart();
   try {
@@ -4672,6 +4873,7 @@ async function init() {
       await loadMemberOrders();
       try { await loadCartFromDb(); } catch(e) {}
     }
+    try { await loadMemberLevels(); } catch(e) {}
   } finally {
     dataLoadingEnd();
   }
