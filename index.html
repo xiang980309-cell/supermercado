@@ -811,6 +811,10 @@ input.pre-val:focus, textarea.pre-val:focus { color: var(--txt, #121826); }
 .od-ra{width:86px;flex-shrink:0;display:flex;justify-content:flex-end}
 .od-ra span{display:inline-flex;align-items:center;min-height:34px;padding:.25rem .8rem;border-radius:999px;border:1.5px solid var(--ac);color:var(--ac);font-size:.82rem;font-weight:600;cursor:pointer;background:transparent}
 .od-ra span:hover{background:var(--ac3)}
+/* 选择按钮（标题右） */
+.od-pick{display:inline-flex;align-items:center;gap:.4rem;min-height:38px;padding:.35rem 1rem;border-radius:999px;border:1.5px solid var(--ac);color:var(--ac);font-size:.88rem;font-weight:600;cursor:pointer;background:transparent}
+.od-pick:hover{background:var(--ac3)}
+.od-status-pick{border-color:var(--border2,#c5cad6);color:var(--txt2);background:var(--bg3);cursor:default}
 /* Pedidos 多选批量操作 */
 .ord-batch{display:flex;justify-content:space-between;gap:.5rem;margin-bottom:.7rem}
 .ord-btn{min-height:40px;padding:.45rem 1.1rem;border-radius:999px;border:1.5px solid var(--ac);color:var(--ac);background:transparent;font-size:.85rem;font-weight:600;cursor:pointer}
@@ -819,6 +823,14 @@ input.pre-val:focus, textarea.pre-val:focus { color: var(--txt, #121826); }
 .ord-check{position:absolute;left:.75rem;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:7px;border:2px solid var(--ac);background:#fff;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.9rem}
 .ord-check.on{background:var(--ac)}
 .order-card.ord-sel{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac3)}
+/* Pedidos 行式筛选：标题左 + 选择按钮右 */
+.ord-frow{display:flex;align-items:center;justify-content:space-between;gap:.7rem;min-height:54px;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:.55rem .95rem;margin-bottom:.55rem}
+.ord-flab{font-size:.92rem;font-weight:600;color:var(--txt2)}
+.ord-sel-btn{display:inline-flex;align-items:center;gap:.45rem;min-height:38px;padding:.35rem 1rem;border-radius:999px;border:1.5px solid var(--ac);color:var(--ac);background:transparent;font-size:.88rem;font-weight:600;cursor:pointer}
+.ord-sel-btn:hover{background:var(--ac3)}
+.ord-sel-btn svg{flex-shrink:0}
+.pick-check{margin-left:auto;color:var(--ac);font-weight:700}
+.ship-opt.pick-on{border-color:var(--ac);background:var(--ac3)}
 
 /* 仅首页显示搜索栏 */
 body.page-no-search .hdr-search{display:none}
@@ -949,6 +961,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     <div id="ordInfoBody"></div>
     <button type="button" class="ship-cancel" style="background:var(--ac);color:#fff;border-color:var(--ac)" onclick="saveOrdInfoMo()" data-t="confirmEdit">确认修改</button>
     <button type="button" class="ship-cancel" onclick="closeOrdInfoMo()" data-t="cancel">取消</button>
+  </div>
+</div>
+
+<!-- 筛选选择弹窗 -->
+<div class="ship-mo" id="pickMo" aria-hidden="true">
+  <div class="ship-card pay-card">
+    <div class="ship-title" id="pickTitle"></div>
+    <div class="ship-opts" id="pickOpts"></div>
+    <button type="button" class="ship-cancel" onclick="closePickMo()" data-t="cancel">取消</button>
   </div>
 </div>
 
@@ -3472,26 +3493,18 @@ function renderOrders() {
     { k: 'uber', label: t('uber'), ic: ICONS.uber },
     { k: 'tbd', label: t('methodTbd'), ic: ICONS.tbd }
   ];
-  html += '<div style="margin-bottom:.35rem"><div style="font-size:.68rem;font-weight:600;color:var(--txt3);text-transform:uppercase;letter-spacing:.06em">' + t('deliveryMethod') + '</div></div>';
-  html += '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;margin-bottom:.85rem">';
-  PK_OPTS.forEach(function(o) {
-    const on = (orderPkFilter || '') === o.k;
-    const cnt = o.k ? allOrders.filter(function(x) { return (x.pickup_method || '') === o.k; }).length : allOrders.length;
-    html += '<button type="button" class="chip-btn' + (on ? ' on' : '') + '" style="width:100%;min-width:0" onclick="setOrderPkFilter(this.dataset.pk)" data-pk="' + o.k + '">' + o.ic + '<span style="min-width:0;overflow:hidden;text-overflow:ellipsis">' + o.label + '</span>' + (cnt ? ' <span class="n">' + cnt + '</span>' : '') + '</button>';
-  });
-  html += '</div>';
+  // Entrega 行（标题左 + 选择按钮右）
+  const pkCur = PK_OPTS.find(function(p) { return p.k === (orderPkFilter || ''); }) || PK_OPTS[0];
+  const pkCnt = pkCur.k ? allOrders.filter(function(x) { return (x.pickup_method || '') === pkCur.k; }).length : allOrders.length;
+  const CHEV = '<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>';
+  html += '<div class="ord-frow"><div class="ord-flab">' + t('deliveryMethod') + '</div><button type="button" class="ord-sel-btn" onclick="openEntregaPick()">' + esc(pkCur.label) + (pkCnt ? ' (' + pkCnt + ')' : '') + CHEV + '</button></div>';
 
-  html += '<div style="margin-bottom:.35rem"><div style="font-size:.68rem;font-weight:600;color:var(--txt3);text-transform:uppercase;letter-spacing:.06em">' + t('orderStatus') + '</div></div>';
-  html += '<div class="order-tabs">';
-  SECTIONS.forEach(function(sec) {
-    const on = (orderSection || '') === sec.k;
-    const cnt = byPk.filter(function(o) { return !sec.k || orderTabOf(o) === sec.k; }).length;
-    html += '<div class="order-tab' + (on ? ' on' : '') + '" onclick="setOrderSection(this.dataset.k)" data-k="' + sec.k + '">'
-      + sec.label + (cnt ? '<span class="ot-n">' + cnt + '</span>' : '') + '</div>';
-  });
-  html += '</div>';
+  // Status 行（标题左 + 选择按钮右）
+  const stCur = SECTIONS.find(function(s) { return s.k === (orderSection || ''); }) || SECTIONS[0];
+  const stCnt = byPk.filter(function(o) { return !stCur.k || orderTabOf(o) === stCur.k; }).length;
+  html += '<div class="ord-frow"><div class="ord-flab">' + t('orderStatus') + '</div><button type="button" class="ord-sel-btn" onclick="openStatusPick()">' + esc(stCur.label) + (stCnt ? ' (' + stCnt + ')' : '') + CHEV + '</button></div>';
 
-  // 批量操作栏：多选（左）+ 修改（右）
+  // 批量操作栏：多选（左）+ 修改（右）（Status 下方）
   html += '<div class="ord-batch">'
     + '<button type="button" class="ord-btn' + (ordMulti ? ' on' : '') + '" onclick="toggleOrdMulti()">' + t('multiSelect') + (ordMulti && ordSel.length ? ' (' + ordSel.length + ')' : '') + '</button>'
     + '<button type="button" class="ord-btn" onclick="openBatchShipMo()">' + t('modify') + '</button>'
@@ -3656,9 +3669,10 @@ function openOrderDetail(orderId) {
   const IC_PAY = odi('<rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>');
   const IC_USER = odi('<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>');
   html += '<div class="od-section"><div class="od-label">' + t('orderInfo') + '</div>';
+  html += '<div class="od-row"><div class="od-rl">' + t('orderStatus') + '</div><div class="od-ra"><span class="od-pick od-status-pick">' + (isBillExpiredOrder(order) ? t('stClosed') : (statusMap[order.status] || order.status)) + '</span></div></div>';
   html += '<div class="od-row"><div class="od-rl">' + t('payStatus') + '</div><div class="od-rv" style="display:flex;align-items:center;gap:.35rem">' + IC_PAY + '<span>' + (payMap[order.payment_status] || order.payment_status) + '</span></div><div class="od-ra"><span onclick="openPayMo(' + order.id + ')">paga</span></div></div>';
   if (order.pickup_method) {
-    html += '<div class="od-row"><div class="od-rl">' + t('deliveryMethod') + '</div><div class="od-rv" style="display:flex;align-items:center;gap:.35rem">' + shipMethodIcon(order.pickup_method) + shipMethodLabel(order.pickup_method) + '</div><div class="od-ra">' + (canEditMethod ? '<span onclick="editShipMethod(' + order.id + ')">' + t('modify') + '</span>' : '') + '</div></div>';
+    html += '<div class="od-row"><div class="od-rl">' + t('deliveryMethod') + '</div><div class="od-ra"><span class="od-pick' + (canEditMethod ? '' : ' od-status-pick') + '"' + (canEditMethod ? ' onclick="editShipMethod(' + order.id + ')"' : '') + '>' + shipMethodIcon(order.pickup_method) + '<span>' + shipMethodLabel(order.pickup_method) + '</span></span></div></div>';
   }
   if (order.pickup_method === 'onibus' && order.onibus_name) {
     html += '<div class="od-row"><div class="od-rl">' + t('onibusClientName') + '</div><div class="od-rv" style="display:flex;align-items:center;gap:.35rem">' + IC_USER + '<span>' + esc(order.onibus_name) + '</span></div><div class="od-ra"></div></div>';
@@ -4039,6 +4053,48 @@ async function chooseShipMethod(method) {
 }
 async function editShipMethod(orderId) {
   openShipMo(orderId);
+}
+
+// 通用选择弹窗（Status / Entrega 行筛选）
+var pickOpts = [], pickCb = null;
+function openPickMo(title, opts, cur, cb) {
+  pickOpts = opts; pickCb = cb;
+  const tEl = document.getElementById('pickTitle');
+  if (tEl) tEl.textContent = title;
+  const box = document.getElementById('pickOpts');
+  if (box) box.innerHTML = opts.map(function(o) {
+    const on = o.k === cur;
+    return '<div class="ship-opt' + (on ? ' pick-on' : '') + '" onclick="choosePick(\'' + o.k + '\')">' + (o.ic || '') + '<span class="ship-opt-name">' + o.label + '</span>' + (on ? '<span class="pick-check">✓</span>' : '') + '</div>';
+  }).join('');
+  const m = document.getElementById('pickMo');
+  if (m) { m.classList.add('show'); m.setAttribute('aria-hidden', 'false'); }
+}
+function closePickMo() {
+  const m = document.getElementById('pickMo');
+  if (m) { m.classList.remove('show'); m.setAttribute('aria-hidden', 'true'); }
+}
+function choosePick(k) { closePickMo(); if (typeof pickCb === 'function') pickCb(k); }
+function openStatusPick() {
+  const opts = [
+    { k: '', label: t('tabAll') },
+    { k: 'unpaid', label: t('tabUnpaid') },
+    { k: 'toShip', label: t('tabToShip') },
+    { k: 'done', label: t('tabDone') },
+    { k: 'aftersale', label: t('tabAfterSale') }
+  ];
+  openPickMo(t('orderStatus'), opts, orderSection || '', function(v) { setOrderSection(v); });
+}
+function openEntregaPick() {
+  const opts = [
+    { k: '', label: t('navAll') },
+    { k: 'pickup', label: t('pickup'), ic: shipMethodIcon('pickup') },
+    { k: 'motoboy', label: t('motoboy'), ic: shipMethodIcon('motoboy') },
+    { k: 'correios', label: t('correios'), ic: shipMethodIcon('correios') },
+    { k: 'onibus', label: t('onibus'), ic: shipMethodIcon('onibus') },
+    { k: 'uber', label: t('uber'), ic: shipMethodIcon('uber') },
+    { k: 'tbd', label: t('methodTbd'), ic: shipMethodIcon('tbd') }
+  ];
+  openPickMo(t('deliveryMethod'), opts, orderPkFilter || '', function(v) { setOrderPkFilter(v); });
 }
 
 async function editOrderAddr(orderId) {
