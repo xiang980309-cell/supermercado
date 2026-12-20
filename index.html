@@ -732,6 +732,33 @@ input.pre-val:focus, textarea.pre-val:focus { color: var(--txt, #121826); }
 .cat-row-kids .cat-row-name{font-weight:500}
 .cat-row-kids .cat-row-main{padding-left:1.35rem}
 
+/* 订单详情美化 v2 */
+.od-hero{display:flex;align-items:center;justify-content:space-between;gap:.8rem;background:linear-gradient(135deg,#10b981,#047857);border-radius:16px;padding:1.05rem 1.2rem;margin-bottom:.9rem;color:#fff;box-shadow:0 8px 22px rgba(5,150,105,.22)}
+.od-hero .odh-l{min-width:0}
+.od-hero .odh-no{font-size:.72rem;opacity:.85;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.od-hero .odh-amt{font-size:1.5rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2;margin-top:.15rem}
+.od-hero .odh-r{display:flex;flex-direction:column;align-items:flex-end;gap:.35rem;flex-shrink:0}
+.od-hero .odh-status{padding:.26rem .75rem;border-radius:999px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);font-size:.72rem;font-weight:600;white-space:nowrap}
+.od-hero .odh-date{font-size:.68rem;opacity:.8}
+.od-section{margin-bottom:.85rem;background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:.9rem 1rem}
+.od-label{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--txt3);font-weight:700;margin-bottom:.55rem;display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.od-item{background:var(--bg3);border-radius:10px;padding:.55rem .75rem}
+.od-item .odv{font-size:.85rem;font-weight:600}
+.od-item .odk{font-size:.62rem;color:var(--txt3);margin-top:.12rem}
+.sd-doc{margin-bottom:.7rem}
+.sd-doc:last-child{margin-bottom:0}
+.sd-doc-title{font-size:.72rem;color:var(--txt3);margin:.35rem 0 .45rem;font-weight:600}
+.sd-doc img{width:100%;max-height:280px;object-fit:contain;background:var(--bg3);border-radius:12px;cursor:zoom-in;border:1px solid var(--border)}
+.sd-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.sd-grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;cursor:zoom-in;border:1px solid var(--border)}
+/* 发货凭证图片查看器 */
+#imgViewer{position:fixed;inset:0;z-index:600;background:rgba(10,14,20,.9);display:none;align-items:center;justify-content:center;padding:1.2rem;cursor:zoom-out}
+#imgViewer.show{display:flex}
+#imgViewer img{max-width:100%;max-height:88vh;border-radius:12px}
+#imgViewer .iv-close{position:absolute;top:1rem;right:1.2rem;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:1.3rem;display:flex;align-items:center;justify-content:center;cursor:pointer}
+/* 仅首页显示搜索栏 */
+body.page-no-search .hdr-search{display:none}
+
 /* 页面切换加载中弹窗（玻璃拟态） */
 .load-mo{display:none;position:fixed;inset:0;z-index:500;align-items:center;justify-content:center;background:rgba(31,41,55,.18);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .load-mo.show{display:flex}
@@ -829,6 +856,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
 <!-- ORDER DETAIL MODAL -->
 <div class="modal-full" id="orderDetailModal" style="display:none"></div>
+
+<!-- 发货凭证图片查看器 -->
+<div id="imgViewer" onclick="this.classList.remove('show')"><div class="iv-close" onclick="event.stopPropagation();document.getElementById('imgViewer').classList.remove('show')">×</div><img id="imgViewerImg" alt=""></div>
 
 <!-- 页面切换加载中弹窗（玻璃拟态） -->
 <div class="load-mo" id="loadMo" aria-hidden="true">
@@ -931,6 +961,7 @@ const i18n = {
     confirmPwd:'确认密码',confirmPwdPH:'再次输入密码',
     sendCodeAndRegister:'发送验证码并注册',alreadyHaveAccount:'已有账号？',goLogin:'去登录',
     verifyCodeSent:'验证码已发送至',verifyCode:'8 位验证码',verifyCodePH:'00000000',verifyOnly:'验证',
+    shipDocsTitle:'发货凭证',shipDocWaybill:'Nota de Envio / Etiqueta / AWB',shipDocLabel:'Etiqueta da Sacola / 袋子标签',shipDocSupp:'Foto Complementar / 补充信息照片',shipDocsProducts:'Fotos dos produtos enviados',
     verifyAndComplete:'验证并完成注册',resendAfter:'{0} 秒后可重新发送',resendCode:'重新发送验证码',
     backToEdit:'← 返回修改信息',
     emailOrPhone:'邮箱 / 手机号',enterEmailOrPhone:'输入邮箱或手机号',
@@ -1053,6 +1084,7 @@ const i18n = {
     confirmPwd:'Confirmar Senha',confirmPwdPH:'Digite a senha novamente',
     sendCodeAndRegister:'Enviar Código e Cadastrar',alreadyHaveAccount:'Já tem conta？',goLogin:'Fazer login',
     verifyCodeSent:'Código enviado para',verifyCode:'Código de 8 dígitos',verifyCodePH:'00000000',verifyOnly:'Verificar',
+    shipDocsTitle:'Comprovantes de envio',shipDocWaybill:'Nota de Envio / Etiqueta / AWB',shipDocLabel:'Etiqueta da Sacola',shipDocSupp:'Foto Complementar',shipDocsProducts:'Fotos dos produtos enviados',
     verifyAndComplete:'Verificar e Concluir',resendAfter:'Reenviar em {0}s',resendCode:'Reenviar código',
     backToEdit:'← Voltar e editar',
     emailOrPhone:'E-mail / Telefone',enterEmailOrPhone:'Digite e-mail ou telefone',
@@ -1910,6 +1942,7 @@ function applyAppState(st) {
   window._appHistDepth = Math.max(0, (window._appHistDepth || 1) - 1);
   currentPage = st.page || 'home';
   authMode = st.auth || 'login';
+  document.body.classList.toggle('page-no-search', currentPage !== 'home');
   window._lastAppState = currentPage + '|' + authMode;
   const dm = document.getElementById('detailModal');
   if (dm) dm.classList.remove('show');
@@ -1941,6 +1974,8 @@ window.addEventListener('popstate', function(e) {
     if (fromField || !e.changedTouches || !e.changedTouches.length) return;
     const dx = e.changedTouches[0].clientX - sx;
     const dy = e.changedTouches[0].clientY - sy;
+    // 四个主界面（Inicio/Carrinho/Pedidos/Minha conta）滑动不返回，保持当前界面
+    if (['home', 'cart', 'orders', 'user'].indexOf(currentPage) >= 0) return;
     if (dx > 70 && Math.abs(dy) < dx / 2 && (Date.now() - t0) < 700 && (window._appHistDepth || 0) > 0) {
       try { history.back(); } catch (_) {}
     }
@@ -1950,6 +1985,7 @@ window.addEventListener('popstate', function(e) {
 function navigate(page) {
   currentPage = page;
   commitAppState();
+  document.body.classList.toggle('page-no-search', page !== 'home');
   markShopNav(page);
   // 关侧栏（与仓库端一致）
   const sbEl = document.getElementById('shopSidebar');
@@ -3430,6 +3466,9 @@ function openOrderDetail(orderId) {
   let html = '<div class="modal-fhdr"><div class="back-btn" onclick="closeOrderDetail()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5m7-7l-7 7 7 7"/></svg></div><span class="fhdr-title">' + t('orderDetail') + '</span></div>';
   html += '<div style="padding:1.2rem">';
 
+  // 状态头卡（单号 + 金额 + 状态 + 下单时间）
+  html += '<div class="od-hero"><div class="odh-l"><div class="odh-no">' + esc(order.order_no) + '</div><div class="odh-amt">¥' + fmtPrice(order.total) + '</div></div><div class="odh-r"><div class="odh-status">' + (statusMap[order.status] || order.status) + '</div><div class="odh-date">' + fmtDateTime(order.created_at) + '</div></div></div>';
+
   // 已取消：明确状态，不再提示传账单
   if (isCancelled) {
     html += '<div style="background:#8c919d15;border:1.5px solid #8c919d40;border-radius:var(--r);padding:.8rem 1rem;margin-bottom:1rem;display:flex;align-items:center;gap:.6rem">';
@@ -3529,6 +3568,21 @@ function openOrderDetail(orderId) {
     html += '</div>';
   }
 
+  // 发货凭证（仓库打包时上传：面单/标签 + 发货商品图）
+  const _supType = (function() { const m = /supType:(\w+)/.exec(String(order.note || '')); return m ? m[1] : 'waybill'; })();
+  const _supTitle = _supType === 'label' ? t('shipDocLabel') : (_supType === 'package_surface' ? t('shipDocSupp') : t('shipDocWaybill'));
+  const _packImgs = (function() { try { const a = JSON.parse(order.packing_image || '[]'); return Array.isArray(a) ? a.filter(Boolean) : []; } catch (_) { return []; } })();
+  if (order.supplementary_image || _packImgs.length) {
+    html += '<div class="od-section"><div class="od-label">' + t('shipDocsTitle') + '</div>';
+    if (order.supplementary_image) {
+      html += '<div class="sd-doc"><div class="sd-doc-title">' + _supTitle + '</div><img src="' + imgSrc(order.supplementary_image) + '" onclick="openImgViewer(this.src)" alt=""></div>';
+    }
+    if (_packImgs.length) {
+      html += '<div class="sd-doc"><div class="sd-doc-title">' + t('shipDocsProducts') + '</div><div class="sd-grid">' + _packImgs.map(function(u) { return '<img src="' + imgSrc(u) + '" onclick="openImgViewer(this.src)" alt="">'; }).join('') + '</div></div>';
+    }
+    html += '</div>';
+  }
+
   // Onibus schedule image (editable)
   if (order.pickup_method === 'onibus') {
     html += '<div class="od-section"><div class="od-label" style="display:flex;align-items:center;justify-content:space-between">' + t('onibusSchedule') + (canEditInfo ? ' <span onclick="editOrderOnibus(' + order.id + ')" style="color:var(--ac);cursor:pointer;font-size:.72rem;font-weight:normal">' + t('modify') + '</span>' : '') + '</div>';
@@ -3560,6 +3614,14 @@ function openOrderDetail(orderId) {
 
   $('orderDetailModal').innerHTML = html;
   $('orderDetailModal').style.display = 'block';
+}
+
+function openImgViewer(src) {
+  const v = document.getElementById('imgViewer');
+  const im = document.getElementById('imgViewerImg');
+  if (!v || !im) return;
+  im.src = src;
+  v.classList.add('show');
 }
 
 function closeOrderDetail() {
