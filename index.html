@@ -817,7 +817,7 @@ input.pre-val:focus, textarea.pre-val:focus { color: var(--txt, #121826); }
 .od-pick:hover{background:var(--ac3)}
 .od-status-pick{border-color:var(--border2,#c5cad6);color:var(--txt2);background:var(--bg3);cursor:default}
 /* Pedidos 多选批量操作 */
-.ord-batch{display:flex;justify-content:space-between;gap:.5rem;margin-bottom:.7rem}
+.ord-batch{display:flex;justify-content:space-between;gap:.5rem;margin-bottom:.7rem;padding:0 .95rem}
 .ord-btn{min-height:40px;padding:.45rem 1.1rem;border-radius:999px;border:1.5px solid var(--ac);color:var(--ac);background:transparent;font-size:.85rem;font-weight:600;cursor:pointer}
 .ord-btn.on{background:var(--ac);color:#fff}
 .order-card.ord-multi{position:relative;padding-left:3rem!important}
@@ -826,7 +826,7 @@ input.pre-val:focus, textarea.pre-val:focus { color: var(--txt, #121826); }
 .order-card.ord-sel{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac3)}
 /* Pedidos 行式筛选：标题左 + 选择按钮右 */
 .ord-frow{display:flex;align-items:center;justify-content:space-between;gap:.7rem;min-height:54px;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:.55rem .95rem;margin-bottom:.55rem}
-.ord-flab{font-size:.92rem;font-weight:600;color:var(--txt2)}
+.ord-flab{font-size:.92rem;font-weight:600;color:var(--txt2);padding-left:1rem}
 .ord-sel-btn{display:inline-flex;align-items:center;gap:.45rem;min-height:38px;padding:.35rem 1rem;border-radius:999px;border:1.5px solid var(--ac);color:var(--ac);background:transparent;font-size:.88rem;font-weight:600;cursor:pointer}
 .ord-sel-btn:hover{background:var(--ac3)}
 .ord-sel-btn svg{flex-shrink:0}
@@ -3496,7 +3496,7 @@ function renderOrders() {
   // Entrega 行（标题左 + 选择按钮右）
   const pkCur = PK_OPTS.find(function(p) { return p.k === (orderPkFilter || ''); }) || PK_OPTS[0];
   const pkCnt = pkCur.k ? allOrders.filter(function(x) { return (x.pickup_method || '') === pkCur.k; }).length : allOrders.length;
-  const CHEV = '<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>';
+  const CHEV = '';
   html += '<div class="ord-frow"><div class="ord-flab">' + t('deliveryMethod') + '</div><button type="button" class="ord-sel-btn" onclick="openEntregaPick()">' + esc(pkCur.label) + (pkCnt ? ' (' + pkCnt + ')' : '') + CHEV + '</button></div>';
 
   // Status 行（标题左 + 选择按钮右）
