@@ -790,6 +790,14 @@ input.pre-val:focus, textarea.pre-val:focus { color: var(--txt, #121826); }
 .od-item .odk{font-size:.72rem}
 .sd-doc-title{font-size:.8rem}
 .od-label{font-size:.72rem}
+/* Informações do Pedido 行式三列：状态名左 / 实际状态中 / 操作右 */
+.od-row{display:flex;align-items:center;gap:.7rem;min-height:52px;padding:.72rem .15rem;border-bottom:1px solid var(--border)}
+.od-row:last-child{border-bottom:none}
+.od-rl{width:30%;flex-shrink:0;font-size:.88rem;font-weight:600;color:var(--txt2)}
+.od-rv{flex:1;min-width:0;text-align:left;font-size:.94rem;font-weight:500;color:var(--txt)}
+.od-ra{width:86px;flex-shrink:0;display:flex;justify-content:flex-end}
+.od-ra span{display:inline-flex;align-items:center;min-height:34px;padding:.25rem .8rem;border-radius:999px;border:1.5px solid var(--ac);color:var(--ac);font-size:.82rem;font-weight:600;cursor:pointer;background:transparent}
+.od-ra span:hover{background:var(--ac3)}
 
 /* 仅首页显示搜索栏 */
 body.page-no-search .hdr-search{display:none}
@@ -3561,17 +3569,26 @@ function openOrderDetail(orderId) {
     html += '<div style="background:#5b9df015;border:1.5px solid #5b9df040;border-radius:var(--r);padding:.6rem 1rem;margin-bottom:1rem;font-size:.82rem;color:#5b9df0">' + t('adminPriceAdjusted', fmtPrice(order.original_total)) + '</div>';
   }
 
-  // Order info
-  html += '<div class="od-section"><div class="od-label">' + t('orderInfo') + '</div><div class="od-grid">';
-  html += '<div class="od-item"><div class="odv">' + esc(order.order_no) + '</div><div class="odk">' + t('orderNo') + '</div></div>';
-  html += '<div class="od-item"><div class="odv">' + (statusMap[order.status] || order.status) + '</div><div class="odk">' + t('orderStatus') + '</div></div>';
-  html += '<div class="od-item"><div class="odv">' + (payMap[order.payment_status] || order.payment_status) + '</div><div class="odk">' + t('payStatus') + '</div></div>';
+  // Order info（行式三列：状态名左 / 实际状态中 / 操作右；订单编号已在顶部状态头卡展示）
   const canEditInfo = order.status === 'pending' || order.status === 'picking';
   const canEditMethod = canEditInfo || order.pickup_method === 'tbd';
-  if (order.pickup_method) html += '<div class="od-item"><div class="odv" style="display:flex;align-items:center;gap:.35rem">' + shipMethodIcon(order.pickup_method) + shipMethodLabel(order.pickup_method) + '</div><div class="odk">' + t('deliveryMethod') + (canEditMethod ? ' <span onclick="editShipMethod(' + order.id + ')" style="color:var(--ac);cursor:pointer;font-size:.72rem;font-weight:normal">' + t('modify') + '</span>' : '') + '</div></div>';
-  if (order.pickup_method === 'onibus' && order.onibus_name) html += '<div class="od-item"><div class="odv">' + esc(order.onibus_name) + '</div><div class="odk">' + t('onibusClientName') + '</div></div>';
-  html += '<div class="od-item"><div class="odv">' + fmtDateTime(order.created_at) + '</div><div class="odk">' + t('orderTime') + '</div></div>';
-  html += '</div></div>';
+  // 各状态前同宽符号（与配送图标同为 14×14），让所有行的文字起点完全对齐
+  const odi = (p) => '<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="flex-shrink:0">' + p + '</svg>';
+  const IC_STATUS = odi('<circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/>');
+  const IC_PAY = odi('<rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>');
+  const IC_DATE = odi('<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>');
+  const IC_USER = odi('<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>');
+  html += '<div class="od-section"><div class="od-label">' + t('orderInfo') + '</div>';
+  html += '<div class="od-row"><div class="od-rl">' + t('orderStatus') + '</div><div class="od-rv" style="display:flex;align-items:center;gap:.35rem">' + IC_STATUS + '<span>' + (statusMap[order.status] || order.status) + '</span></div><div class="od-ra"></div></div>';
+  html += '<div class="od-row"><div class="od-rl">' + t('payStatus') + '</div><div class="od-rv" style="display:flex;align-items:center;gap:.35rem">' + IC_PAY + '<span>' + (payMap[order.payment_status] || order.payment_status) + '</span></div><div class="od-ra"></div></div>';
+  if (order.pickup_method) {
+    html += '<div class="od-row"><div class="od-rl">' + t('deliveryMethod') + '</div><div class="od-rv" style="display:flex;align-items:center;gap:.35rem">' + shipMethodIcon(order.pickup_method) + shipMethodLabel(order.pickup_method) + '</div><div class="od-ra">' + (canEditMethod ? '<span onclick="editShipMethod(' + order.id + ')">' + t('modify') + '</span>' : '') + '</div></div>';
+  }
+  if (order.pickup_method === 'onibus' && order.onibus_name) {
+    html += '<div class="od-row"><div class="od-rl">' + t('onibusClientName') + '</div><div class="od-rv" style="display:flex;align-items:center;gap:.35rem">' + IC_USER + '<span>' + esc(order.onibus_name) + '</span></div><div class="od-ra"></div></div>';
+  }
+  html += '<div class="od-row"><div class="od-rl">' + t('orderTime') + '</div><div class="od-rv" style="display:flex;align-items:center;gap:.35rem">' + IC_DATE + '<span>' + fmtDateTime(order.created_at) + '</span></div><div class="od-ra"></div></div>';
+  html += '</div>';
 
   // Products
   html += '<div class="od-section"><div class="od-label">' + t('productDetails') + '</div>';
