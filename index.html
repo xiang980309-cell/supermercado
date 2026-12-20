@@ -3604,13 +3604,7 @@ function openOrderDetail(orderId) {
   });
   html += '</div>';
 
-  // Total
-  html += '<div class="od-section"><div class="od-label">' + t('costDetails') + '</div><div class="cart-summary">';
-  html += '<div class="cart-summary-row"><span>' + t('itemTotal') + '</span><span>¥' + fmtPrice(order.subtotal || order.total) + '</span></div>';
-  if (order.shipping_cost > 0) html += '<div class="cart-summary-row"><span>' + t('shippingCost') + '</span><span>¥' + fmtPrice(order.shipping_cost) + '</span></div>';
-  if (order.discount > 0) html += '<div class="cart-summary-row"><span>' + t('discount') + '</span><span style="color:var(--green)">-¥' + fmtPrice(order.discount) + '</span></div>';
-  html += '<div class="cart-summary-row total"><span>' + t('actualPay') + '</span><span class="cs-val">¥' + fmtPrice(order.total) + '</span></div>';
-  html += '</div></div>';
+  // Resumo de Custos（费用明细）已按需求移除；金额见顶部状态头卡
 
   // Shipping address (editable for pending/picking orders)
   if (order.shipping_address) {
