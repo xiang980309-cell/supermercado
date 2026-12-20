@@ -1083,7 +1083,7 @@ const i18n = {
     orderSubmitted:'订单已提交，请在2小时内上传账单完成付款',orderFailed:'下单失败：',
     retry:'请重试',enterOnibusClientName:'请填写Ônibus客户姓名',
   },
-  noPayAccount:'暂无付款账号',paymentAccount:'付款账号',pt: { accountDisabled:'Conta desativada', accountHolder:'Titular da conta', bankAccount:'Conta bancária', bankName:'Banco', close:'Fechar', enterAddr:'Informe o endereço', payAccount:'Conta de pagamento', payLoadFail:'Falha ao carregar contas de pagamento', usernameExists:'Nome de usuário já existe', wrongCreds:'Usuário ou senha incorretos',  noPayAccount:'Sem conta de pagamento', paymentAccount:'Conta de pagamento',
+  noPayAccount:'暂无付款账号',paymentAccount:'付款账号',pt: { accountDisabled:'Conta desativada', accountHolder:'Nome', bankAccount:'Conta bancária', bankName:'Banco', close:'Fechar', enterAddr:'Informe o endereço', payAccount:'Conta de pagamento', payLoadFail:'Falha ao carregar contas de pagamento', usernameExists:'Nome de usuário já existe', wrongCreds:'Usuário ou senha incorretos',  noPayAccount:'Sem conta de pagamento', paymentAccount:'Conta de pagamento',
     // Geral
     searchPH:'Buscar produtos...', applyRefund:'Solicitar reembolso', applyReturn:'Solicitar devolução', bairroLabel:'Bairro', cityLabel:'Cidade', compLabel:'Complemento (opcional)', numLabel:'Número (opcional)', phone11:'Telefone deve ter 11 dígitos', refundConfirm:'Confirmar solicitação de reembolso?', refundRequested:'Solicitação de reembolso enviada', returnConfirm:'Confirmar solicitação de devolução?', returnRequested:'Solicitação de devolução enviada', selectAll:'Selecionar todos', selectedCount:'{0} selecionados', stateLabel:'Estado', streetLabel:'Logradouro', tabAfterSale:'Pós-venda', tabAll:'Todos',cart:'Carrinho',home:'Início',orders:'Pedidos',my:'Minha Conta',
     confirm:'Confirmar',save:'Salvar',submit:'Enviar',cancel:'Cancelar',edit:'Editar',delete:'Excluir',
@@ -2074,11 +2074,14 @@ function navigate(page) {
   const loader = MALL_PAGE_LOADERS[page];
   dataLoadingStart();
   const done = function() {
-    renderPage();
-    try { buildShopNav(); } catch (_) {}
-    window.scrollTo(0, 0);
-    if (typeof markPreVal === 'function') markPreVal();
-    dataLoadingEnd();
+    // 先让加载弹窗绘制一帧再渲染新页面，避免"页面先出、弹窗后盖"的迟滞感
+    setTimeout(function() {
+      renderPage();
+      try { buildShopNav(); } catch (_) {}
+      window.scrollTo(0, 0);
+      if (typeof markPreVal === 'function') markPreVal();
+      dataLoadingEnd();
+    }, 40);
   };
   if (loader) {
     Promise.resolve().then(loader).then(done).catch(done);
@@ -3630,10 +3633,7 @@ function openOrderDetail(orderId) {
     html += '<div class="od-section"><div class="od-label">' + t('orderNote') + '</div><p style="font-size:.85rem;color:var(--txt2)">' + esc(_noteShow) + '</p></div>';
   }
 
-  // Payment accounts display
-  if (needsBill || order.payment_status === 'pending') {
-    html += renderPaymentAccounts(order.total);
-  }
+  // Payment accounts display（Conta de pagamento）已移除；账户信息经 Pagamento 行「paga」按钮弹窗展示
 
   // Bill upload section
   if (needsBill && !billExpired) {
@@ -4662,13 +4662,18 @@ function renderUserCenter() {
 
 // ==================== INIT ====================
 async function init() {
-  loadMember();
-  loadCart();
-  await loadAllData();
-  await loadPaymentAccounts();
-  if (Store.member) {
-    await loadMemberOrders();
-    try { await loadCartFromDb(); } catch(e) {}
+  dataLoadingStart();
+  try {
+    loadMember();
+    loadCart();
+    await loadAllData();
+    await loadPaymentAccounts();
+    if (Store.member) {
+      await loadMemberOrders();
+      try { await loadCartFromDb(); } catch(e) {}
+    }
+  } finally {
+    dataLoadingEnd();
   }
   navigate('home');
   applyLang();
