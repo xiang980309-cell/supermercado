@@ -2244,8 +2244,8 @@ function renderPage() {
 function renderUserArea() {
   const area = $('userArea');
   if (Store.member) {
-    const initial = (Store.member.name || 'U')[0].toUpperCase();
-    area.innerHTML = '<div class="hdr-user" onclick="navigate(\'user\')"><div class="hdr-avatar">' + initial + '</div><span class="hdr-username">' + esc(Store.member.name) + '</span></div>';
+    const initial = (Store.member.username || Store.member.name || 'U')[0].toUpperCase();
+    area.innerHTML = '<div class="hdr-user" onclick="navigate(\'user\')"><div class="hdr-avatar">' + initial + '</div><span class="hdr-username">' + esc(Store.member.username || Store.member.name) + '</span></div>';
   } else {
     area.innerHTML = '<div class="hdr-login-btn" onclick="navigate(\'user\')">' + t('loginTab') + '</div>';
   }
@@ -4991,7 +4991,7 @@ function renderUserCenter() {
   html += '<div class="uc-header">';
   html += '<div class="uc-user-row">';
   html += '<div class="uc-avatar uc-click" onclick="openAvatarUpload()" title="' + t('changeAvatar') + '">' + (m.avatar ? '<img src="' + m.avatar + '" alt="">' : initial) + '</div>';
-  html += '<div class="uc-info uc-click" onclick="openEditUsername()" title="' + t('usernameLabel') + '"><div class="uc-name">' + esc(m.name || m.nickname || t('my')) + '</div><div class="uc-namehint">' + t('changeProfile') + '</div></div>';
+  html += '<div class="uc-info uc-click" onclick="openEditUsername()" title="' + t('usernameLabel') + '"><div class="uc-name">' + esc(m.username || m.name || m.nickname || t('my')) + '</div><div class="uc-namehint">' + t('changeProfile') + '</div></div>';
   html += '<div class="uc-leveltag">' + (lv ? ((lv.icon || '') + ' ' + esc(lv.name)) : t('memberTag')) + '</div>';
   html += '</div>';
   html += '</div>';
