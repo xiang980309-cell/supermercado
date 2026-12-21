@@ -824,6 +824,34 @@ input.pre-val:focus, textarea.pre-val:focus { color: var(--txt, #121826); }
 .ord-check{position:absolute;left:.75rem;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:7px;border:2px solid var(--ac);background:#fff;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.9rem}
 .ord-check.on{background:var(--ac)}
 .order-card.ord-sel{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac3)}
+/* Informações do Pedido：标题在卡外 + 卡内 3 列 */
+.od-out{padding:0 .15rem .45rem}
+.od-card3{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:.25rem .95rem;margin-bottom:.85rem}
+.oc3-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.6rem;align-items:center;min-height:54px;padding:.55rem 0;border-bottom:1px solid var(--border)}
+.oc3-row:last-child{border-bottom:none}
+.oc3-k{font-size:.84rem;font-weight:600;color:var(--txt2)}
+.oc3-v{font-size:.94rem;font-weight:600;color:var(--txt);display:flex;align-items:center;gap:.4rem;min-width:0}
+.oc3-v svg{width:14px;height:14px;flex-shrink:0}
+.oc3-a{display:flex;justify-content:flex-end}
+.oc3-btn{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:.28rem 1rem;border-radius:999px;border:1.5px solid var(--ac);color:var(--ac);font-size:.84rem;font-weight:600;cursor:pointer;background:transparent;white-space:nowrap}
+.oc3-btn:hover{background:var(--ac3)}
+/* 订单卡 12 列网格 */
+.oc-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:.35rem .4rem;align-items:center}
+.oc-top{padding:.65rem 1rem .25rem}
+.oc-no{grid-column:1 / span 6;font-size:.9rem;font-weight:600;color:var(--txt);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.oc-qty{grid-column:7 / span 2;font-size:.9rem;color:var(--txt2);text-align:center;white-space:nowrap}
+.oc-total{grid-column:10 / span 3;font-size:.9rem;font-weight:700;color:var(--txt);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.oc-meta{padding:.3rem 1rem}
+.oc-k{font-size:.72rem;color:var(--txt3);font-weight:600;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.oc-v{font-size:.85rem;font-weight:600;color:var(--txt);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.oc-k-ent{grid-column:1 / span 2}
+.oc-v-ent{grid-column:4 / span 2}
+.oc-k-st{grid-column:7 / span 2}
+.oc-v-st{grid-column:10 / span 3;font-size:.78rem}
+.oc-imgs{padding:.45rem 1rem .85rem}
+.oc-img{grid-column:span 2;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--bg3);border:1px solid var(--border)}
+.oc-img img{width:100%;height:100%;object-fit:cover;display:block}
+.oc-more{grid-column:span 2;aspect-ratio:1;border-radius:10px;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--txt3);font-size:1.1rem}
 /* Pedidos 行式筛选：标题左 + 选择按钮右 */
 .ord-frow{display:flex;align-items:center;justify-content:space-between;gap:.7rem;min-height:54px;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:.55rem .95rem;margin-bottom:.55rem}
 .ord-flab{font-size:.92rem;font-weight:600;color:var(--txt2);padding-left:1rem}
@@ -3570,46 +3598,33 @@ function renderOrderCard(order) {
   const checked = ordSel.indexOf(Number(order.id)) >= 0;
   let html = '<div class="order-card' + (multi ? ' ord-multi' + (checked ? ' ord-sel' : '') : '') + '" data-oid="' + esc(String(order.id)) + '" onclick="event.stopPropagation();' + (multi ? 'toggleOrdSel(this.getAttribute(\'data-oid\'))' : 'openOrderDetail(this.getAttribute(\'data-oid\'))') + '" style="margin-bottom:.75rem;user-select:none;-webkit-user-select:none;cursor:pointer">';
   if (multi) html += '<div class="ord-check' + (checked ? ' on' : '') + '">' + (checked ? '✓' : '') + '</div>';
-  // 第一行：编号 / 数量 / 总价 / 状态
-  html += '<div class="order-card-hdr">';
-  html += '<span class="order-no">' + esc(order.order_no) + '</span>';
-  html += '<span class="order-qty">' + qty + ' ' + t('items') + '</span>';
-  html += '<span class="order-total">¥' + fmtPrice(total) + '</span>';
-  html += '<span class="order-status" style="background:' + st.bg + ';color:' + st.color + '">' + st.label + '</span>';
+  // 顶栏（12 列）：1-6 订单编号 / 7-8 件数 / 10-12 总金额（字号一致）
+  html += '<div class="oc-grid oc-top">';
+  html += '<div class="oc-no">' + esc(order.order_no) + '</div>';
+  html += '<div class="oc-qty">' + qty + ' ' + t('items') + '</div>';
+  html += '<div class="oc-total">¥' + fmtPrice(total) + '</div>';
   html += '</div>';
-  // ENTREGA / STATUS 同行等分，标题与标签同排
-  const pkIco = shipMethodIcon(order.pickup_method);
-  const pkLabel = shipMethodLabel(order.pickup_method);
-  html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:.6rem;padding:.55rem 1rem 0;align-items:center">';
-  html += '<div style="min-width:0;display:flex;align-items:center;gap:.45rem">'
-    + '<span style="color:var(--txt3);font-weight:600;text-transform:uppercase;letter-spacing:.05em;font-size:.68rem;flex-shrink:0">Entrega</span>'
-    + '<span style="color:var(--txt2);font-weight:600;font-size:.82rem;display:flex;align-items:center;gap:.28rem;min-width:0">'
-    + pkIco + '<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + pkLabel + '</span></span></div>';
-  html += '<div style="min-width:0;display:flex;align-items:center;gap:.45rem">'
-    + '<span style="color:var(--txt3);font-weight:600;text-transform:uppercase;letter-spacing:.05em;font-size:.68rem;flex-shrink:0">Status</span>'
-    + '<span style="color:' + st.color + ';font-weight:600;font-size:.82rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + st.label + '</span></div>';
+  // 商品区第一行：1-2 entrega / 4-5 方式 / 7-8 status / 10-12 具体状态
+  html += '<div class="oc-grid oc-meta">';
+  html += '<div class="oc-k oc-k-ent">' + t('deliveryMethod') + '</div>';
+  html += '<div class="oc-v oc-v-ent">' + shipMethodLabel(order.pickup_method) + '</div>';
+  html += '<div class="oc-k oc-k-st">' + t('orderStatus') + '</div>';
+  html += '<div class="oc-v oc-v-st">' + st.label + '</div>';
   html += '</div>';
-  // 第二行：略缩图，最多 3，超出用 …
-  html += '<div class="order-items-preview">';
-  const shown = items.slice(0, 3);
-  shown.forEach(function(item) {
-    html += '<div class="order-item-thumb">';
-    if (item.product_image) html += '<img src="' + imgSrc(item.product_image) + '" alt="">';
-    else html += '<span class="prod-emoji">📦</span>';
-    html += '</div>';
-  });
-  if (items.length > 3) {
-    html += '<div class="order-item-more">···</div>';
+  // 商品区第二行：图片（每张 2 列；超过 6 张时 11-12 列显示省略号）
+  const imgs = items.map(function(i) { return i.product_image; }).filter(Boolean);
+  html += '<div class="oc-grid oc-imgs">';
+  if (imgs.length > 6) {
+    imgs.slice(0, 5).forEach(function(u) {
+      html += '<div class="oc-img"><img src="' + imgSrc(u) + '" alt=""></div>';
+    });
+    html += '<div class="oc-more">···</div>';
+  } else {
+    imgs.slice(0, 6).forEach(function(u) {
+      html += '<div class="oc-img"><img src="' + imgSrc(u) + '" alt=""></div>';
+    });
   }
   html += '</div>';
-  const canCancel = (order.status === 'pending' || order.status === 'confirmed') && !isBillExpiredOrder(order);
-  const canRefund = (order.status === 'done' || order.status === 'completed' || order.status === 'delivered') && order.payment_status !== 'refunded' && order.payment_status !== 'refund_requested' && order.payment_status !== 'return_requested' && canAfterSales(order) && !isBillExpiredOrder(order);
-  if (canCancel || canRefund) {
-    html += '<div style="display:flex;gap:.45rem;margin-top:.65rem;padding:0 1rem 1rem">';
-    if (canCancel) html += '<button class="btn" style="flex:1;padding:.55rem;border-radius:10px;border:1px solid #ef444460;background:#ef444420;color:#ef4444;font-size:.78rem;font-weight:600;line-height:1.25;letter-spacing:.01em;text-align:center;cursor:pointer" onclick="event.stopPropagation();cancelShopOrder(' + order.id + ')">' + t('cancelOrder') + '</button>';
-    if (canRefund) html += '<button class="btn" style="flex:1;padding:.55rem;border-radius:10px;border:1px solid #f59e0b60;background:#f59e0b20;color:#f59e0b;font-size:.78rem;font-weight:600;line-height:1.25;letter-spacing:.01em;text-align:center;cursor:pointer" onclick="event.stopPropagation();requestRefund(' + order.id + ')">' + t('applyRefund') + '</button>';
-    html += '</div>';
-  }
   html += '</div>';
   return html;
 }
@@ -3669,21 +3684,22 @@ function openOrderDetail(orderId) {
     html += '<div style="background:#5b9df015;border:1.5px solid #5b9df040;border-radius:var(--r);padding:.6rem 1rem;margin-bottom:1rem;font-size:.82rem;color:#5b9df0">' + t('adminPriceAdjusted', fmtPrice(order.original_total)) + '</div>';
   }
 
-  // Order info（行式三列：状态名左 / 实际状态中 / 操作右；Status 与 Data do Pedido 已在顶部状态头卡展示）
+  // Informações do Pedido：标题在卡外；卡内 3 列（状态名 | 内容 | 按钮）
   const canEditInfo = order.status === 'pending' || order.status === 'picking';
   const canEditMethod = canEditInfo || order.pickup_method === 'tbd';
-  // 各状态前同宽符号（与配送图标同为 14×14），让所有行的文字起点完全对齐
   const odi = (p) => '<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="flex-shrink:0">' + p + '</svg>';
+  const IC_STATUS = odi('<circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/>');
   const IC_PAY = odi('<rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>');
   const IC_USER = odi('<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>');
-  html += '<div class="od-section"><div class="od-label">' + t('orderInfo') + '</div>';
-  html += '<div class="od-row"><div class="od-rl">' + t('orderStatus') + '</div><div class="od-ra"><span class="od-pick od-status-pick">' + (isBillExpiredOrder(order) ? t('stClosed') : (statusMap[order.status] || order.status)) + '</span></div></div>';
-  html += '<div class="od-row"><div class="od-rl">' + t('payStatus') + '</div><div class="od-rv" style="display:flex;align-items:center;gap:.35rem">' + IC_PAY + '<span>' + (payMap[order.payment_status] || order.payment_status) + '</span></div><div class="od-ra"><span onclick="openPayMo(' + order.id + ')">paga</span></div></div>';
+  html += '<div class="od-label od-out">' + t('orderInfo') + '</div>';
+  html += '<div class="od-card3">';
+  html += '<div class="oc3-row"><div class="oc3-k">' + t('orderStatus') + '</div><div class="oc3-v">' + IC_STATUS + '<span>' + (isBillExpiredOrder(order) ? t('stClosed') : (statusMap[order.status] || order.status)) + '</span></div><div class="oc3-a"></div></div>';
+  html += '<div class="oc3-row"><div class="oc3-k">' + t('payStatus') + '</div><div class="oc3-v">' + IC_PAY + '<span>' + (payMap[order.payment_status] || order.payment_status) + '</span></div><div class="oc3-a"><span class="oc3-btn" onclick="openPayMo(' + order.id + ')">paga</span></div></div>';
   if (order.pickup_method) {
-    html += '<div class="od-row"><div class="od-rl">' + t('deliveryMethod') + '</div><div class="od-ra"><span class="od-pick' + (canEditMethod ? '' : ' od-status-pick') + '"' + (canEditMethod ? ' onclick="editShipMethod(' + order.id + ')"' : '') + '>' + shipMethodIcon(order.pickup_method) + '<span>' + shipMethodLabel(order.pickup_method) + '</span></span></div></div>';
+    html += '<div class="oc3-row"><div class="oc3-k">' + t('deliveryMethod') + '</div><div class="oc3-v">' + shipMethodIcon(order.pickup_method) + '<span>' + shipMethodLabel(order.pickup_method) + '</span></div><div class="oc3-a">' + (canEditMethod ? '<span class="oc3-btn" onclick="editShipMethod(' + order.id + ')">' + t('modify') + '</span>' : '') + '</div></div>';
   }
   if (order.pickup_method === 'onibus' && order.onibus_name) {
-    html += '<div class="od-row"><div class="od-rl">' + t('onibusClientName') + '</div><div class="od-rv" style="display:flex;align-items:center;gap:.35rem">' + IC_USER + '<span>' + esc(order.onibus_name) + '</span></div><div class="od-ra"></div></div>';
+    html += '<div class="oc3-row"><div class="oc3-k">' + t('onibusClientName') + '</div><div class="oc3-v">' + IC_USER + '<span>' + esc(order.onibus_name) + '</span></div><div class="oc3-a"></div></div>';
   }
   html += '</div>';
 
