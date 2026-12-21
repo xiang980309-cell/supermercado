@@ -1114,7 +1114,7 @@ const i18n = {
     confirmPwd:'确认密码',confirmPwdPH:'再次输入密码',
     sendCodeAndRegister:'发送验证码并注册',alreadyHaveAccount:'已有账号？',goLogin:'去登录',
     verifyCodeSent:'验证码已发送至',verifyCode:'8 位验证码',verifyCodePH:'00000000',verifyOnly:'验证',
-    shipDocsTitle:'发货凭证',shipDocWaybill:'Nota de Envio / Etiqueta / AWB',shipDocLabel:'Etiqueta da Sacola / 袋子标签',shipDocSupp:'Foto Complementar / 补充信息照片',shipDocsProducts:'Fotos dos produtos enviados',afterSaleClosed:'售后窗口已关闭（发货后超过 7 天）',uber:'Uber',stClosed:'已关闭',changeAvatar:'更换头像',avatarUpdated:'头像已更新',memberTag:'会员',changeProfile:'点击修改',multiSelect:'多选',batchNeedSelect:'请先选择订单',
+    shipDocsTitle:'发货凭证',shipDocWaybill:'Nota de Envio / Etiqueta / AWB',shipDocLabel:'Etiqueta da Sacola / 袋子标签',shipDocSupp:'Foto Complementar / 补充信息照片',shipDocsProducts:'Fotos dos produtos enviados',afterSaleClosed:'售后窗口已关闭（发货后超过 7 天）',uber:'Uber',stClosed:'已关闭',changeAvatar:'更换头像',avatarUpdated:'头像已更新',memberTag:'会员',changeProfile:'点击修改',multiSelect:'多选',batchNeedSelect:'请先选择订单',buyAgain:'再次购买',buyAgainNone:'订单中的商品已不可购买',
     verifyAndComplete:'验证并完成注册',resendAfter:'{0} 秒后可重新发送',resendCode:'重新发送验证码',
     backToEdit:'← 返回修改信息',
     emailOrPhone:'邮箱 / 手机号',enterEmailOrPhone:'输入邮箱或手机号',
@@ -1237,7 +1237,7 @@ const i18n = {
     confirmPwd:'Confirmar Senha',confirmPwdPH:'Digite a senha novamente',
     sendCodeAndRegister:'Enviar Código e Cadastrar',alreadyHaveAccount:'Já tem conta？',goLogin:'Fazer login',
     verifyCodeSent:'Código enviado para',verifyCode:'Código de 8 dígitos',verifyCodePH:'00000000',verifyOnly:'Verificar',
-    shipDocsTitle:'Comprovantes de envio',shipDocWaybill:'Nota de Envio / Etiqueta / AWB',shipDocLabel:'Etiqueta da Sacola',shipDocSupp:'Foto Complementar',shipDocsProducts:'Fotos dos produtos enviados',afterSaleClosed:'Prazo de pós-venda encerrado (7 dias após o envio)',uber:'Uber',stClosed:'Encerrado',changeAvatar:'Alterar avatar',avatarUpdated:'Avatar atualizado',memberTag:'Membro',changeProfile:'Toque para editar',multiSelect:'Selecionar',batchNeedSelect:'Selecione os pedidos primeiro',
+    shipDocsTitle:'Comprovantes de envio',shipDocWaybill:'Nota de Envio / Etiqueta / AWB',shipDocLabel:'Etiqueta da Sacola',shipDocSupp:'Foto Complementar',shipDocsProducts:'Fotos dos produtos enviados',afterSaleClosed:'Prazo de pós-venda encerrado (7 dias após o envio)',uber:'Uber',stClosed:'Encerrado',changeAvatar:'Alterar avatar',avatarUpdated:'Avatar atualizado',memberTag:'Membro',changeProfile:'Toque para editar',multiSelect:'Selecionar',batchNeedSelect:'Selecione os pedidos primeiro',buyAgain:'Comprar novamente',buyAgainNone:'Os itens do pedido não estão mais disponíveis',
     verifyAndComplete:'Verificar e Concluir',resendAfter:'Reenviar em {0}s',resendCode:'Reenviar código',
     backToEdit:'← Voltar e editar',
     emailOrPhone:'E-mail / Telefone',enterEmailOrPhone:'Digite e-mail ou telefone',
@@ -3476,6 +3476,28 @@ function orderStatusBadge(order) {
 function isBillExpiredOrder(o) {
   return !!(o && (o.status === 'pending' || o.status === 'confirmed') && o.payment_status === 'pending_bill' && o.bill_deadline && new Date(o.bill_deadline) < new Date());
 }
+// 超时未付类订单（含已自动关闭的）：不显示支付按钮，底部提供「再次购买」
+function isBuyAgainOrder(o) {
+  if (!o) return false;
+  if (isBillExpiredOrder(o)) return true;
+  const st = String(o.status || '').toLowerCase();
+  const pay = String(o.payment_status || '').toLowerCase();
+  return st === 'cancelled' && (pay === '' || pay === 'pending_bill' || pay === 'cancelled' || pay === 'canceled');
+}
+// 再次购买：把该订单的商品重新加入购物车（商品已下架的跳过）
+function buyAgainFromOrder(orderId) {
+  const items = (Store.orderItems || []).filter(i => Number(i.order_id) === Number(orderId));
+  let added = 0;
+  items.forEach(function(item) {
+    const p = (Store.products || []).find(p => Number(p.id) === Number(item.product_id));
+    if (!p) return;
+    addToCart(p.id, Number(item.qty || 1), item.size || undefined, item.spec_type || undefined);
+    added++;
+  });
+  if (!added) { toast(t('buyAgainNone'), 'info'); return; }
+  toast(t('addedToCart'), 'success');
+  navigate('cart');
+}
 function orderCardStatus(order) {
   if (isBillExpiredOrder(order)) return { label: t('stClosed'), color: '#8c919d', bg: '#8c919d15' };
   const tab = orderTabOf(order);
@@ -3706,7 +3728,7 @@ function openOrderDetail(orderId) {
   html += '<div class="od-label od-out">' + t('orderInfo') + '</div>';
   html += '<div class="od-card3">';
   html += '<div class="oc3-row"><div class="oc3-k">' + t('orderStatus') + '</div><div class="oc3-v">' + IC_STATUS + '<span>' + (isBillExpiredOrder(order) ? t('stClosed') : (statusMap[order.status] || order.status)) + '</span></div><div class="oc3-a"></div></div>';
-  html += '<div class="oc3-row"><div class="oc3-k">' + t('payStatus') + '</div><div class="oc3-v">' + IC_PAY + '<span>' + (payMap[order.payment_status] || order.payment_status) + '</span></div><div class="oc3-a"><span class="oc3-btn" onclick="openPayMo(' + order.id + ')">paga</span></div></div>';
+  html += '<div class="oc3-row"><div class="oc3-k">' + t('payStatus') + '</div><div class="oc3-v">' + IC_PAY + '<span>' + (payMap[order.payment_status] || order.payment_status) + '</span></div><div class="oc3-a">' + (isBuyAgainOrder(order) ? '' : '<span class="oc3-btn" onclick="openPayMo(' + order.id + ')">paga</span>') + '</div></div>';
   if (order.pickup_method) {
     html += '<div class="oc3-row"><div class="oc3-k">' + t('deliveryMethod') + '</div><div class="oc3-v">' + shipMethodIcon(order.pickup_method) + '<span>' + shipMethodLabel(order.pickup_method) + '</span></div><div class="oc3-a">' + (canEditMethod ? '<span class="oc3-btn" onclick="editShipMethod(' + order.id + ')">' + t('modify') + '</span>' : '') + '</div></div>';
   }
@@ -3797,7 +3819,9 @@ function openOrderDetail(orderId) {
 
   html += '</div>';
 
-  if ((order.status === 'pending' || order.status === 'confirmed') && !isBillExpiredOrder(order)) {
+  if (isBuyAgainOrder(order)) {
+    html += '<div style="padding:0 1.2rem 1.2rem"><button class="btn-add-cart" style="width:100%;background:var(--ac);color:#fff" onclick="buyAgainFromOrder(' + order.id + ')">' + t('buyAgain') + '</button></div>';
+  } else if ((order.status === 'pending' || order.status === 'confirmed') && !isBillExpiredOrder(order)) {
     html += '<div style="padding:0 1.2rem 1.2rem"><button class="btn-add-cart" style="width:100%;background:#ef444420;border:1.5px solid #ef444460;color:#ef4444" onclick="cancelShopOrder(' + order.id + ')">' + t('cancelOrder') + '</button></div>';
   }
   if (isCancelled) {
