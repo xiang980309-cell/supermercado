@@ -841,6 +841,18 @@ input.pre-val:focus, textarea.pre-val:focus { color: var(--txt, #121826); }
 .oc-pick{grid-column:12 / span 1;display:flex;align-items:center;justify-content:flex-end}
 .oc-check{width:22px;height:22px;border-radius:6px;border:2px solid rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.82rem;font-weight:700;color:var(--ac);background:transparent}
 .oc-check.on{background:#fff}
+/* Itens do Pedido：标题在卡外 + 每条商品 2 行 × 12 列 */
+.od-card-items{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:.25rem .95rem;margin-bottom:.85rem}
+.oci-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:.4rem .4rem;align-items:center;min-height:72px;padding:.6rem 0;border-bottom:1px solid var(--border)}
+.oci-grid:last-child{border-bottom:none}
+.oci-img{grid-column:1 / span 2;grid-row:1 / span 2;align-self:center;display:flex;align-items:center;justify-content:center}
+.oci-img img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;border:1px solid var(--border);display:block}
+.oci-name{grid-column:3 / span 8;grid-row:1;font-size:.92rem;font-weight:600;color:var(--txt);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.oci-price{grid-column:11 / span 2;grid-row:1;font-size:.85rem;font-weight:600;color:var(--txt2);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.oci-sku{grid-column:3 / span 4;grid-row:2;font-size:.72rem;color:var(--txt3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.oci-size{grid-column:7 / span 2;grid-row:2;font-size:.78rem;color:var(--txt2);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.oci-qty{grid-column:9 / span 2;grid-row:2;font-size:.84rem;font-weight:600;color:var(--txt);text-align:center;white-space:nowrap}
+.oci-total{grid-column:11 / span 2;grid-row:2;font-size:.88rem;font-weight:700;color:var(--txt);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .oc-meta{padding:.3rem 1rem}
 .oc-k{font-size:.72rem;color:var(--txt3);font-weight:600;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
 .oc-v{font-size:.85rem;font-weight:600;color:var(--txt);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
@@ -3703,16 +3715,18 @@ function openOrderDetail(orderId) {
   }
   html += '</div>';
 
-  // Products
-  html += '<div class="od-section"><div class="od-label">' + t('productDetails') + '</div>';
+  // Itens do Pedido：标题在卡外；卡内每条商品 2 行 × 12 列
+  html += '<div class="od-label od-out">' + t('productDetails') + '</div>';
+  html += '<div class="od-card-items">';
   items.forEach(item => {
-    html += '<div class="od-product-row">';
-    html += '<div class="od-product-img">';
-    if (item.product_image) html += '<img src="' + esc(item.product_image) + '">';
-    else html += '<span class="prod-emoji">📦</span>';
-    html += '</div>';
-    html += '<div class="od-product-info"><div class="od-product-name">' + esc(item.product_name) + '</div><div class="od-product-meta">' + esc(item.product_sku) + ' × ' + item.qty + ' @ ¥' + fmtPrice(item.price) + '</div></div>';
-    html += '<div class="od-product-subtotal">¥' + fmtPrice(item.subtotal || item.price * item.qty) + '</div>';
+    html += '<div class="oci-grid">';
+    html += '<div class="oci-img">' + (item.product_image ? '<img src="' + imgSrc(item.product_image) + '" alt="">' : '<span class="prod-emoji">📦</span>') + '</div>';
+    html += '<div class="oci-name">' + esc(item.product_name) + '</div>';
+    html += '<div class="oci-price">¥' + fmtPrice(item.price) + '</div>';
+    html += '<div class="oci-sku">SKU: ' + esc(item.product_sku || '-') + '</div>';
+    html += '<div class="oci-size">' + (item.size ? esc(item.size) : '-') + '</div>';
+    html += '<div class="oci-qty">×' + item.qty + '</div>';
+    html += '<div class="oci-total">¥' + fmtPrice(item.subtotal || (item.price * item.qty)) + '</div>';
     html += '</div>';
   });
   html += '</div>';
