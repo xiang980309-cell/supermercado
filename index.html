@@ -820,9 +820,6 @@ input.pre-val:focus, textarea.pre-val:focus { color: var(--txt, #121826); }
 .ord-batch{display:flex;justify-content:space-between;gap:.5rem;margin-bottom:.7rem;padding:0 .95rem}
 .ord-btn{min-height:40px;padding:.45rem 1.1rem;border-radius:999px;border:1.5px solid var(--ac);color:var(--ac);background:transparent;font-size:.85rem;font-weight:600;cursor:pointer}
 .ord-btn.on{background:var(--ac);color:#fff}
-.order-card.ord-multi{position:relative;padding-left:3rem!important}
-.ord-check{position:absolute;left:.75rem;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:7px;border:2px solid var(--ac);background:#fff;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.9rem}
-.ord-check.on{background:var(--ac)}
 .order-card.ord-sel{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac3)}
 /* Informações do Pedido：标题在卡外 + 卡内 3 列 */
 .od-out{padding:0 .15rem .45rem}
@@ -837,10 +834,13 @@ input.pre-val:focus, textarea.pre-val:focus { color: var(--txt, #121826); }
 .oc3-btn:hover{background:var(--ac3)}
 /* 订单卡 12 列网格 */
 .oc-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:.35rem .4rem;align-items:center}
-.oc-top{padding:.65rem 1rem .25rem}
-.oc-no{grid-column:1 / span 6;font-size:.9rem;font-weight:600;color:var(--txt);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.oc-qty{grid-column:7 / span 2;font-size:.9rem;color:var(--txt2);text-align:center;white-space:nowrap}
-.oc-total{grid-column:10 / span 3;font-size:.9rem;font-weight:700;color:var(--txt);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.oc-top{height:52px;padding:0 1rem;background:rgba(16,185,129,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.28)}
+.oc-no{grid-column:1 / span 6;font-size:.9rem;font-weight:600;color:#fff;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.oc-qty{grid-column:7 / span 2;font-size:.9rem;color:rgba(255,255,255,.92);text-align:left;white-space:nowrap}
+.oc-total{grid-column:10 / span 2;font-size:.9rem;font-weight:700;color:#fff;text-align:left;white-space:nowrap;font-variant-numeric:tabular-nums}
+.oc-pick{grid-column:12 / span 1;display:flex;align-items:center;justify-content:flex-end}
+.oc-check{width:22px;height:22px;border-radius:6px;border:2px solid rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.82rem;font-weight:700;color:var(--ac);background:transparent}
+.oc-check.on{background:#fff}
 .oc-meta{padding:.3rem 1rem}
 .oc-k{font-size:.72rem;color:var(--txt3);font-weight:600;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
 .oc-v{font-size:.85rem;font-weight:600;color:var(--txt);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
@@ -3597,12 +3597,12 @@ function renderOrderCard(order) {
   const multi = !!ordMulti;
   const checked = ordSel.indexOf(Number(order.id)) >= 0;
   let html = '<div class="order-card' + (multi ? ' ord-multi' + (checked ? ' ord-sel' : '') : '') + '" data-oid="' + esc(String(order.id)) + '" onclick="event.stopPropagation();' + (multi ? 'toggleOrdSel(this.getAttribute(\'data-oid\'))' : 'openOrderDetail(this.getAttribute(\'data-oid\'))') + '" style="margin-bottom:.75rem;user-select:none;-webkit-user-select:none;cursor:pointer">';
-  if (multi) html += '<div class="ord-check' + (checked ? ' on' : '') + '">' + (checked ? '✓' : '') + '</div>';
-  // 顶栏（12 列）：1-6 订单编号 / 7-8 件数 / 10-12 总金额（字号一致）
+  // 顶栏（12 列）：1-6 订单编号 / 7-8 件数 / 10-11 总金额 / 12 多选框
   html += '<div class="oc-grid oc-top">';
   html += '<div class="oc-no">' + esc(order.order_no) + '</div>';
   html += '<div class="oc-qty">' + qty + ' ' + t('items') + '</div>';
   html += '<div class="oc-total">¥' + fmtPrice(total) + '</div>';
+  if (multi) html += '<div class="oc-pick"><span class="oc-check' + (checked ? ' on' : '') + '" onclick="event.stopPropagation();toggleOrdSel(' + order.id + ')">' + (checked ? '✓' : '') + '</span></div>';
   html += '</div>';
   // 商品区第一行：1-2 entrega / 4-5 方式 / 7-8 status / 10-12 具体状态
   html += '<div class="oc-grid oc-meta">';
