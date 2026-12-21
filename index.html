@@ -1578,9 +1578,9 @@ async function loadMemberOrders() {
       orders = byRest || [];
     }
     Store.orders = orders || [];
-    // 超时未付款：自动关闭（取消 RPC 自动回补库存），不再显示可操作按钮
+    // 超时未付款：自动关闭（仅未发货订单；取消 RPC 自动回补库存），不再显示可操作按钮
     const _expired = (Store.orders || []).filter(function(o) {
-      return o.payment_status === 'pending_bill' && o.bill_deadline && new Date(o.bill_deadline) < new Date();
+      return (o.status === 'pending' || o.status === 'confirmed') && o.payment_status === 'pending_bill' && o.bill_deadline && new Date(o.bill_deadline) < new Date();
     });
     if (_expired.length) {
       for (const eo of _expired) {
@@ -1589,11 +1589,13 @@ async function loadMemberOrders() {
           const r1 = await sb.rpc('member_cancel_order', { p_order_id: Number(eo.id), p_customer_id: Store.member.id });
           ce = r1.error;
           if (ce) { const r2 = await sb.rpc('my_cancel_order', { p_order_id: Number(eo.id) }); ce = r2.error; }
+          if (!ce) { eo.status = 'cancelled'; }
         } catch (_) {}
       }
+      // 经 my_orders RPC 刷新（与首屏同路径）；非空才覆盖，避免 RLS 空响应清空列表
       try {
-        const { data: fresh } = await sb.from('shop_orders').select('*').eq('customer_id', Store.member.id).order('created_at', { ascending: false });
-        if (fresh) Store.orders = fresh;
+        const { data: byRpc2, error: e2 } = await sb.rpc('my_orders', { p_customer_id: Store.member.id });
+        if (!e2 && Array.isArray(byRpc2) && byRpc2.length) Store.orders = byRpc2;
       } catch (_) {}
     }
     if (orders && orders.length) {
@@ -3426,7 +3428,7 @@ function orderStatusBadge(order) {
 
 // 订单卡简化状态：Aguardando / Enviar / Concluído / Pós-venda
 function isBillExpiredOrder(o) {
-  return !!(o && o.payment_status === 'pending_bill' && o.bill_deadline && new Date(o.bill_deadline) < new Date());
+  return !!(o && (o.status === 'pending' || o.status === 'confirmed') && o.payment_status === 'pending_bill' && o.bill_deadline && new Date(o.bill_deadline) < new Date());
 }
 function orderCardStatus(order) {
   if (isBillExpiredOrder(order)) return { label: t('stClosed'), color: '#8c919d', bg: '#8c919d15' };
@@ -4887,7 +4889,6 @@ function renderUserCenter() {
   html += '<div class="uc-info uc-click" onclick="openEditUsername()" title="' + t('usernameLabel') + '"><div class="uc-name">' + esc(m.name || m.nickname || t('my')) + '</div><div class="uc-namehint">' + t('changeProfile') + '</div></div>';
   html += '<div class="uc-leveltag">' + (lv ? ((lv.icon || '') + ' ' + esc(lv.name)) : t('memberTag')) + '</div>';
   html += '</div>';
-  html += '<div class="uc-stats"><div class="uc-stat"><div class="uc-stat-val">' + (m.order_count || 0) + '</div><div class="uc-stat-label">' + t('myOrdersMenu') + '</div></div></div>';
   html += '</div>';
 
   // Account info（用户名/注册时间已移至顶部卡片，此处只留可编辑资料）
