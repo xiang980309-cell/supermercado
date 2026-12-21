@@ -1514,9 +1514,15 @@ async function fetchPaged(build) {
 async function catalogPaged(action) {
   const LIMIT = 250; const out = [];
   for (let offset = 0; ; offset += LIMIT) {
-    const r = await sb.functions.invoke('catalog-api', { body: { action: action, offset: offset, limit: LIMIT } });
+    let r = await sb.functions.invoke('catalog-api', { body: { action: action, offset: offset, limit: LIMIT } });
+    let d = (r && r.data) || {};
+    // 限流退避重试一次（防止偶发 429 导致商品区空白）
+    if (!r.error && d.ok === false && d.error === 'rate_limited') {
+      await new Promise(function(res) { setTimeout(res, 3000); });
+      r = await sb.functions.invoke('catalog-api', { body: { action: action, offset: offset, limit: LIMIT } });
+      d = (r && r.data) || {};
+    }
     if (r.error) return { data: out, error: r.error };
-    const d = r.data || {};
     if (d.ok === false) return { data: out, error: new Error(d.error || 'catalog_failed') };
     const rows = d.data || [];
     for (let i = 0; i < rows.length; i++) out.push(rows[i]);
@@ -4077,24 +4083,32 @@ function closePickMo() {
 }
 function choosePick(k) { closePickMo(); if (typeof pickCb === 'function') pickCb(k); }
 function openStatusPick() {
+  const all = (Store.orders || []).filter(orderKeepVisible);
+  const byPk = orderPkFilter ? all.filter(function(o) { return (o.pickup_method || '') === orderPkFilter; }) : all;
+  const cntOf = function(k) { return byPk.filter(function(o) { return !k || orderTabOf(o) === k; }).length; };
+  const withCnt = function(label, k) { const n = cntOf(k); return label + (n ? ' (' + n + ')' : ''); };
   const opts = [
-    { k: '', label: t('tabAll') },
-    { k: 'unpaid', label: t('tabUnpaid') },
-    { k: 'toShip', label: t('tabToShip') },
-    { k: 'done', label: t('tabDone') },
-    { k: 'aftersale', label: t('tabAfterSale') }
+    { k: '', label: withCnt(t('tabAll'), '') },
+    { k: 'unpaid', label: withCnt(t('tabUnpaid'), 'unpaid') },
+    { k: 'toShip', label: withCnt(t('tabToShip'), 'toShip') },
+    { k: 'done', label: withCnt(t('tabDone'), 'done') },
+    { k: 'aftersale', label: withCnt(t('tabAfterSale'), 'aftersale') }
   ];
   openPickMo(t('orderStatus'), opts, orderSection || '', function(v) { setOrderSection(v); });
 }
 function openEntregaPick() {
+  const all = (Store.orders || []).filter(orderKeepVisible);
+  const cntPk = function(k) { return k ? all.filter(function(o) { return (o.pickup_method || '') === k; }).length : all.length; };
+  const withCnt = function(label, k) { const n = cntPk(k); return label + (n ? ' (' + n + ')' : ''); };
+  const ALL_IC = '<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="flex-shrink:0"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>';
   const opts = [
-    { k: '', label: t('navAll') },
-    { k: 'pickup', label: t('pickup'), ic: shipMethodIcon('pickup') },
-    { k: 'motoboy', label: t('motoboy'), ic: shipMethodIcon('motoboy') },
-    { k: 'correios', label: t('correios'), ic: shipMethodIcon('correios') },
-    { k: 'onibus', label: t('onibus'), ic: shipMethodIcon('onibus') },
-    { k: 'uber', label: t('uber'), ic: shipMethodIcon('uber') },
-    { k: 'tbd', label: t('methodTbd'), ic: shipMethodIcon('tbd') }
+    { k: '', label: withCnt(t('navAll'), ''), ic: ALL_IC },
+    { k: 'pickup', label: withCnt(shipMethodLabel('pickup'), 'pickup'), ic: shipMethodIcon('pickup') },
+    { k: 'motoboy', label: withCnt(shipMethodLabel('motoboy'), 'motoboy'), ic: shipMethodIcon('motoboy') },
+    { k: 'correios', label: withCnt(shipMethodLabel('correios'), 'correios'), ic: shipMethodIcon('correios') },
+    { k: 'onibus', label: withCnt(shipMethodLabel('onibus'), 'onibus'), ic: shipMethodIcon('onibus') },
+    { k: 'uber', label: withCnt(shipMethodLabel('uber'), 'uber'), ic: shipMethodIcon('uber') },
+    { k: 'tbd', label: withCnt(shipMethodLabel('tbd'), 'tbd'), ic: shipMethodIcon('tbd') }
   ];
   openPickMo(t('deliveryMethod'), opts, orderPkFilter || '', function(v) { setOrderPkFilter(v); });
 }
