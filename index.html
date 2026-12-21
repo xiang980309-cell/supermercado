@@ -410,6 +410,8 @@ a{text-decoration:none;color:inherit}
 /* 统一胶囊/筛选按钮文字 */
 .chip-btn{display:inline-flex;align-items:center;justify-content:center;gap:.28rem;padding:.45rem .75rem;border-radius:999px;font-size:.78rem;font-weight:600;line-height:1.25;letter-spacing:.01em;white-space:nowrap;text-align:center;cursor:pointer;border:1.5px solid var(--border);background:var(--bg3);color:var(--txt2);transition:all var(--tr);font-family:inherit}
 .chip-btn.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.chip-btn:disabled{opacity:.45;cursor:not-allowed;background:var(--bg3);color:var(--txt3);border-color:var(--border)}
+.chip-btn:disabled:hover{background:var(--bg3)}
 .chip-btn .n{opacity:.75;font-family:Inter,sans-serif;font-variant-numeric:tabular-nums;font-size:.68rem;font-weight:500;line-height:1}
 .chip-btn:disabled{opacity:.45;cursor:not-allowed}
 /* 按钮文字统一 */
@@ -2894,6 +2896,10 @@ var ckPickupDate = '';
 var ckPickupSlot = '';
 
 const CK_PICKUP_SLOTS = ['09:00-11:00', '11:00-13:00', '13:00-15:00', '15:00-17:00'];
+// 本地日期键（避免 UTC 跨日导致「今天」误判）
+function ckYmd(dt) {
+  return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
+}
 
 function getOnibusQtyLimit() {
   const raw = paymentAccounts && paymentAccounts.onibus_qty_limit ? paymentAccounts.onibus_qty_limit.value : '';
@@ -2956,19 +2962,36 @@ function renderPickupSchedulePicker() {
     const d = new Date();
     d.setHours(0, 0, 0, 0);
     d.setDate(d.getDate() + i);
-    const key = d.toISOString().slice(0, 10);
+    const key = ckYmd(d);
     const on = ckPickupDate === key;
     const wd = wdPT[d.getDay()];
     const label = (d.getDate()) + '/' + (d.getMonth() + 1) + ' ' + wd;
     html += '<button type="button" class="chip-btn' + (on ? ' on' : '') + '" style="min-width:78px" onclick="setCkPickupDate(\'' + key + '\')">' + label + '</button>';
   }
   html += '</div>';
-  // HORARIO
+  // HORARIO（拉取 pickup_slots 配置 + 时间校验：不可选的自动变灰不可点）
   html += '<div style="font-size:.75rem;font-weight:600;color:var(--txt2);margin-bottom:.5rem;letter-spacing:.06em">HORÁRIO:</div>';
   const day = ckPickupDate ? new Date(ckPickupDate + 'T00:00:00').getDay() : -1;
+  const cfgRaw = ((paymentAccounts && paymentAccounts.pickup_slots && paymentAccounts.pickup_slots.value) || '').trim();
+  const cfgSlots = cfgRaw ? cfgRaw.split(/[,;\n]+/).map(function(x) { return x.trim(); }).filter(Boolean) : [];
+  const slotList = CK_PICKUP_SLOTS.slice();
+  cfgSlots.forEach(function(c) { if (slotList.indexOf(c) < 0) slotList.push(c); });
+  const now = new Date();
+  const isToday = ckPickupDate === ckYmd(now);
+  const slotDisabled = function(s, idx) {
+    if (cfgSlots.length && cfgSlots.indexOf(s) < 0) return true; // 配置中不可选
+    const m = /(\d{1,2}):(\d{2})\s*[-–~至]\s*(\d{1,2}):(\d{2})/.exec(s);
+    if (m && isToday) { // 当天已过时间
+      const end = new Date(now); end.setHours(Number(m[3]), Number(m[4]), 0, 0);
+      if (end <= now) return true;
+    }
+    if (day === 0 && idx >= 2) return true; // 周日仅上午
+    return false;
+  };
+  if (ckPickupSlot && slotDisabled(ckPickupSlot, slotList.indexOf(ckPickupSlot))) ckPickupSlot = '';
   html += '<div style="display:flex;gap:.4rem;flex-wrap:wrap">';
-  CK_PICKUP_SLOTS.forEach(function(s, idx) {
-    const disabled = day === 0 && idx >= 2;
+  slotList.forEach(function(s, idx) {
+    const disabled = slotDisabled(s, idx);
     const on = ckPickupSlot === s && !disabled;
     html += '<button type="button" class="chip-btn' + (on ? ' on' : '') + '" ' + (disabled ? 'disabled' : '') + ' onclick="setCkPickupSlot(\'' + s + '\')">' + s + '</button>';
   });
@@ -3187,6 +3210,18 @@ async function goCheckout() {
       shipName = Store.member ? (Store.member.name || Store.member.display_name || '') : '';
       shipPhone = Store.member ? (Store.member.phone || '') : '';
       shipAddr = t('methodTbd');
+    } else if (shipMethod === 'uber') {
+      // Uber：不填地址，直接使用商店地址
+      shipName = Store.member ? (Store.member.name || Store.member.display_name || '') : '';
+      shipPhone = Store.member ? (Store.member.phone || '') : '';
+      shipAddr = (paymentAccounts && paymentAccounts.shop_addr && paymentAccounts.shop_addr.value) || '';
+      if (!shipAddr) {
+        toast(t('enterAddr') , 'info');
+        window._checkoutBusy = false;
+        const btnU = document.querySelector('[onclick*="goCheckout"]');
+        if (btnU) { btnU.disabled = false; btnU.style.opacity = ''; }
+        return;
+      }
     } else {
       // motoboy / correios 需要地址
       const selAddrEl = document.querySelector('input[name="shipAddr"]:checked');
@@ -3341,6 +3376,10 @@ function renderCheckout() {
       + t('onibusPkgType') + ': <b style="color:var(--ac)">' + (large ? t('onibusPkgLg') : t('onibusPkgSm')) + '</b>'
       + ' <span style="color:var(--txt3)">(' + qty + '/' + limit + ')</span></div>';
     html += '</div>';
+  } else if (method === 'uber') {
+    // Uber：不填地址，拉取商店地址信息
+    const shopAddrU = paymentAccounts && paymentAccounts.shop_addr ? paymentAccounts.shop_addr.value : '';
+    html += '<div class="cart-summary" style="margin-bottom:.75rem"><div style="font-size:.75rem;font-weight:500;color:var(--txt2);margin-bottom:.4rem;text-transform:uppercase;letter-spacing:.04em">' + t('shopAddr') + '</div><div style="font-size:.85rem;color:var(--txt2);line-height:1.5">' + esc(shopAddrU || t('noAddress')) + '</div></div>';
   } else {
     // motoboy / correios：选择地址
     html += '<div class="cart-summary" style="margin-bottom:.75rem">';
